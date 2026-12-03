@@ -29,7 +29,7 @@ export class AudioManager {
   async load(name) {
     if (this.buffers[name]) return this.buffers[name];
     try {
-      const r = await fetch(ASSET_BASE + 'audio/' + name + '.ogg');
+      const r = await fetch(ASSET_BASE + 'audio/' + name + '.mp3');
       if (!r.ok) return null;
       const ab = await r.arrayBuffer();
       const buf = await new Promise((res, rej) => this.ctx.decodeAudioData(ab, res, rej));

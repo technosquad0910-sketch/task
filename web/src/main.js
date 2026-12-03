@@ -12,9 +12,9 @@ import balance from '../../data/balance.json';
 const data = { heroes, items, balance };
 const settings = Object.assign(
   { quality: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'medium' : 'high', music: 0.45, sfx: 0.8, showFps: false },
-  JSON.parse(localStorage.getItem('loe_settings') || '{}'),
+  (() => { try { return JSON.parse(localStorage.getItem('loe_settings') || '{}'); } catch { return {}; } })(),
 );
-settings.save = () => { const { save, ...rest } = settings; void save; localStorage.setItem('loe_settings', JSON.stringify(rest)); };
+settings.save = () => { const { save, ...rest } = settings; void save; try { localStorage.setItem('loe_settings', JSON.stringify(rest)); } catch { /* storage unavailable */ } };
 
 const audio = new AudioManager();
 audio.volume.music = settings.music; audio.volume.sfx = settings.sfx;
