@@ -14,6 +14,7 @@ rm -rf "$OUT"; mkdir -p "$OUT"/{gen,classes,dex,assets/www,res}
 echo "== build web"
 (cd "$ROOT/web" && npm run build --silent)
 cp -rL "$ROOT/web/dist/." "$OUT/assets/www/"
+find "$OUT/assets/www" -name "*.ogg" -delete   # web build uses the MP3 copies
 echo "== launcher icons"
 python3 "$ROOT/tools/gen_launcher_icon.py" "$OUT/res"
 cp -r "$SHELL_DIR/res/." "$OUT/res/"
