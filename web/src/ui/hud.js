@@ -268,8 +268,9 @@ export class HUD {
     d.appendChild(this.itemIcon(it));
     d.appendChild(h('h3', '', it.name));
     d.appendChild(h('p', 'desc', it.desc));
-    const btn = h('button', 'buy-btn', `Buy <span class="coin"></span>${it.cost}`);
-    btn.disabled = p.gold < it.cost || p.items.length >= 6;
+    const hasBoots = it.boots && p.items.some((x) => g.itemsById[x].boots);
+    const btn = h('button', 'buy-btn', hasBoots ? 'Boots owned' : p.items.length >= 6 ? 'Inventory full' : `Buy <span class="coin"></span>${it.cost}`);
+    btn.disabled = p.gold < it.cost || p.items.length >= 6 || hasBoots;
     btn.onclick = () => { if (g.buyItem(p, it.id)) { this.renderShop(); this.selectItem(it); } };
     d.appendChild(btn);
   }
