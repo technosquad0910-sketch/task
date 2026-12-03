@@ -2,6 +2,42 @@
 // Each model exposes named pivot parts used by the procedural animator.
 import * as THREE from 'three';
 import { mat, glow } from './materials.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// Merge the direct child meshes of every pivot that share a material into one
+// mesh (keeps pivots animatable, cuts draw calls ~4x for mobile GPUs).
+export function optimizeModel(root, keep = new Set()) {
+  const groups = [];
+  root.traverse((o) => { if (!o.isMesh) groups.push(o); });
+  for (const g of groups) {
+    const byMat = new Map();
+    for (const c of g.children) {
+      if (!c.isMesh || keep.has(c) || c.children.length) continue;
+      const k = c.material.uuid;
+      if (!byMat.has(k)) byMat.set(k, []);
+      byMat.get(k).push(c);
+    }
+    for (const list of byMat.values()) {
+      if (list.length < 2) continue;
+      const geos = list.map((m) => {
+        m.updateMatrix();
+        let geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+        for (const a of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv'].includes(a)) geo.deleteAttribute(a);
+        if (!geo.attributes.uv) return null;
+        geo.applyMatrix4(m.matrix);
+        return geo;
+      });
+      if (geos.some((x) => !x)) continue;
+      const merged = mergeGeometries(geos, false);
+      if (!merged) continue;
+      const mm = new THREE.Mesh(merged, list[0].material);
+      mm.castShadow = true;
+      for (const m of list) g.remove(m);
+      g.add(mm);
+    }
+  }
+  return root;
+}
 
 const G = {
   box: (w, h, d) => new THREE.BoxGeometry(w, h, d),
@@ -252,12 +288,46 @@ export function buildHeroModel(def) {
   const b = HERO_BUILDERS[def.model] || HERO_BUILDERS.knight;
   const r = b(def.colors, def);
   r.root.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  optimizeModel(r.root, keepSet(r.P));
   r.type = 'humanoid';
   return r;
 }
 
+function keepSet(P) {
+  const k = new Set();
+  for (const v of Object.values(P)) if (v && v.isMesh) k.add(v);
+  return k;
+}
+
 // ---------------------------------------------------------------- minions
+const minionCache = new Map();
+function cloneRig(src) {
+  const root = src.root.clone(true);
+  const P = {};
+  for (const [k, v] of Object.entries(src.P)) {
+    if (!v || !v.isObject3D) { P[k] = v; continue; }
+    P[k] = root.getObjectByProperty('uuid', v.uuid) || findByPath(src.root, root, v);
+  }
+  return { root, P, type: src.type };
+}
+function findByPath(srcRoot, dstRoot, obj) {
+  const path = [];
+  for (let o = obj; o && o !== srcRoot; o = o.parent) path.unshift(o.parent.children.indexOf(o));
+  let d = dstRoot;
+  for (const i of path) d = d.children[i];
+  return d;
+}
 export function buildMinionModel(type, team, superM) {
+  const key = type + team + (superM ? 's' : '');
+  if (!minionCache.has(key)) {
+    const m = buildMinionModelRaw(type, team, superM);
+    optimizeModel(m.root, keepSet(m.P));
+    minionCache.set(key, m);
+  }
+  const c = cloneRig(minionCache.get(key));
+  return c;
+}
+function buildMinionModelRaw(type, team, superM) {
   const tc = team === 0 ? '#3d7dff' : '#e8413a';
   const tc2 = team === 0 ? '#bcd6ff' : '#ffc9b8';
   if (type === 'siege') {
@@ -309,6 +379,7 @@ export function buildTowerModel(team, tier) {
   ring.rotation.x = Math.PI / 2;
   const light = mesh(G.sph(1.4, 10, 8), glow(tc, 0.15), 0, 7, 0, root);
   if (tier === 2) root.scale.setScalar(1.15);
+  optimizeModel(root, new Set([crystal, ring, light]));
   return { root, P: { crystal, ring, light }, type: 'tower' };
 }
 

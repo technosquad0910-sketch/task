@@ -228,12 +228,12 @@ export class Effects {
       }
       case 'shield': case 'aura': case 'roots': case 'mark': {
         let mesh;
-        if (e.type === 'shield') mesh = new THREE.Mesh(new THREE.SphereGeometry(1.4, 16, 12), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false }));
+        if (e.type === 'shield') mesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, 1), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.3, wireframe: true, depthWrite: false }));
         else if (e.type === 'aura') { mesh = new THREE.Mesh(this.ringGeo, this.ringMat(col, 0.8)); mesh.scale.set(1.6, 1, 1.6); }
         else if (e.type === 'roots') { mesh = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.12, 6, 12), new THREE.MeshStandardMaterial({ color: col })); mesh.rotation.x = Math.PI / 2; }
         else { mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.4), new THREE.MeshBasicMaterial({ color: col, transparent: true })); }
         this.scene.add(mesh);
-        this.items.push({ mesh, t: 0, dur: e.dur || 1, kind: 'follow', unit: e.unit, yOff: e.type === 'shield' ? 1.1 : e.type === 'mark' ? 3.4 : 0.15, op: e.type === 'shield' ? 0.25 : 0.8, disposeMat: true,
+        this.items.push({ mesh, t: 0, dur: e.dur || 1, kind: 'follow', unit: e.unit, yOff: e.type === 'shield' ? 1.3 : e.type === 'mark' ? 4.6 : 0.15, op: e.type === 'shield' ? 0.35 : 0.8, disposeMat: true,
           update: e.type === 'aura' ? (it) => { const p = getPos(view, e.unit); if (p && Math.random() < 0.4) P.emit(p.x + (Math.random() - 0.5) * 1.2, p.y + 0.3, p.z + (Math.random() - 0.5) * 1.2, col, { speed: 0.3, vy: 2.5, size: 0.6, life: 0.6, grav: 0 }); void it; } : null });
         break;
       }

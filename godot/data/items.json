@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "categories": ["Attack", "Magic", "Defense", "Boots"],
+  "items": [
+    { "id": "ember_blade", "name": "Blade of Embers", "cat": "Attack", "cost": 2050, "stats": { "atk": 60, "cdr": 0.1 }, "desc": "+60 Physical Attack, +10% Cooldown Reduction" },
+    { "id": "windrunner_bow", "name": "Windrunner Bow", "cat": "Attack", "cost": 2000, "stats": { "atk": 20, "as": 0.4, "ms": 0.3 }, "desc": "+20 Physical Attack, +40% Attack Speed, +0.3 Movement Speed" },
+    { "id": "crimson_fang", "name": "Crimson Fang", "cat": "Attack", "cost": 2050, "stats": { "atk": 40, "lifesteal": 0.2 }, "desc": "+40 Physical Attack, +20% Lifesteal" },
+    { "id": "stormbreaker", "name": "Stormbreaker Axe", "cat": "Attack", "cost": 2300, "stats": { "atk": 65, "cdr": 0.15, "ppen": 15 }, "desc": "+65 Physical Attack, +15% Cooldown Reduction, +15 Physical Penetration" },
+    { "id": "twilight_edge", "name": "Twilight Edge", "cat": "Attack", "cost": 2400, "stats": { "atk": 70, "crit": 0.25 }, "desc": "+70 Physical Attack, +25% Critical Chance" },
+    { "id": "gale_talon", "name": "Gale Talon", "cat": "Attack", "cost": 2200, "stats": { "crit": 0.3, "as": 0.25, "atk": 15 }, "desc": "+30% Critical Chance, +25% Attack Speed, +15 Physical Attack" },
+    { "id": "titan_cleaver", "name": "Titan Cleaver", "cat": "Attack", "cost": 2200, "stats": { "atk": 45, "hp": 450, "ppen": 10 }, "desc": "+45 Physical Attack, +450 HP, +10 Physical Penetration" },
+    { "id": "starfire_staff", "name": "Starfire Staff", "cat": "Magic", "cost": 2200, "stats": { "mp": 100, "mana": 200 }, "desc": "+100 Magic Power, +200 Mana" },
+    { "id": "void_crown", "name": "Void Crown", "cat": "Magic", "cost": 2300, "stats": { "mp": 75, "mpen": 20 }, "desc": "+75 Magic Power, +20 Magic Penetration" },
+    { "id": "frost_wand", "name": "Wand of Frost", "cat": "Magic", "cost": 2100, "stats": { "mp": 60, "hp": 400, "ms": 0.3 }, "desc": "+60 Magic Power, +400 HP, +0.3 Movement Speed" },
+    { "id": "sage_hourglass", "name": "Sage's Hourglass", "cat": "Magic", "cost": 2050, "stats": { "mp": 60, "cdr": 0.2, "mana": 400 }, "desc": "+60 Magic Power, +20% Cooldown Reduction, +400 Mana" },
+    { "id": "soul_lantern", "name": "Soul Lantern", "cat": "Magic", "cost": 2100, "stats": { "mp": 70, "spellvamp": 0.15 }, "desc": "+70 Magic Power, +15% Spell Vamp" },
+    { "id": "titan_plate", "name": "Titan Plate", "cat": "Defense", "cost": 1900, "stats": { "hp": 950 }, "desc": "+950 HP" },
+    { "id": "guardian_mail", "name": "Guardian Mail", "cat": "Defense", "cost": 2000, "stats": { "armor": 50, "hp": 450 }, "desc": "+50 Armor, +450 HP" },
+    { "id": "runic_cloak", "name": "Runic Cloak", "cat": "Defense", "cost": 2000, "stats": { "mdef": 50, "hp": 550 }, "desc": "+50 Magic Defense, +550 HP" },
+    { "id": "thornmail", "name": "Thornmail of Ages", "cat": "Defense", "cost": 2100, "stats": { "armor": 70, "reflect": 0.2 }, "desc": "+70 Armor. Reflects 20% of basic attack damage taken." },
+    { "id": "phoenix_heart", "name": "Phoenix Heart", "cat": "Defense", "cost": 2300, "stats": { "hp": 1100, "regen": 25 }, "desc": "+1100 HP, +25 HP Regen per second" },
+    { "id": "aegis_dawn", "name": "Aegis of Dawn", "cat": "Defense", "cost": 2200, "stats": { "armor": 35, "mdef": 35, "cdr": 0.15 }, "desc": "+35 Armor, +35 Magic Defense, +15% Cooldown Reduction" },
+    { "id": "swift_boots", "name": "Swift Boots", "cat": "Boots", "cost": 700, "stats": { "ms": 0.9, "as": 0.15 }, "desc": "+0.9 Movement Speed, +15% Attack Speed", "boots": true },
+    { "id": "mystic_treads", "name": "Mystic Treads", "cat": "Boots", "cost": 700, "stats": { "ms": 0.9, "mpen": 10 }, "desc": "+0.9 Movement Speed, +10 Magic Penetration", "boots": true },
+    { "id": "warden_boots", "name": "Warden Boots", "cat": "Boots", "cost": 700, "stats": { "ms": 0.9, "armor": 22 }, "desc": "+0.9 Movement Speed, +22 Armor", "boots": true },
+    { "id": "sage_sandals", "name": "Sage Sandals", "cat": "Boots", "cost": 700, "stats": { "ms": 0.9, "cdr": 0.1 }, "desc": "+0.9 Movement Speed, +10% Cooldown Reduction", "boots": true }
+  ],
+  "builds": {
+    "Fighter": ["warden_boots", "stormbreaker", "crimson_fang", "titan_cleaver", "guardian_mail", "phoenix_heart"],
+    "Tank": ["warden_boots", "titan_plate", "guardian_mail", "runic_cloak", "thornmail", "aegis_dawn"],
+    "Assassin": ["swift_boots", "ember_blade", "twilight_edge", "stormbreaker", "crimson_fang", "guardian_mail"],
+    "Mage": ["mystic_treads", "starfire_staff", "sage_hourglass", "void_crown", "soul_lantern", "runic_cloak"],
+    "Marksman": ["swift_boots", "windrunner_bow", "gale_talon", "twilight_edge", "crimson_fang", "guardian_mail"],
+    "Support": ["sage_sandals", "sage_hourglass", "frost_wand", "aegis_dawn", "runic_cloak", "phoenix_heart"]
+  }
+}

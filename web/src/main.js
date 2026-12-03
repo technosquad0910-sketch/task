@@ -51,6 +51,7 @@ function startMatch(cfg) {
   });
   session = s;
   window.__game = game; // debugging / automated tests
+  window.__view = view;
   requestAnimationFrame(loop);
 }
 
@@ -80,8 +81,8 @@ function loop(now) {
   s.view.render(s.paused ? 0 : dt, Math.min(1, s.acc / STEP));
   s.hud.update(dt);
   if (s.game.over) {
-    s.overT += dt;
-    if (s.overT > 3 && !s.resultsShown) {
+    s.overAt ??= now;
+    if (now - s.overAt > 3000 && !s.resultsShown) {
       s.resultsShown = true;
       const cfg = s.cfg;
       menus.results(s.game, () => { endMatch(); menus.loading(cfg.blue, cfg.red, () => startMatch(cfg)); }, () => { endMatch(); menus.title(); });

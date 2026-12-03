@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "maxLevel": 15,
+  "xpTable": [0, 160, 360, 600, 880, 1200, 1560, 1960, 2400, 2880, 3400, 3960, 4560, 5200, 5880],
+  "ultLevels": [4, 8, 12],
+  "startGold": 400,
+  "passiveGoldPerSec": 4.5,
+  "respawnBase": 6,
+  "respawnPerLevel": 2.2,
+  "heroKillGold": 300,
+  "assistGold": 120,
+  "heroKillXp": 220,
+  "xpShareRadius": 16,
+  "goldShareRadius": 16,
+  "minion": {
+    "firstWave": 15, "interval": 30, "siegeEvery": 3,
+    "melee": { "hp": 650, "atk": 28, "armor": 10, "mdef": 5, "as": 0.8, "range": 1.6, "ms": 5.2, "gold": 28, "xp": 45, "radius": 0.6 },
+    "caster": { "hp": 420, "atk": 40, "armor": 5, "mdef": 5, "as": 0.7, "range": 6.5, "ms": 5.2, "gold": 24, "xp": 40, "radius": 0.55 },
+    "siege": { "hp": 1400, "atk": 70, "armor": 25, "mdef": 20, "as": 0.6, "range": 7.5, "ms": 5.0, "gold": 60, "xp": 80, "radius": 0.9 },
+    "scalePerMinute": 0.045
+  },
+  "tower": { "hp": 6800, "atk": 360, "armor": 60, "mdef": 60, "as": 0.85, "range": 8.5, "gold": 300, "teamGold": 80, "rampPerShot": 0.25, "baseHp": 8000 },
+  "nexus": { "hp": 9500, "armor": 50, "mdef": 50, "range": 9, "atk": 500, "as": 1.0 },
+  "fountain": { "radius": 11, "healPerSec": 0.18, "laserDps": 2500 },
+  "monsters": {
+    "ember": { "name": "Ember Sprite", "hp": 2600, "atk": 70, "armor": 15, "mdef": 15, "as": 0.8, "range": 2.2, "gold": 120, "xp": 160, "radius": 1.2, "buff": "ember", "respawn": 90 },
+    "frost": { "name": "Frost Spirit", "hp": 2600, "atk": 70, "armor": 15, "mdef": 15, "as": 0.8, "range": 2.2, "gold": 120, "xp": 160, "radius": 1.2, "buff": "frost", "respawn": 90 },
+    "wolf":  { "name": "Ash Wolf", "hp": 1200, "atk": 45, "armor": 8, "mdef": 8, "as": 1.0, "range": 1.8, "gold": 60, "xp": 80, "radius": 0.8, "respawn": 60 },
+    "beetle": { "name": "Crystal Beetle", "hp": 1400, "atk": 40, "armor": 20, "mdef": 5, "as": 0.8, "range": 1.8, "gold": 65, "xp": 85, "radius": 0.9, "respawn": 60 },
+    "golem": { "name": "Ancient Golem", "hp": 9000, "atk": 160, "armor": 40, "mdef": 40, "as": 0.7, "range": 3.2, "gold": 300, "teamGold": 120, "xp": 300, "radius": 2.4, "respawn": 120, "spawn": 120 },
+    "wyrm":  { "name": "Eternal Wyrm", "hp": 16000, "atk": 260, "armor": 55, "mdef": 55, "as": 0.7, "range": 4.5, "gold": 400, "teamGold": 200, "xp": 500, "radius": 3.2, "buff": "wyrm", "respawn": 180, "spawn": 480 }
+  },
+  "buffs": {
+    "ember": { "duration": 60, "desc": "Attacks burn enemies and deal bonus true damage." },
+    "frost": { "duration": 60, "desc": "+20% Cooldown Reduction and mana regeneration." },
+    "wyrm":  { "duration": 90, "desc": "Allied minions are empowered; team gains bonus attack and regen." }
+  },
+  "battleSpells": {
+    "flash": { "name": "Flash", "cd": 120, "range": 5, "desc": "Teleport a short distance." },
+    "heal": { "name": "Heal", "cd": 90, "desc": "Restore 15% max HP to yourself and nearby allies." }
+  },
+  "recallTime": 6
+}
