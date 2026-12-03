@@ -42,6 +42,10 @@ function startMatch(cfg) {
     onSurrender: () => { game.over = true; game.winner = 1 - game.player.team; game.emit('gameOver', { winner: game.winner }); },
   });
   const ctl = new PlayerController(game, view, hud);
+  setTimeout(() => hud.announce('Welcome to the Eternal Battleground!', 'objective'), 800);
+  game.schedule(10, () => game.emit('announce', { text: 'Minions will spawn in 5 seconds', kind: 'objective' }));
+  let firstBlood = false;
+  game.on('heroKill', (e) => { if (!firstBlood) { firstBlood = true; setTimeout(() => hud.announce(`FIRST BLOOD — ${e.killer?.name || 'Turret'}!`, e.victim.team === game.player.team ? 'bad' : 'good'), 1200); } });
   s.hud = hud; s.ctl = ctl;
   game.on('gameOver', (e) => {
     const loser = game.nexus.find((n) => n.team !== e.winner);

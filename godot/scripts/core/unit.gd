@@ -109,7 +109,9 @@ var last_attack_on_hero: float = -9.0
 
 
 ## o: {kind, team, x, z, face?, radius?, base:{...}, static?, dtype?, melee?, projectile?, gold?, xp?}
-func _init(o: Dictionary = {}) -> void:
+## (Constructor args are passed through setup() instead of _init so subclasses
+## never have to reason about implicit parent-constructor calls.)
+func setup(o: Dictionary):
 	id = alloc_id()
 	kind = o.get("kind", "")
 	team = int(o.get("team", 0))
@@ -135,6 +137,7 @@ func _init(o: Dictionary = {}) -> void:
 	projectile = pr if pr is String else ""
 	gold_value = float(o.get("gold", 0.0))
 	xp_value = float(o.get("xp", 0.0))
+	return self
 
 
 func hp_pct() -> float:
