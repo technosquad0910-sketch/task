@@ -1,0 +1,7 @@
+node_modules/
+web/dist/
+android/build/
+android/*.apk
+!builds/*.apk
+*.log
+.DS_Store
