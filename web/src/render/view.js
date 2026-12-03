@@ -196,12 +196,13 @@ export class GameView {
     const camPos = this.camera.position;
     const viewR2 = 70 * 70;
 
+    g.updateVision(g.player.team);
     for (const u of g.units) {
       seen.add(u.id);
       const v = this.ensureUnit(u);
       const x = u.px + (u.x - u.px) * alpha, z = u.pz + (u.z - u.pz) * alpha;
       const near = u === g.player || (x - this.focus.x) ** 2 + (z - this.focus.z) ** 2 < viewR2;
-      v.root.visible = near && !(u.kind === 'hero' && u.respawnTimer > 0 && !u.alive && v.deathT > 2.5);
+      v.root.visible = near && u.seen !== false && !(u.kind === 'hero' && u.respawnTimer > 0 && !u.alive && v.deathT > 2.5);
       if (!near) { if (v.label) v.label.style.display = 'none'; continue; }
       const gy = heightAt(x, z);
       v.root.position.set(x, gy + (u.y || 0), z);
@@ -224,7 +225,7 @@ export class GameView {
       v.root.scale.setScalar(v.root.scale.x + (tgtScale - v.root.scale.x) * Math.min(1, dt * 6));
 
       // health bar
-      const showBar = u.alive && (u.kind !== 'monster' || u.hp < u.stats.hp) && !(stealth && u.team !== g.player.team) && bar < this.maxBars;
+      const showBar = u.alive && u.seen !== false && (u.kind !== 'monster' || u.hp < u.stats.hp) && !(stealth && u.team !== g.player.team) && bar < this.maxBars;
       if (showBar) {
         const big = u.kind === 'hero';
         const hgt = u.kind === 'tower' ? 9.5 : u.kind === 'nexus' ? 11 : u.kind === 'hero' ? 3.9 : u.kind === 'monster' ? (u.monsterType === 'wyrm' ? 6 : u.monsterType === 'golem' ? 6 : 3) : 2.2;
@@ -263,7 +264,7 @@ export class GameView {
       }
       // hero labels
       if (v.label) {
-        const show = u.alive && !(stealth && u.team !== g.player.team);
+        const show = u.alive && u.seen !== false && !(stealth && u.team !== g.player.team);
         if (show) {
           proj.set(x, gy + 4.5, z).project(this.camera);
           v.label.style.display = proj.z < 1 ? '' : 'none';

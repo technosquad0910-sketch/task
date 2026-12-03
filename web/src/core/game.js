@@ -742,6 +742,23 @@ export class Game {
     }
   }
 
+  // Vision: is unit u seen by team? (allied units/structures within sight radius)
+  visibleTo(u, team) {
+    if (u.team === team || u.kind === 'tower' || u.kind === 'nexus') return true;
+    if (u.untargetable) return false;
+    for (const o of this.units) {
+      if (!o.alive || o.team !== team) continue;
+      const r = o.kind === 'tower' || o.kind === 'nexus' ? 15 : o.kind === 'hero' ? 14 : 9;
+      if (dist2(o.x, o.z, u.x, u.z) < r * r) return true;
+    }
+    return false;
+  }
+  updateVision(team) {
+    if (this.time - (this._visT ?? -1) < 0.2) return;
+    this._visT = this.time;
+    for (const u of this.units) u.seen = this.visibleTo(u, team);
+  }
+
   // Convenience for UI
   teamHeroes(team) { return this.heroes.filter((h) => h.team === team); }
 }

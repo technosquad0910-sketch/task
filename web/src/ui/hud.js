@@ -153,7 +153,7 @@ export class HUD {
     const P = this.mmP, game = this.game, me = game.player;
     g.drawImage(this.mmBg, 0, 0);
     for (const u of game.units) {
-      if (!u.alive) continue;
+      if (!u.alive || u.seen === false) continue;
       const x = P(u.x), y = P(u.z);
       const col = u.team === 0 ? '#5ab4ff' : u.team === 1 ? '#ff5a5a' : '#ffd24a';
       if (u.kind === 'minion') { g.fillStyle = col; g.fillRect(x - 1.5, y - 1.5, 3, 3); }
@@ -162,7 +162,7 @@ export class HUD {
     }
     for (const u of game.heroes) {
       if (!u.alive) continue;
-      if (u.team !== me.team && u.untargetable) continue;
+      if (u.team !== me.team && (u.untargetable || u.seen === false)) continue;
       const x = P(u.x), y = P(u.z);
       g.fillStyle = u.team === 0 ? '#2a7aff' : '#ff3030';
       g.strokeStyle = u === me ? '#7affb0' : '#fff';
