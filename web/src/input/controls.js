@@ -63,7 +63,7 @@ export class PlayerController {
     const atkUp = () => { this.attackHeld = false; atk.classList.remove('pressed'); };
     atk.addEventListener('pointerup', atkUp); atk.addEventListener('pointercancel', atkUp); atk.addEventListener('pointerleave', atkUp);
     this.hud.el.spellBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); this.castSpell(); });
-    this.hud.el.recallBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); this.game.startRecall(this.hero); });
+    this.hud.el.recallBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); this.game.issue({ t: 'recall' }); });
   }
 
   bindSkillButton(btn, idx) {
@@ -131,7 +131,9 @@ export class PlayerController {
       }
       if (best) aim.unit = best;
     } else if (w.explicit) aim = { x: w.x, z: w.z };
-    if (!this.game.tryCast(h, a.idx, aim)) this.hud.flashSkill(a.idx);
+    const cmd = { t: 'cast', i: a.idx };
+    if (aim.unit) cmd.u = aim.unit.id; else if (aim.x !== undefined) { cmd.x = aim.x; cmd.z = aim.z; }
+    if (this.game.issue(cmd) === false) this.hud.flashSkill(a.idx);
   }
 
   castSpell() {
@@ -140,7 +142,7 @@ export class PlayerController {
     if (this.joy.active && (this.joy.x || this.joy.y)) { dx = this.joy.x; dz = this.joy.y; }
     else if (this.moveVec) { dx = this.moveVec.x; dz = this.moveVec.z; }
     else if (this.mouse.inside && !this.isTouch) { const p = this.view.screenToGround(this.mouse.x, this.mouse.y); dx = p.x - h.x; dz = p.z - h.z; }
-    this.game.castSpell(h, dx !== undefined ? { dx, dz } : undefined);
+    this.game.issue(dx !== undefined ? { t: 'spell', dx, dz } : { t: 'spell' });
   }
 
   pickAttackTarget() {
@@ -164,13 +166,18 @@ export class PlayerController {
     if (!h.alive) return;
     const cur = h.target;
     const t = cur && this.game.canTarget(h, cur) && dist(h.x, h.z, cur.x, cur.z) < h.stats.range + 5 ? cur : this.pickAttackTarget();
-    if (t) { h.target = t; h.path = null; h.goal = null; h.moveDir = null; if (h.recall > 0) h.recall = 0; }
+    if (!t) return;
+    const now = performance.now();
+    if (t === h.target && !h.goal && !h.moveDir) return;
+    if (this._lastAtk && this._lastAtk.id === t.id && now - this._lastAtk.at < 300) return; // online: wait for the server
+    this._lastAtk = { id: t.id, at: now };
+    this.game.issue({ t: 'atk', id: t.id });
   }
 
   moveClick(p) {
     const h = this.hero;
-    h.target = null; h.moveDir = null;
-    this.game.moveTo(h, p.x, p.z);
+    void h;
+    this.game.issue({ t: 'go', x: p.x, z: p.z });
     this.view.effects.handle({ type: 'ring', x: p.x, z: p.z, radius: 0.8, color: '#7affb0', dur: 0.35 }, this.view);
   }
   clickTarget(p) {
@@ -181,7 +188,7 @@ export class PlayerController {
       const d = dist(p.x, p.z, u.x, u.z) - u.radius;
       if (d < bd) { bd = d; best = u; }
     }
-    if (best) { h.target = best; h.path = null; h.goal = null; }
+    if (best) { void h; this.game.issue({ t: 'atk', id: best.id }); }
   }
 
   onKey(e, down) {
@@ -192,7 +199,7 @@ export class PlayerController {
     const skillKeys = { q: 0, e: 1, r: 2, 1: 0, 2: 1, 3: 2 };
     if (k in skillKeys) {
       const idx = skillKeys[k];
-      if (down && (e.ctrlKey || e.altKey)) { e.preventDefault(); this.hero.levelSkill(idx); return; }
+      if (down && (e.ctrlKey || e.altKey)) { e.preventDefault(); this.game.issue({ t: 'lvl', i: idx }); return; }
       if (down && !e.repeat) {
         if (this.hero.skillLv[idx] > 0) this.aiming = { idx, mode: 'key', moved: true };
       } else if (!down && this.aiming && this.aiming.mode === 'key' && this.aiming.idx === idx) {
@@ -205,11 +212,11 @@ export class PlayerController {
     if (e.repeat) return;
     if (k === ' ' || k === 'j') { e.preventDefault(); this.attackHeld = true; this.doAttack(); }
     else if (k === 'f') this.castSpell();
-    else if (k === 'b') this.game.startRecall(this.hero);
+    else if (k === 'b') this.game.issue({ t: 'recall' });
     else if (k === 'p') this.hud.toggleShop();
     else if (k === 'tab') { e.preventDefault(); this.hud.toggleScore(); }
     else if (k === 'escape') this.hud.togglePause();
-    else if (k === 'y') this.hero.autoPilot = !this.hero.autoPilot;
+    else if (k === 'y') this.game.issue({ t: 'auto', on: !this.hero.autoPilot });
   }
 
   update(dt) {
@@ -225,12 +232,10 @@ export class PlayerController {
     const L = Math.hypot(mx, mz);
     if (L > 0.15 && !h.autoPilot) {
       this.moveVec = { x: mx / L, z: mz / L };
-      h.moveDir = this.moveVec;
-      h.target = null; h.path = null; h.goal = null;
-      if (h.recall > 0) h.recall = 0;
+      this.sendMove(this.moveVec);
     } else {
       this.moveVec = null;
-      if (!h.autoPilot) h.moveDir = null;
+      if (!h.autoPilot) this.sendMove(null);
     }
     if (this.attackHeld && !this.moveVec && (!h.target || !this.game.canTarget(h, h.target))) this.doAttack();
     // aim indicator
@@ -242,6 +247,25 @@ export class PlayerController {
       this.view.showAim(h, def, pt);
     }
     this.view.audio && (this.view.audio.listener = { x: h.x, z: h.z });
+  }
+
+  // Movement direction is sent only when it changes (quantised to 64 directions),
+  // so online play sends a handful of commands per second, not one per frame.
+  sendMove(v) {
+    const now = performance.now();
+    if (!v) {
+      if (this._mv === null) return;
+      this._mv = null; this._mvAt = now;
+      this.game.issue({ t: 'mv', x: 0, z: 0 });
+      return;
+    }
+    const q = Math.round(Math.atan2(v.x, v.z) / (Math.PI * 2) * 64) & 63;
+    const stale = this.game.net && this.hero.moveDir === null && now - (this._mvAt || 0) > 400; // resend if lost behind a server-side reset
+    if (q === this._mv && !stale && (this.hero.moveDir || this.game.net)) return;
+    if (this._mv !== null && this._mv !== undefined && q !== this._mv && now - (this._mvAt || 0) < 50) return;
+    this._mv = q; this._mvAt = now;
+    const a = q / 64 * Math.PI * 2;
+    this.game.issue({ t: 'mv', x: Math.round(Math.sin(a) * 1000) / 1000, z: Math.round(Math.cos(a) * 1000) / 1000 });
   }
 
   dispose() {

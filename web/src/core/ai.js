@@ -116,7 +116,7 @@ export class HeroAI {
   constructor(game, h) {
     this.game = game;
     this.h = h;
-    this.t = Math.random() * 0.3;
+    this.t = game.rng() * 0.3;
     this.diff = DIFF[game.difficulty] || DIFF.normal;
     this.mode = 'lane';
     this.focus = null;
@@ -159,7 +159,7 @@ export class HeroAI {
   update(dt) {
     this.t -= dt;
     if (this.t > 0) return;
-    this.t = this.diff.react * (0.8 + Math.random() * 0.4);
+    this.t = this.diff.react * (0.8 + this.game.rng() * 0.4);
     const h = this.h, g = this.game;
     if (!h.alive) return;
     if (h.skillPoints > 0) this.autoLevel();
@@ -277,7 +277,7 @@ export class HeroAI {
     const order = [2, 0, 1];
     for (const i of order) {
       if (h.skillLv[i] <= 0 || h.cds[i] > 0 || h.mana < h.manaCost(i)) continue;
-      if (Math.random() > this.diff.skillChance) continue;
+      if (this.game.rng() > this.diff.skillChance) continue;
       if (this.tryAbility(i, t, enemies, allies)) return;
     }
     // reposition for ranged kiting is implicit (attack-move)
@@ -287,7 +287,7 @@ export class HeroAI {
     const err = this.diff.aim;
     let vx = 0, vz = 0;
     if (t.moving) { vx = (t.x - t.px) / this.game.constructor.STEP; vz = (t.z - t.pz) / this.game.constructor.STEP; }
-    return { x: t.x + vx * time * 0.7 + (Math.random() - 0.5) * err, z: t.z + vz * time * 0.7 + (Math.random() - 0.5) * err };
+    return { x: t.x + vx * time * 0.7 + (this.game.rng() - 0.5) * err, z: t.z + vz * time * 0.7 + (this.game.rng() - 0.5) * err };
   }
 
   tryAbility(i, t, enemies, allies) {

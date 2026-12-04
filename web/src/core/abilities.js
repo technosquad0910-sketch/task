@@ -141,7 +141,7 @@ const IMPL = {
     const dmg = skillDamage(h, 2);
     game.vfx('telegraph', { x: A.x, z: A.z, radius: a.radius, color: '#ff8a3a', dur: 1.6 });
     for (let i = 0; i < 3; i++) {
-      game.vfx('meteor', { x: A.x + (Math.random() - 0.5) * 2, z: A.z + (Math.random() - 0.5) * 2, radius: a.radius, color: '#ff7a2a', delay: 0.15 + i * 0.5, fall: 0.35 });
+      game.vfx('meteor', { x: A.x + (game.rng() - 0.5) * 2, z: A.z + (game.rng() - 0.5) * 2, radius: a.radius, color: '#ff7a2a', delay: 0.15 + i * 0.5, fall: 0.35 });
       game.schedule(0.5 + i * 0.5, () => {
         for (const e of enemiesInCircle(game, h, A.x, A.z, a.radius)) hitSkill(game, h, e, dmg, 'magic');
         game.emit('shake', { power: 0.35 });
@@ -368,7 +368,7 @@ const IMPL = {
     const dmg = skillDamage(h, 2);
     game.vfx('telegraph', { x: A.x, z: A.z, radius: a.radius, color: '#ff6a1a', dur: 2.2 });
     for (let i = 0; i < 8; i++) {
-      const rx = A.x + (Math.random() - 0.5) * a.radius * 1.2, rz = A.z + (Math.random() - 0.5) * a.radius * 1.2;
+      const rx = A.x + (game.rng() - 0.5) * a.radius * 1.2, rz = A.z + (game.rng() - 0.5) * a.radius * 1.2;
       game.vfx('meteor', { x: rx, z: rz, radius: 2.2, color: '#ff8a2a', delay: i * 0.25, fall: 0.3, small: true });
       game.schedule(i * 0.25 + 0.3, () => {
         for (const e of enemiesInCircle(game, h, A.x, A.z, a.radius)) hitSkill(game, h, e, dmg, 'phys');

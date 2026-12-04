@@ -56,13 +56,13 @@ export class HUD {
     el.gold = el.shopBtn.querySelector('#gold');
     el.shopBtn.onclick = () => this.toggleShop();
     el.quickBuy = h('button', 'quick-buy', '');
-    el.quickBuy.onclick = () => { const id = this.nextRecommended(); if (id) game.buyItem(p, id); };
+    el.quickBuy.onclick = () => { const id = this.nextRecommended(); if (id) game.issue({ t: 'buy', id }); };
     left.append(el.shopBtn, el.quickBuy);
     root.appendChild(left);
     const tr = h('div', 'hud-rightbtns');
     const scoreBtn = h('button', 'icon-btn', '☰'); scoreBtn.title = 'Scoreboard (Tab)'; scoreBtn.onclick = () => this.toggleScore();
     const pauseBtn = h('button', 'icon-btn', '⏸'); pauseBtn.title = 'Menu (Esc)'; pauseBtn.onclick = () => this.togglePause();
-    el.autoBtn = h('button', 'icon-btn', 'AI'); el.autoBtn.title = 'Auto-pilot (Y)'; el.autoBtn.onclick = () => { p.autoPilot = !p.autoPilot; };
+    el.autoBtn = h('button', 'icon-btn', 'AI'); el.autoBtn.title = 'Auto-pilot (Y)'; el.autoBtn.onclick = () => { game.issue({ t: 'auto', on: !p.autoPilot }); };
     tr.append(el.autoBtn, scoreBtn, pauseBtn);
     root.appendChild(tr);
 
@@ -97,7 +97,7 @@ export class HUD {
       const cd = h('div', 'cd'); b.appendChild(cd);
       const lv = h('div', 'lvdots'); b.appendChild(lv);
       const up = h('button', `skill-up u${i}`, '+');
-      up.onclick = (e) => { e.stopPropagation(); p.levelSkill(i); };
+      up.onclick = (e) => { e.stopPropagation(); game.issue({ t: 'lvl', i }); };
       sk.append(b, up);
       el.skillBtns.push(b); el.skillCd.push(cd); el.skillUp.push(up); el.skillLv.push(lv);
     }
@@ -271,7 +271,7 @@ export class HUD {
     const hasBoots = it.boots && p.items.some((x) => g.itemsById[x].boots);
     const btn = h('button', 'buy-btn', hasBoots ? 'Boots owned' : p.items.length >= 6 ? 'Inventory full' : `Buy <span class="coin"></span>${it.cost}`);
     btn.disabled = p.gold < it.cost || p.items.length >= 6 || hasBoots;
-    btn.onclick = () => { if (g.buyItem(p, it.id)) { this.renderShop(); this.selectItem(it); } };
+    btn.onclick = () => { const r = g.issue({ t: 'buy', id: it.id }); if (r !== false) { const re = () => { this.renderShop(); this.selectItem(it); }; if (g.net) setTimeout(re, 150); else re(); } };
     d.appendChild(btn);
   }
   renderInv() {
@@ -281,7 +281,7 @@ export class HUD {
     for (let i = 0; i < 6; i++) {
       const id = p.items[i];
       const slot = h('button', 'inv-slot');
-      if (id) { slot.appendChild(this.itemIcon(g.itemsById[id])); slot.title = g.itemsById[id].name; slot.onclick = () => { g.sellItem(p, i); this.renderShop(); }; }
+      if (id) { slot.appendChild(this.itemIcon(g.itemsById[id])); slot.title = g.itemsById[id].name; slot.onclick = () => { g.issue({ t: 'sell', i }); if (g.net) setTimeout(() => this.renderShop(), 150); else this.renderShop(); }; }
       inv.appendChild(slot);
     }
     this.el.shop.querySelector('#sg').textContent = Math.floor(p.gold);
@@ -325,7 +325,7 @@ export class HUD {
     vs.oninput = () => a.setVolume('sfx', +vs.value);
     const as = p.querySelector('#autoskill');
     as.checked = !!this.game.player.autoSkill;
-    as.onchange = () => { this.game.player.autoSkill = as.checked; if (as.checked) this.game.player.ai.autoLevel(); };
+    as.onchange = () => { this.game.issue({ t: 'autoskill', on: as.checked }); };
     const sf = p.querySelector('#showfps');
     sf.checked = !!this.opts.settings.showFps;
     sf.onchange = () => { this.opts.settings.showFps = sf.checked; this.opts.saveSettings?.(); };

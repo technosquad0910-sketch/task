@@ -1,0 +1,16 @@
+{
+  "name": "legends-of-eternity-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Online multiplayer, accounts and ranked server for Legends of Eternity (authoritative lockstep).",
+  "main": "index.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node tests/api.test.mjs && node tests/match.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

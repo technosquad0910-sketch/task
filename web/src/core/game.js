@@ -1,16 +1,21 @@
 // Game simulation: the authoritative match state. Renderer-agnostic.
 // Fixed timestep (Game.STEP). All gameplay rules live here and in abilities.js / ai.js.
-import { Unit, Hero, Projectile, TEAM_BLUE, TEAM_RED, TEAM_NEUTRAL, resetIds } from './entities.js';
+import { Unit, Hero, Projectile, TEAM_BLUE, TEAM_RED, TEAM_NEUTRAL, resetIds, getNextId, setNextId } from './entities.js';
 import { MAP, BASES, towerLayout, lanePath, campLayout, buildObstacles, NavGrid } from './map.js';
-import { clamp, dist, dist2, norm, angleOf, levelValue } from './util.js';
+import { clamp, dist, dist2, norm, angleOf, levelValue, mulberry32 } from './util.js';
 import { castAbility, onBasicAttackHit, passiveTick } from './abilities.js';
 import { HeroAI, minionThink, towerThink, monsterThink } from './ai.js';
 
 export class Game {
   static STEP = 1 / 30;
 
-  constructor({ heroesData, itemsData, balance, blueHeroes, redHeroes, playerHero, difficulty = 'normal', playerSpell = 'flash' }) {
+  // humans: [{ team, heroId, spell, name }] — heroes controlled by people (offline: just the local player).
+  // local: index into humans of the hero this client controls (null on a headless server).
+  constructor({ heroesData, itemsData, balance, blueHeroes, redHeroes, playerHero, difficulty = 'normal', playerSpell = 'flash', seed, humans, local = 0 }) {
     resetIds();
+    this.seed = (seed ?? Math.floor(Math.random() * 2 ** 31)) >>> 0;
+    this.rng = mulberry32(this.seed);
+    this.tick = 0;
     this.heroesData = heroesData;
     this.heroDefs = Object.fromEntries(heroesData.heroes.map((h) => [h.id, h]));
     this.itemsData = itemsData;
@@ -46,19 +51,28 @@ export class Game {
     });
     spawnTeam(TEAM_BLUE, blueHeroes);
     spawnTeam(TEAM_RED, redHeroes);
-    this.player = this.heroes.find((h) => h.team === TEAM_BLUE && h.heroId === playerHero) || this.heroes[0];
-    this.player.isPlayer = true;
-    this.player.battleSpell = playerSpell;
+    if (!humans) humans = [{ team: TEAM_BLUE, heroId: playerHero, spell: playerSpell }];
+    this.humans = [];
+    for (const hu of humans) {
+      const h = this.heroes.find((x) => x.team === hu.team && x.heroId === hu.heroId && !x.isPlayer);
+      if (!h) continue;
+      h.isPlayer = true; h.human = true;
+      h.playerSpell = hu.spell || 'flash';
+      if (hu.name) h.playerName = hu.name;
+      this.humans.push(h);
+    }
+    this.player = (local !== null && this.humans[local]) || this.humans[0] || this.heroes[0];
     // AI for everyone else (player can toggle auto-pilot too)
     for (const team of [0, 1]) {
       const hs = this.heroes.filter((h) => h.team === team);
       HeroAI.assignLanes(hs);
       for (const h of hs) {
         h.ai = new HeroAI(this, h);
-        h.battleSpell = h.isPlayer ? playerSpell : (h.role === 'Support' || h.role === 'Tank' ? 'heal' : 'flash');
+        h.battleSpell = h.isPlayer ? h.playerSpell : (h.role === 'Support' || h.role === 'Tank' ? 'heal' : 'flash');
       }
     }
     void lanes;
+    this.nextId = getNextId();
   }
 
   // ------------------------------------------------------------ events
@@ -105,7 +119,7 @@ export class Game {
     u.recomputeStats(); u.hp = u.stats.hp;
     u.monsterType = camp.type; u.camp = camp; u.name = md.name;
     u.homeX = camp.x; u.homeZ = camp.z;
-    u.face = Math.random() * 6.28;
+    u.face = this.rng() * 6.28;
     camp.unit = u;
     this.units.push(u);
     this.emit('spawn', { unit: u });
@@ -130,7 +144,7 @@ export class Game {
           this.schedule(i * 0.9, () => {
             const d = m[type];
             const k = (superM ? 1.6 : 1) * scale * (empowered ? 1.3 : 1);
-            const u = new Unit({ kind: 'minion', team, x: path[0].x + (Math.random() - 0.5), z: path[0].z + (Math.random() - 0.5), radius: d.radius * (superM ? 1.25 : 1),
+            const u = new Unit({ kind: 'minion', team, x: path[0].x + (this.rng() - 0.5), z: path[0].z + (this.rng() - 0.5), radius: d.radius * (superM ? 1.25 : 1),
               melee: type === 'melee', projectile: type === 'melee' ? null : type === 'siege' ? 'cannon' : 'bolt',
               base: { hp: d.hp * k, atk: d.atk * k, armor: d.armor, mdef: d.mdef, as: d.as, range: d.range, ms: d.ms },
               gold: d.gold, xp: d.xp });
@@ -431,9 +445,94 @@ export class Game {
     this.emit('recallStart', { unit: h });
   }
 
+
+  // ------------------------------------------------------------ player commands
+  // Every human action goes through a plain-data command so that matches can be
+  // replayed / run in lockstep over the network. Offline, issue() applies at once;
+  // online, the network layer replaces issue() and applies commands at the tick
+  // the server assigns them to.
+  issue(cmd) { return this.applyCommand(this.player, cmd); }
+
+  unitById(id) { for (const u of this.units) if (u.id === id) return u; return null; }
+
+  applyCommand(h, c) {
+    if (!h || !c || this.over) return false;
+    setNextId(this.nextId);
+    try { return this._apply(h, c); } finally { this.nextId = getNextId(); }
+  }
+
+  _apply(h, c) {
+    const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+    switch (c.t) {
+      case 'mv': { // joystick / WASD direction; null x = release
+        const x = num(c.x), z = num(c.z);
+        if (x === null || z === null || (x === 0 && z === 0)) { if (!h.autoPilot) h.moveDir = null; return true; }
+        if (h.autoPilot) return false;
+        const n = norm(x, z);
+        h.moveDir = { x: n.x, z: n.z };
+        h.target = null; h.path = null; h.goal = null;
+        if (h.recall > 0) h.recall = 0;
+        return true;
+      }
+      case 'go': {
+        const x = num(c.x), z = num(c.z);
+        if (x === null || z === null) return false;
+        h.target = null; h.moveDir = null;
+        this.moveTo(h, x, z);
+        return true;
+      }
+      case 'atk': {
+        const t = this.unitById(c.id);
+        if (!h.alive || !t || !this.canTarget(h, t)) return false;
+        h.target = t; h.path = null; h.goal = null; h.moveDir = null;
+        if (h.recall > 0) h.recall = 0;
+        return true;
+      }
+      case 'cast': {
+        const i = c.i | 0;
+        if (i < 0 || i > 2) return false;
+        const aim = {};
+        if (c.u !== undefined) { const u = this.unitById(c.u); if (u) aim.unit = u; }
+        else if (num(c.x) !== null && num(c.z) !== null) { aim.x = c.x; aim.z = c.z; }
+        return this.tryCast(h, i, aim);
+      }
+      case 'spell': return this.castSpell(h, num(c.dx) !== null && num(c.dz) !== null ? { dx: c.dx, dz: c.dz } : undefined);
+      case 'recall': this.startRecall(h); return true;
+      case 'buy': return this.buyItem(h, String(c.id));
+      case 'sell': return this.sellItem(h, c.i | 0);
+      case 'lvl': return h.levelSkill(c.i | 0);
+      case 'auto': h.autoPilot = !!c.on; if (!h.autoPilot) { h.moveDir = null; } return true;
+      case 'autoskill': h.autoSkill = !!c.on; if (h.autoSkill && h.ai) h.ai.autoLevel(); return true;
+      case 'surrender': this.forceEnd(1 - h.team); return true;
+      default: return false;
+    }
+  }
+
+  forceEnd(winner) {
+    if (this.over) return;
+    this.over = true; this.winner = winner;
+    this.emit('gameOver', { winner });
+  }
+
+  // Cheap deterministic fingerprint of the match state (desync detection).
+  stateHash() {
+    let a = 0x811c9dc5 ^ this.tick;
+    const mix = (v) => { a = Math.imul(a ^ (Math.round(v * 64) | 0), 16777619) >>> 0; };
+    for (const u of this.units) { mix(u.id); mix(u.x); mix(u.z); mix(u.hp); }
+    for (const h of this.heroes) { mix(h.gold); mix(h.xp); mix(h.mana); }
+    mix(this.projectiles.length);
+    return a >>> 0;
+  }
+
   // ------------------------------------------------------------ simulation step
   update(dt) {
     if (this.over) return;
+    setNextId(this.nextId);
+    try { this.step(dt); } finally { this.nextId = getNextId(); }
+  }
+
+  step(dt) {
+    this.tick++;
     this.time += dt;
     // timers
     if (this.timers.length) {
@@ -474,7 +573,7 @@ export class Game {
       if (h.respawnTimer <= 0) {
         const b = BASES[h.team];
         h.alive = true; h.respawnTimer = 0;
-        h.x = h.px = b.spawn[0] + (Math.random() - 0.5) * 3; h.z = h.pz = b.spawn[1] + (Math.random() - 0.5) * 3;
+        h.x = h.px = b.spawn[0] + (this.rng() - 0.5) * 3; h.z = h.pz = b.spawn[1] + (this.rng() - 0.5) * 3;
         h.recomputeStats(); h.hp = h.stats.hp; h.mana = h.stats.mana;
         h.path = null; h.goal = null; h.target = null;
         this.emit('respawn', { unit: h });
@@ -552,7 +651,7 @@ export class Game {
     if (!t || !t.alive || !u.alive) return;
     let dmg = u.stats.atk;
     let crit = false;
-    if (u.kind === 'hero' && Math.random() < u.stats.crit) { dmg *= 1.75; crit = true; }
+    if (u.kind === 'hero' && this.rng() < u.stats.crit) { dmg *= 1.75; crit = true; }
     if (u.kind === 'tower' || u.kind === 'nexus') {
       if (t.kind === 'hero') {
         u.ramp = u.lastShot === t ? Math.min((u.ramp || 0) + this.balance.tower.rampPerShot, 1.5) : 0;
@@ -736,7 +835,7 @@ export class Game {
           h.mana = Math.min(h.stats.mana, h.mana + h.stats.mana * F.healPerSec * dt);
         } else {
           this.damage(null, h, F.laserDps * dt, 'true');
-          if (Math.random() < dt * 4) this.vfx('laser', { x: b.fountain[0], z: b.fountain[1], tx: h.x, tz: h.z, color: b.team === 0 ? '#5ab4ff' : '#ff5a5a' });
+          if (this.rng() < dt * 4) this.vfx('laser', { x: b.fountain[0], z: b.fountain[1], tx: h.x, tz: h.z, color: b.team === 0 ? '#5ab4ff' : '#ff5a5a' });
         }
       }
     }

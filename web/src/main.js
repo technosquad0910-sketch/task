@@ -39,7 +39,7 @@ function startMatch(cfg) {
   const hud = new HUD(hudRoot, game, {
     view, audio, settings, portrait: cfg.portrait, saveSettings: () => settings.save(),
     onPause: (on) => { s.paused = on; },
-    onSurrender: () => { game.over = true; game.winner = 1 - game.player.team; game.emit('gameOver', { winner: game.winner }); },
+    onSurrender: () => { game.issue({ t: 'surrender' }); },
   });
   const ctl = new PlayerController(game, view, hud);
   setTimeout(() => hud.announce('Welcome to the Eternal Battleground!', 'objective'), 800);

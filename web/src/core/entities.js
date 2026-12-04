@@ -3,6 +3,9 @@ import { clamp, levelValue } from './util.js';
 
 let NEXT_ID = 1;
 export function resetIds() { NEXT_ID = 1; }
+// Each Game keeps its own id counter so several matches can run in one process (server).
+export function getNextId() { return NEXT_ID; }
+export function setNextId(v) { NEXT_ID = v; }
 
 export const TEAM_BLUE = 0, TEAM_RED = 1, TEAM_NEUTRAL = 2;
 
