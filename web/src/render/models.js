@@ -3,6 +3,10 @@
 import * as THREE from 'three';
 import { mat, glow } from './materials.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { HERO_BUILDERS, ARCHETYPE_BUILDERS } from './heroes/builders.js';
+import { beginModel, finalize, portraitPose } from './heroes/kit.js';
+import { buildMinionKit } from './heroes/minions.js';
+export { setModelQuality } from './heroes/kit.js';
 
 // Merge the direct child meshes of every pivot that share a material into one
 // mesh (keeps pivots animatable, cuts draw calls ~4x for mobile GPUs).
@@ -111,193 +115,21 @@ function humanoid(o) {
 }
 
 // ---------------------------------------------------------------- heroes
-const HERO_BUILDERS = {
-  knight(c) {
-    const { root, P, mats } = humanoid({ colors: c, metal: 0.6, rough: 0.35 });
-    const gold = mat(c.primary, { metal: 0.8, rough: 0.3 });
-    // pauldrons
-    for (const s of [-1, 1]) mesh(G.sph(0.2, 10, 8), gold, s * 0.46, 0.75, 0, P.torso).scale.set(1, 0.7, 1);
-    mesh(G.box(0.5, 0.45, 0.12), gold, 0, 0.5, 0.25, P.torso); // breastplate
-    // helmet with plume
-    mesh(G.cyl(0.27, 0.28, 0.3, 12), gold, 0, 0.18, 0, P.head);
-    mesh(G.box(0.36, 0.05, 0.05), mat('#222'), 0, 0.14, 0.26, P.head);
-    const plume = mesh(G.cone(0.08, 0.6, 6), mat(c.accent), 0, 0.5, -0.08, P.head);
-    plume.rotation.x = -0.6;
-    // cape
-    const cape = mesh(G.box(0.7, 1.1, 0.04), mat(c.secondary, { double: true }), 0, 0.15, -0.32, P.torso);
-    cape.rotation.x = 0.15; P.cape = cape;
-    // sword
-    const sword = pivot(P.handR, 0, 0, 0);
-    mesh(G.box(0.08, 0.08, 0.5), mat('#6a4a2a'), 0, 0, 0.05, sword); // grip
-    mesh(G.box(0.5, 0.08, 0.1), gold, 0, 0, 0.3, sword); // guard
-    const blade = mesh(G.box(0.12, 0.04, 1.4), mat('#fff6da', { metal: 0.9, rough: 0.2, emissive: c.accent, ei: 0.25 }), 0, 0, 1.0, sword);
-    blade.castShadow = true;
-    sword.rotation.x = -0.4;
-    P.weapon = sword;
-    return { root, P };
-  },
-  mage(c, def) {
-    const void_ = def.id === 'nyx';
-    const { root, P } = humanoid({ colors: c, legMat: mat(c.primary), eyeColor: void_ ? c.accent : '#223', eyeGlow: void_ });
-    // robe (cone skirt)
-    mesh(G.cone(0.55, 1.2, 12), mat(c.primary, { rough: 0.8 }), 0, -0.45, 0, P.body);
-    mesh(G.cyl(0.5, 0.56, 0.06, 12), mat(c.accent, { emissive: c.accent, ei: 0.5 }), 0, -1.02, 0, P.body);
-    if (void_) {
-      const hood = mesh(G.cone(0.34, 0.65, 10), mat(c.primary), 0, 0.3, -0.03, P.head);
-      hood.rotation.x = -0.15;
-      for (const s of [-1, 1]) { const h = mesh(G.cone(0.06, 0.45, 6), mat('#e8e0ff', { emissive: c.secondary, ei: 0.4 }), s * 0.2, 0.42, 0, P.head); h.rotation.z = -s * 0.7; }
-      mesh(G.box(0.44, 0.12, 0.05), mat('#000'), 0, 0.12, 0.23, P.head);
-    } else {
-      const hat = mesh(G.cone(0.32, 0.8, 12), mat(c.primary), 0, 0.55, 0, P.head);
-      hat.rotation.x = -0.25;
-      mesh(G.cyl(0.48, 0.48, 0.04, 16), mat(c.primary), 0, 0.2, 0, P.head);
-      for (let i = 0; i < 3; i++) mesh(G.oct(0.05), glow(c.accent), (i - 1) * 0.12, 0.45 + i * 0.1, 0.2 - i * 0.05, P.head);
-      mesh(G.box(0.5, 0.25, 0.08), mat('#c9a860'), 0, -0.05, -0.15, P.head); // hair
-    }
-    // staff
-    const staff = pivot(P.handR, 0, 0, 0);
-    mesh(G.cyl(0.04, 0.05, 2.0, 6), mat('#5a3a20'), 0, 0.4, 0, staff);
-    const orb = mesh(G.sph(0.16), glow(c.accent), 0, 1.45, 0, staff);
-    mesh(G.tor(0.2, 0.025, 6, 16), mat(c.secondary, { metal: 0.7 }), 0, 1.45, 0, staff).rotation.x = Math.PI / 2;
-    staff.rotation.x = 0.2;
-    P.weapon = staff; P.orb = orb;
-    P.float = true;
-    return { root, P };
-  },
-  tank(c) {
-    const { root, P } = humanoid({ colors: c, bulk: 1.35, metal: 0.6, rough: 0.4, scale: 1.12 });
-    const steel = mat(c.primary, { metal: 0.7, rough: 0.35 });
-    for (const s of [-1, 1]) { mesh(G.box(0.45, 0.25, 0.45), steel, s * 0.6, 0.78, 0, P.torso); mesh(G.cone(0.08, 0.3, 6), mat('#ddd'), s * 0.7, 0.98, 0, P.torso); }
-    mesh(G.sph(0.3, 12, 10), steel, 0, 0.12, 0, P.head).scale.set(1, 0.9, 1);
-    mesh(G.box(0.3, 0.06, 0.05), glow(c.accent), 0, 0.12, 0.27, P.head);
-    for (const s of [-1, 1]) { const h = mesh(G.cone(0.07, 0.5, 6), mat('#efe6d0'), s * 0.3, 0.3, 0, P.head); h.rotation.z = -s * 1.1; }
-    // tower shield
-    const shield = pivot(P.handL, 0, 0, 0.2);
-    mesh(G.box(0.95, 1.4, 0.12), mat(c.secondary, { metal: 0.6, rough: 0.4 }), 0, 0.2, 0.08, shield);
-    mesh(G.box(1.0, 0.1, 0.16), steel, 0, 0.85, 0.08, shield);
-    mesh(G.box(1.0, 0.1, 0.16), steel, 0, -0.45, 0.08, shield);
-    mesh(G.cyl(0.18, 0.18, 0.06, 12), glow(c.accent), 0, 0.2, 0.17, shield).rotation.x = Math.PI / 2;
-    shield.rotation.y = 0.3;
-    P.shield = shield;
-    const mace = pivot(P.handR, 0, 0, 0);
-    mesh(G.cyl(0.05, 0.05, 0.9, 6), mat('#4a3a2a'), 0, 0, 0.3, mace).rotation.x = Math.PI / 2;
-    mesh(G.ico(0.22, 0), steel, 0, 0, 0.8, mace);
-    mace.rotation.x = -0.4;
-    P.weapon = mace;
-    return { root, P };
-  },
-  rogue(c) {
-    const { root, P } = humanoid({ colors: c, bulk: 0.85, eyeColor: c.accent, eyeGlow: true, rough: 0.8 });
-    const hood = mesh(G.sph(0.3, 12, 10), mat(c.primary), 0, 0.14, -0.04, P.head);
-    hood.scale.set(1, 1.1, 1.1);
-    mesh(G.box(0.4, 0.16, 0.1), mat(c.secondary), 0, 0.0, 0.2, P.head); // mask
-    const scarf = mesh(G.box(0.14, 0.7, 0.04), mat(c.accent, { emissive: c.accent, ei: 0.2 }), 0.12, 0.6, -0.3, P.torso);
-    scarf.rotation.x = 0.4; P.cape = scarf;
-    for (const side of ['handL', 'handR']) {
-      const d = pivot(P[side], 0, 0, 0);
-      mesh(G.box(0.05, 0.05, 0.2), mat('#222'), 0, 0, 0.05, d);
-      mesh(G.cone(0.06, 0.6, 4), mat('#d8c8ff', { metal: 0.9, rough: 0.2, emissive: c.accent, ei: 0.3 }), 0, 0, 0.45, d).rotation.x = Math.PI / 2;
-      d.rotation.x = -0.6;
-      if (side === 'handR') P.weapon = d; else P.weapon2 = d;
-    }
-    return { root, P };
-  },
-  archer(c) {
-    const { root, P } = humanoid({ colors: c, bulk: 0.9, rough: 0.7 });
-    mesh(G.box(0.48, 0.3, 0.3), mat('#f3e2a0'), 0, 0.2, -0.1, P.head); // hair
-    const tail = mesh(G.cone(0.1, 0.7, 6), mat('#f3e2a0'), 0, 0.0, -0.32, P.head); tail.rotation.x = 2.6;
-    for (const s of [-1, 1]) { const e = mesh(G.cone(0.05, 0.25, 4), mat(c.skin), s * 0.26, 0.15, 0, P.head); e.rotation.z = -s * 1.2; }
-    mesh(G.cyl(0.12, 0.12, 0.75, 8), mat('#6a4a2a'), 0.15, 0.5, -0.3, P.torso).rotation.z = 0.3; // quiver
-    const bow = pivot(P.handL, 0, 0, 0.1);
-    mesh(G.tor(0.75, 0.04, 6, 20, Math.PI * 0.9), mat('#7a5230', { rough: 0.5 }), 0, 0, 0, bow).rotation.z = Math.PI / 2 + Math.PI * 0.05;
-    mesh(G.cyl(0.006, 0.006, 1.45, 3), mat('#fff'), 0.0, 0, 0, bow);
-    mesh(G.oct(0.08), glow(c.accent), 0, 0, 0.75, bow);
-    bow.rotation.set(0, Math.PI / 2, 0);
-    P.weapon = bow;
-    const cape = mesh(G.box(0.5, 0.9, 0.03), mat(c.primary, { double: true }), 0, 0.2, -0.3, P.torso); cape.rotation.x = 0.12; P.cape = cape;
-    return { root, P };
-  },
-  druid(c) {
-    const { root, P } = humanoid({ colors: c, legMat: mat(c.secondary) });
-    mesh(G.cone(0.52, 1.1, 12), mat(c.secondary, { rough: 0.85 }), 0, -0.45, 0, P.body);
-    mesh(G.box(0.5, 0.5, 0.3), mat('#a0502a'), 0, 0.05, -0.12, P.head); // hair
-    for (let i = 0; i < 7; i++) {
-      const a = (i / 7) * Math.PI * 2;
-      mesh(G.sph(0.07, 6, 6), mat(i % 2 ? c.primary : c.accent, { emissive: c.primary, ei: 0.3 }), Math.cos(a) * 0.26, 0.28, Math.sin(a) * 0.26, P.head);
-    }
-    const staff = pivot(P.handR, 0, 0, 0);
-    mesh(G.cyl(0.04, 0.06, 1.9, 6), mat('#6a4a2a'), 0, 0.4, 0, staff);
-    for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * Math.PI * 2;
-      const petal = mesh(G.sph(0.12, 6, 6), mat(c.primary, { emissive: c.primary, ei: 0.4 }), Math.cos(a) * 0.15, 1.4, Math.sin(a) * 0.15, staff);
-      petal.scale.set(1, 0.4, 1);
-    }
-    P.orb = mesh(G.sph(0.08), glow(c.accent), 0, 1.42, 0, staff);
-    staff.rotation.x = 0.15;
-    P.weapon = staff;
-    return { root, P };
-  },
-  brute(c) {
-    const { root, P } = humanoid({ colors: c, bulk: 1.45, scale: 1.18, armMat: mat(c.skin), torsoMat: mat(c.skin, { rough: 0.7 }), eyeColor: '#ffdd33', eyeGlow: true });
-    mesh(G.box(0.95, 0.35, 0.6), mat(c.primary), 0, 0.18, 0, P.torso); // kilt-ish belt armour
-    for (const s of [-1, 1]) {
-      mesh(G.sph(0.26, 8, 6), mat('#6a5040', { rough: 1, flat: true }), s * 0.55, 0.8, 0, P.torso).scale.set(1.2, 0.8, 1.2); // fur
-      const tusk = mesh(G.cone(0.04, 0.22, 5), mat('#fff8e0'), s * 0.1, -0.02, 0.22, P.head); tusk.rotation.x = -0.5;
-    }
-    mesh(G.box(0.1, 0.25, 0.3), mat('#222'), 0, 0.35, 0, P.head); // mohawk
-    const axe = pivot(P.handR, 0, 0, 0);
-    mesh(G.cyl(0.05, 0.05, 1.3, 6), mat('#4a3020'), 0, 0, 0.45, axe).rotation.x = Math.PI / 2;
-    const blade = mesh(G.cyl(0.45, 0.45, 0.06, 12, 1, false), mat('#c8c8c8', { metal: 0.8, rough: 0.3, emissive: c.accent, ei: 0.15 }), 0.25, 0, 1.0, axe);
-    blade.rotation.z = Math.PI / 2; blade.scale.set(1, 1, 0.8);
-    axe.rotation.x = -0.4;
-    P.weapon = axe;
-    return { root, P };
-  },
-  dwarf(c) {
-    const { root, P } = humanoid({ colors: c, bulk: 1.4, scale: 0.95, hip: 0.75, metal: 0.4 });
-    P.legL.scale.y = 0.75; P.legR.scale.y = 0.75;
-    const beard = mesh(G.cone(0.28, 0.7, 8), mat('#d06a2a', { rough: 1 }), 0, -0.25, 0.14, P.head); beard.rotation.x = Math.PI + 0.25;
-    mesh(G.cyl(0.28, 0.3, 0.22, 12), mat(c.primary, { metal: 0.7, rough: 0.3 }), 0, 0.24, 0, P.head);
-    for (const s of [-1, 1]) { const w = mesh(G.cone(0.08, 0.35, 5), mat('#efe6d0'), s * 0.3, 0.32, 0, P.head); w.rotation.z = -s * 1.3; }
-    const hammer = pivot(P.handR, 0, 0, 0);
-    mesh(G.cyl(0.05, 0.05, 1.2, 6), mat('#5a3a20'), 0, 0, 0.4, hammer).rotation.x = Math.PI / 2;
-    mesh(G.box(0.55, 0.38, 0.38), mat('#7a7f8a', { metal: 0.8, rough: 0.3 }), 0, 0, 1.0, hammer);
-    mesh(G.box(0.58, 0.08, 0.4), glow(c.accent), 0, 0, 1.0, hammer);
-    hammer.rotation.x = -0.4;
-    P.weapon = hammer;
-    return { root, P };
-  },
-  gunner(c) {
-    const { root, P } = humanoid({ colors: c, rough: 0.7 });
-    const coat = mesh(G.cyl(0.36, 0.5, 0.9, 10), mat(c.primary, { rough: 0.8 }), 0, -0.25, 0, P.body);
-    coat.castShadow = true;
-    mesh(G.cyl(0.42, 0.42, 0.05, 14), mat(c.secondary), 0, 0.2, 0, P.head);
-    mesh(G.cyl(0.22, 0.27, 0.3, 10), mat(c.secondary), 0, 0.35, 0, P.head);
-    mesh(G.box(0.38, 0.08, 0.05), mat(c.accent, { emissive: c.accent, ei: 0.6 }), 0, 0.22, 0.26, P.head); // goggles
-    const gun = pivot(P.handR, 0, 0, 0);
-    mesh(G.box(0.1, 0.16, 0.55), mat('#5a3a20'), 0, 0, 0.1, gun);
-    mesh(G.cyl(0.05, 0.06, 1.1, 8), mat('#3a3a40', { metal: 0.9, rough: 0.3 }), 0, 0.04, 0.85, gun).rotation.x = Math.PI / 2;
-    mesh(G.cyl(0.07, 0.07, 0.08, 8), mat(c.accent, { metal: 0.8 }), 0, 0.04, 1.38, gun).rotation.x = Math.PI / 2;
-    gun.rotation.x = -1.2;
-    P.weapon = gun;
-    return { root, P };
-  },
-};
-
+// Heroes are hand-authored in code (see ./heroes/): shaped lathes, tubes,
+// extruded outlines and cloth panels, merged per animated pivot into a single
+// vertex-coloured mesh (one shared material) -> ~10-12 draw calls per hero.
 export function buildHeroModel(def) {
-  const b = HERO_BUILDERS[def.model] || HERO_BUILDERS.knight;
+  beginModel();
+  const b = HERO_BUILDERS[def.id] || ARCHETYPE_BUILDERS[def.model] || ARCHETYPE_BUILDERS.knight;
   const r = b(def.colors, def);
-  r.root.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  optimizeModel(r.root, keepSet(r.P));
+  r.tris = finalize(r.root);
+  for (const f of r.post || []) f();
+  delete r.post;
+  portraitPose(r);
   r.type = 'humanoid';
   return r;
 }
 
-function keepSet(P) {
-  const k = new Set();
-  for (const v of Object.values(P)) if (v && v.isMesh) k.add(v);
-  return k;
-}
 
 // ---------------------------------------------------------------- minions
 const minionCache = new Map();
@@ -320,46 +152,11 @@ function findByPath(srcRoot, dstRoot, obj) {
 export function buildMinionModel(type, team, superM) {
   const key = type + team + (superM ? 's' : '');
   if (!minionCache.has(key)) {
-    const m = buildMinionModelRaw(type, team, superM);
-    optimizeModel(m.root, keepSet(m.P));
-    minionCache.set(key, m);
+    minionCache.set(key, buildMinionKit(type, team, superM));
   }
   const c = cloneRig(minionCache.get(key));
   return c;
 }
-function buildMinionModelRaw(type, team, superM) {
-  const tc = team === 0 ? '#3d7dff' : '#e8413a';
-  const tc2 = team === 0 ? '#bcd6ff' : '#ffc9b8';
-  if (type === 'siege') {
-    const root = new THREE.Group();
-    const body = pivot(root, 0, 0.7, 0);
-    mesh(G.box(1.3, 0.6, 1.7), mat('#6a4a2a', { rough: 0.9 }), 0, 0, 0, body);
-    for (const x of [-0.7, 0.7]) for (const z of [-0.55, 0.55]) { const w = mesh(G.cyl(0.32, 0.32, 0.15, 10), mat('#3a2a1a'), x, -0.35, z, body); w.rotation.z = Math.PI / 2; }
-    const barrel = mesh(G.cyl(0.22, 0.3, 1.3, 10), mat('#55595f', { metal: 0.8, rough: 0.3 }), 0, 0.5, 0.3, body); barrel.rotation.x = Math.PI / 2 - 0.3;
-    mesh(G.box(1.35, 0.12, 1.75), mat(tc), 0, 0.3, 0, body);
-    root.scale.setScalar(superM ? 1.3 : 1);
-    return { root, P: { body }, type: 'cart' };
-  }
-  const colors = { primary: tc, secondary: '#4a4a55', accent: tc2, skin: team === 0 ? '#c8d8f0' : '#d8b8a8' };
-  const { root, P } = humanoid({ colors, bulk: 1.0, scale: type === 'melee' ? 0.72 : 0.66, eyeColor: tc2, eyeGlow: true, metal: 0.5 });
-  mesh(G.cyl(0.27, 0.28, 0.25, 10), mat(tc, { metal: 0.6, rough: 0.4 }), 0, 0.2, 0, P.head);
-  if (type === 'melee') {
-    const sw = pivot(P.handR, 0, 0, 0);
-    mesh(G.box(0.08, 0.04, 0.9), mat('#ddd', { metal: 0.9, rough: 0.3 }), 0, 0, 0.5, sw);
-    sw.rotation.x = -0.5; P.weapon = sw;
-    const sh = pivot(P.handL, 0, 0, 0.15);
-    mesh(G.cyl(0.35, 0.35, 0.08, 12), mat(tc, { metal: 0.5 }), 0, 0, 0, sh).rotation.x = Math.PI / 2;
-  } else {
-    mesh(G.cone(0.42, 0.9, 10), mat(tc), 0, -0.45, 0, P.body);
-    const st = pivot(P.handR, 0, 0, 0);
-    mesh(G.cyl(0.03, 0.03, 1.2, 6), mat('#5a3a20'), 0, 0.3, 0, st);
-    P.orb = mesh(G.sph(0.13), glow(tc2), 0, 0.95, 0, st);
-    P.weapon = st;
-  }
-  if (superM) root.scale.multiplyScalar(1.3);
-  return { root, P, type: 'humanoid' };
-}
-
 // ---------------------------------------------------------------- structures
 export function buildTowerModel(team, tier) {
   const tc = team === 0 ? '#4aa0ff' : '#ff4a4a';

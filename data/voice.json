@@ -1,0 +1,609 @@
+{
+ "_comment": "Voice script for Legends of Eternity. All lines are original. Audio generated offline by tools/gen_voice.py (Kokoro-82M TTS, Apache-2.0); see tools/VOICE_LICENSES.md. file paths are relative to assets/.",
+ "kinds": [
+  "select",
+  "move",
+  "ultimate",
+  "kill",
+  "death",
+  "respawn",
+  "recall"
+ ],
+ "heroes": {
+  "kaelen": {
+   "voice": "bm_george",
+   "speed": 1.05,
+   "lines": {
+    "select": {
+     "id": "kaelen_select",
+     "text": "The dawn rides with me.",
+     "file": "audio/voice/kaelen_select.mp3",
+     "dur": 1.84
+    },
+    "move": {
+     "id": "kaelen_move",
+     "text": "Forward, into the light!",
+     "file": "audio/voice/kaelen_move.mp3",
+     "dur": 1.71
+    },
+    "ultimate": {
+     "id": "kaelen_ultimate",
+     "text": "Let the sun fall!",
+     "file": "audio/voice/kaelen_ultimate.mp3",
+     "dur": 1.45
+    },
+    "kill": {
+     "id": "kaelen_kill",
+     "text": "Burned away by dawn.",
+     "file": "audio/voice/kaelen_kill.mp3",
+     "dur": 1.74
+    },
+    "death": {
+     "id": "kaelen_death",
+     "text": "The light... fades.",
+     "file": "audio/voice/kaelen_death.mp3",
+     "dur": 1.5
+    },
+    "respawn": {
+     "id": "kaelen_respawn",
+     "text": "I rise with the sun.",
+     "file": "audio/voice/kaelen_respawn.mp3",
+     "dur": 1.73
+    },
+    "recall": {
+     "id": "kaelen_recall",
+     "text": "Back to the Sunspire.",
+     "file": "audio/voice/kaelen_recall.mp3",
+     "dur": 1.61
+    }
+   }
+  },
+  "lyra": {
+   "voice": "af_nova",
+   "speed": 1.05,
+   "lines": {
+    "select": {
+     "id": "lyra_select",
+     "text": "The stars are aligned.",
+     "file": "audio/voice/lyra_select.mp3",
+     "dur": 1.72
+    },
+    "move": {
+     "id": "lyra_move",
+     "text": "Charting a new course.",
+     "file": "audio/voice/lyra_move.mp3",
+     "dur": 1.62
+    },
+    "ultimate": {
+     "id": "lyra_ultimate",
+     "text": "Meteors, fall!",
+     "file": "audio/voice/lyra_ultimate.mp3",
+     "dur": 1.43
+    },
+    "kill": {
+     "id": "lyra_kill",
+     "text": "It was written in the stars.",
+     "file": "audio/voice/lyra_kill.mp3",
+     "dur": 1.9
+    },
+    "death": {
+     "id": "lyra_death",
+     "text": "My star... dims.",
+     "file": "audio/voice/lyra_death.mp3",
+     "dur": 1.59
+    },
+    "respawn": {
+     "id": "lyra_respawn",
+     "text": "A new star shines.",
+     "file": "audio/voice/lyra_respawn.mp3",
+     "dur": 1.61
+    },
+    "recall": {
+     "id": "lyra_recall",
+     "text": "Back to my telescope.",
+     "file": "audio/voice/lyra_recall.mp3",
+     "dur": 1.67
+    }
+   }
+  },
+  "thorne": {
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "lines": {
+    "select": {
+     "id": "thorne_select",
+     "text": "The gate still stands.",
+     "file": "audio/voice/thorne_select.mp3",
+     "dur": 1.92
+    },
+    "move": {
+     "id": "thorne_move",
+     "text": "Hold the line!",
+     "file": "audio/voice/thorne_move.mp3",
+     "dur": 1.46
+    },
+    "ultimate": {
+     "id": "thorne_ultimate",
+     "text": "Let the earth shatter!",
+     "file": "audio/voice/thorne_ultimate.mp3",
+     "dur": 1.91
+    },
+    "kill": {
+     "id": "thorne_kill",
+     "text": "Broken on my wall.",
+     "file": "audio/voice/thorne_kill.mp3",
+     "dur": 1.83
+    },
+    "death": {
+     "id": "thorne_death",
+     "text": "The gate... has fallen.",
+     "file": "audio/voice/thorne_death.mp3",
+     "dur": 1.87
+    },
+    "respawn": {
+     "id": "thorne_respawn",
+     "text": "Rebuilt. Unbroken.",
+     "file": "audio/voice/thorne_respawn.mp3",
+     "dur": 1.76
+    },
+    "recall": {
+     "id": "thorne_recall",
+     "text": "Falling back to the keep.",
+     "file": "audio/voice/thorne_recall.mp3",
+     "dur": 1.96
+    }
+   }
+  },
+  "vex": {
+   "voice": "af_nicole",
+   "speed": 1.0,
+   "lines": {
+    "select": {
+     "id": "vex_select",
+     "text": "You never saw me.",
+     "file": "audio/voice/vex_select.mp3",
+     "dur": 1.3
+    },
+    "move": {
+     "id": "vex_move",
+     "text": "Into the shadows.",
+     "file": "audio/voice/vex_move.mp3",
+     "dur": 1.32
+    },
+    "ultimate": {
+     "id": "vex_ultimate",
+     "text": "Your death is marked.",
+     "file": "audio/voice/vex_ultimate.mp3",
+     "dur": 1.64
+    },
+    "kill": {
+     "id": "vex_kill",
+     "text": "Silent. Final.",
+     "file": "audio/voice/vex_kill.mp3",
+     "dur": 1.42
+    },
+    "death": {
+     "id": "vex_death",
+     "text": "Not... possible.",
+     "file": "audio/voice/vex_death.mp3",
+     "dur": 1.35
+    },
+    "respawn": {
+     "id": "vex_respawn",
+     "text": "The shadows return me.",
+     "file": "audio/voice/vex_respawn.mp3",
+     "dur": 1.72
+    },
+    "recall": {
+     "id": "vex_recall",
+     "text": "Vanishing, for now.",
+     "file": "audio/voice/vex_recall.mp3",
+     "dur": 1.48
+    }
+   }
+  },
+  "seren": {
+   "voice": "af_aoede",
+   "speed": 1.05,
+   "lines": {
+    "select": {
+     "id": "seren_select",
+     "text": "My aim is true.",
+     "file": "audio/voice/seren_select.mp3",
+     "dur": 1.18
+    },
+    "move": {
+     "id": "seren_move",
+     "text": "Wind at my back.",
+     "file": "audio/voice/seren_move.mp3",
+     "dur": 1.13
+    },
+    "ultimate": {
+     "id": "seren_ultimate",
+     "text": "Ride the gale!",
+     "file": "audio/voice/seren_ultimate.mp3",
+     "dur": 0.97
+    },
+    "kill": {
+     "id": "seren_kill",
+     "text": "I never miss twice.",
+     "file": "audio/voice/seren_kill.mp3",
+     "dur": 1.29
+    },
+    "death": {
+     "id": "seren_death",
+     "text": "The wind... stills.",
+     "file": "audio/voice/seren_death.mp3",
+     "dur": 1.22
+    },
+    "respawn": {
+     "id": "seren_respawn",
+     "text": "The peaks call me back.",
+     "file": "audio/voice/seren_respawn.mp3",
+     "dur": 1.27
+    },
+    "recall": {
+     "id": "seren_recall",
+     "text": "Flying home.",
+     "file": "audio/voice/seren_recall.mp3",
+     "dur": 1.06
+    }
+   }
+  },
+  "mira": {
+   "voice": "af_heart",
+   "speed": 1.0,
+   "lines": {
+    "select": {
+     "id": "mira_select",
+     "text": "Let the grove bloom.",
+     "file": "audio/voice/mira_select.mp3",
+     "dur": 1.27
+    },
+    "move": {
+     "id": "mira_move",
+     "text": "Where the roots lead.",
+     "file": "audio/voice/mira_move.mp3",
+     "dur": 1.15
+    },
+    "ultimate": {
+     "id": "mira_ultimate",
+     "text": "Be sheltered, friends!",
+     "file": "audio/voice/mira_ultimate.mp3",
+     "dur": 1.37
+    },
+    "kill": {
+     "id": "mira_kill",
+     "text": "Return to the soil.",
+     "file": "audio/voice/mira_kill.mp3",
+     "dur": 1.32
+    },
+    "death": {
+     "id": "mira_death",
+     "text": "My song... ends.",
+     "file": "audio/voice/mira_death.mp3",
+     "dur": 1.5
+    },
+    "respawn": {
+     "id": "mira_respawn",
+     "text": "Spring always returns.",
+     "file": "audio/voice/mira_respawn.mp3",
+     "dur": 1.59
+    },
+    "recall": {
+     "id": "mira_recall",
+     "text": "Home to the grove.",
+     "file": "audio/voice/mira_recall.mp3",
+     "dur": 1.17
+    }
+   }
+  },
+  "grak": {
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "lines": {
+    "select": {
+     "id": "grak_select",
+     "text": "Grak hungers for battle!",
+     "file": "audio/voice/grak_select.mp3",
+     "dur": 1.33
+    },
+    "move": {
+     "id": "grak_move",
+     "text": "Out of my way!",
+     "file": "audio/voice/grak_move.mp3",
+     "dur": 0.95
+    },
+    "ultimate": {
+     "id": "grak_ultimate",
+     "text": "Rampage!",
+     "file": "audio/voice/grak_ultimate.mp3",
+     "dur": 0.87
+    },
+    "kill": {
+     "id": "grak_kill",
+     "text": "Weak blood!",
+     "file": "audio/voice/grak_kill.mp3",
+     "dur": 0.88
+    },
+    "death": {
+     "id": "grak_death",
+     "text": "Grak... has fallen.",
+     "file": "audio/voice/grak_death.mp3",
+     "dur": 1.24
+    },
+    "respawn": {
+     "id": "grak_respawn",
+     "text": "Grak is back. Angrier.",
+     "file": "audio/voice/grak_respawn.mp3",
+     "dur": 1.4
+    },
+    "recall": {
+     "id": "grak_recall",
+     "text": "Grak goes to sharpen axe.",
+     "file": "audio/voice/grak_recall.mp3",
+     "dur": 1.68
+    }
+   }
+  },
+  "nyx": {
+   "voice": "bf_isabella",
+   "speed": 0.95,
+   "lines": {
+    "select": {
+     "id": "nyx_select",
+     "text": "The void is listening.",
+     "file": "audio/voice/nyx_select.mp3",
+     "dur": 1.9
+    },
+    "move": {
+     "id": "nyx_move",
+     "text": "Darkness follows me.",
+     "file": "audio/voice/nyx_move.mp3",
+     "dur": 1.99
+    },
+    "ultimate": {
+     "id": "nyx_ultimate",
+     "text": "Let there be eclipse.",
+     "file": "audio/voice/nyx_ultimate.mp3",
+     "dur": 1.9
+    },
+    "kill": {
+     "id": "nyx_kill",
+     "text": "Swallowed by nothing.",
+     "file": "audio/voice/nyx_kill.mp3",
+     "dur": 1.85
+    },
+    "death": {
+     "id": "nyx_death",
+     "text": "The door... closes.",
+     "file": "audio/voice/nyx_death.mp3",
+     "dur": 1.78
+    },
+    "respawn": {
+     "id": "nyx_respawn",
+     "text": "Something sent me back.",
+     "file": "audio/voice/nyx_respawn.mp3",
+     "dur": 1.97
+    },
+    "recall": {
+     "id": "nyx_recall",
+     "text": "Slipping through the dark.",
+     "file": "audio/voice/nyx_recall.mp3",
+     "dur": 2.04
+    }
+   }
+  },
+  "bram": {
+   "voice": "bm_lewis",
+   "speed": 1.05,
+   "lines": {
+    "select": {
+     "id": "bram_select",
+     "text": "Hammer's hot. Let's work.",
+     "file": "audio/voice/bram_select.mp3",
+     "dur": 1.99
+    },
+    "move": {
+     "id": "bram_move",
+     "text": "Thunder's coming!",
+     "file": "audio/voice/bram_move.mp3",
+     "dur": 1.31
+    },
+    "ultimate": {
+     "id": "bram_ultimate",
+     "text": "Ride the storm!",
+     "file": "audio/voice/bram_ultimate.mp3",
+     "dur": 1.33
+    },
+    "kill": {
+     "id": "bram_kill",
+     "text": "Forged and finished.",
+     "file": "audio/voice/bram_kill.mp3",
+     "dur": 1.59
+    },
+    "death": {
+     "id": "bram_death",
+     "text": "The forge... goes cold.",
+     "file": "audio/voice/bram_death.mp3",
+     "dur": 1.98
+    },
+    "respawn": {
+     "id": "bram_respawn",
+     "text": "Back from the anvil.",
+     "file": "audio/voice/bram_respawn.mp3",
+     "dur": 1.28
+    },
+    "recall": {
+     "id": "bram_recall",
+     "text": "Off to the smithy.",
+     "file": "audio/voice/bram_recall.mp3",
+     "dur": 1.36
+    }
+   }
+  },
+  "ryn": {
+   "voice": "am_puck",
+   "speed": 1.1,
+   "lines": {
+    "select": {
+     "id": "ryn_select",
+     "text": "Who ordered explosions?",
+     "file": "audio/voice/ryn_select.mp3",
+     "dur": 1.24
+    },
+    "move": {
+     "id": "ryn_move",
+     "text": "Let's make some noise!",
+     "file": "audio/voice/ryn_move.mp3",
+     "dur": 1.1
+    },
+    "ultimate": {
+     "id": "ryn_ultimate",
+     "text": "Light 'em all up!",
+     "file": "audio/voice/ryn_ultimate.mp3",
+     "dur": 0.9
+    },
+    "kill": {
+     "id": "ryn_kill",
+     "text": "Boom. Nailed it.",
+     "file": "audio/voice/ryn_kill.mp3",
+     "dur": 0.99
+    },
+    "death": {
+     "id": "ryn_death",
+     "text": "That wasn't the plan.",
+     "file": "audio/voice/ryn_death.mp3",
+     "dur": 1.03
+    },
+    "respawn": {
+     "id": "ryn_respawn",
+     "text": "Back, and fully loaded!",
+     "file": "audio/voice/ryn_respawn.mp3",
+     "dur": 1.17
+    },
+    "recall": {
+     "id": "ryn_recall",
+     "text": "Back to tinker.",
+     "file": "audio/voice/ryn_recall.mp3",
+     "dur": 0.98
+    }
+   }
+  }
+ },
+ "announcer": {
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lines": {
+   "welcome": {
+    "id": "ann_welcome",
+    "text": "Welcome to Legends of Eternity.",
+    "file": "audio/voice/ann_welcome.mp3",
+    "dur": 2.2
+   },
+   "minions": {
+    "id": "ann_minions",
+    "text": "Minions have spawned.",
+    "file": "audio/voice/ann_minions.mp3",
+    "dur": 1.71
+   },
+   "first_blood": {
+    "id": "ann_first_blood",
+    "text": "First blood!",
+    "file": "audio/voice/ann_first_blood.mp3",
+    "dur": 1.38
+   },
+   "double_kill": {
+    "id": "ann_double_kill",
+    "text": "Double kill!",
+    "file": "audio/voice/ann_double_kill.mp3",
+    "dur": 1.27
+   },
+   "triple_kill": {
+    "id": "ann_triple_kill",
+    "text": "Triple kill!",
+    "file": "audio/voice/ann_triple_kill.mp3",
+    "dur": 1.28
+   },
+   "killing_spree": {
+    "id": "ann_killing_spree",
+    "text": "Killing spree!",
+    "file": "audio/voice/ann_killing_spree.mp3",
+    "dur": 1.32
+   },
+   "unstoppable": {
+    "id": "ann_unstoppable",
+    "text": "Unstoppable!",
+    "file": "audio/voice/ann_unstoppable.mp3",
+    "dur": 1.35
+   },
+   "ally_slain": {
+    "id": "ann_ally_slain",
+    "text": "An ally has been slain.",
+    "file": "audio/voice/ann_ally_slain.mp3",
+    "dur": 1.98
+   },
+   "enemy_slain": {
+    "id": "ann_enemy_slain",
+    "text": "An enemy has been slain.",
+    "file": "audio/voice/ann_enemy_slain.mp3",
+    "dur": 2.0
+   },
+   "you_slain": {
+    "id": "ann_you_slain",
+    "text": "You have been slain.",
+    "file": "audio/voice/ann_you_slain.mp3",
+    "dur": 1.41
+   },
+   "turret_ally": {
+    "id": "ann_turret_ally",
+    "text": "Your turret has fallen.",
+    "file": "audio/voice/ann_turret_ally.mp3",
+    "dur": 1.83
+   },
+   "turret_enemy": {
+    "id": "ann_turret_enemy",
+    "text": "Enemy turret destroyed.",
+    "file": "audio/voice/ann_turret_enemy.mp3",
+    "dur": 1.9
+   },
+   "golem_ally": {
+    "id": "ann_golem_ally",
+    "text": "Your team slew the Golem.",
+    "file": "audio/voice/ann_golem_ally.mp3",
+    "dur": 1.86
+   },
+   "golem_enemy": {
+    "id": "ann_golem_enemy",
+    "text": "The enemy slew the Golem.",
+    "file": "audio/voice/ann_golem_enemy.mp3",
+    "dur": 1.87
+   },
+   "wyrm_ally": {
+    "id": "ann_wyrm_ally",
+    "text": "Your team slew the Wyrm.",
+    "file": "audio/voice/ann_wyrm_ally.mp3",
+    "dur": 1.81
+   },
+   "wyrm_enemy": {
+    "id": "ann_wyrm_enemy",
+    "text": "The enemy slew the Wyrm.",
+    "file": "audio/voice/ann_wyrm_enemy.mp3",
+    "dur": 1.82
+   },
+   "victory": {
+    "id": "ann_victory",
+    "text": "Victory!",
+    "file": "audio/voice/ann_victory.mp3",
+    "dur": 1.16
+   },
+   "defeat": {
+    "id": "ann_defeat",
+    "text": "Defeat.",
+    "file": "audio/voice/ann_defeat.mp3",
+    "dur": 1.25,
+    "speed": 0.85
+   }
+  }
+ }
+}

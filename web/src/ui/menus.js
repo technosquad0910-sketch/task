@@ -87,17 +87,21 @@ export class Menus {
       <label>Graphics quality <select id="q"><option value="low">Low (best battery)</option><option value="medium">Medium</option><option value="high">High</option></select></label>
       <label>Music volume <input type="range" id="vm" min="0" max="1" step="0.05"></label>
       <label>Effects volume <input type="range" id="vs" min="0" max="1" step="0.05"></label>
+      <label>Voice volume <input type="range" id="vv" min="0" max="1" step="0.05"></label>
       <label><input type="checkbox" id="fps"> Show FPS counter</label>
       <button class="big back">Save & Back</button></div>`;
     this.root.appendChild(s);
     const q = s.querySelector('#q'); q.value = S.quality;
     const vm = s.querySelector('#vm'); vm.value = S.music;
     const vs = s.querySelector('#vs'); vs.value = S.sfx;
+    const vv = s.querySelector('#vv'); vv.value = S.voice ?? 0.9;
+    vv.oninput = () => this.audio.setVolume('voice', +vv.value);
+    vv.onchange = () => { this.audio.init(); this.audio.announce?.('welcome'); };
     const fps = s.querySelector('#fps'); fps.checked = !!S.showFps;
     vm.oninput = () => this.audio.setVolume('music', +vm.value);
     vs.oninput = () => this.audio.setVolume('sfx', +vs.value);
     s.querySelector('.back').onclick = () => {
-      Object.assign(S, { quality: q.value, music: +vm.value, sfx: +vs.value, showFps: fps.checked });
+      Object.assign(S, { quality: q.value, music: +vm.value, sfx: +vs.value, voice: +vv.value, showFps: fps.checked });
       S.save();
       this.click(); this.title();
     };
@@ -156,7 +160,7 @@ export class Menus {
       c.dataset.id = d.id;
       c.innerHTML = `<img src="${this.portraits.face[d.id]}"><span class="nm">${d.name}</span><span class="rl role-${d.role}">${d.role}</span>`;
       c.style.setProperty('--hc', d.colors.primary);
-      c.onclick = () => { sel = d.id; this.click(); show(); };
+      c.onclick = () => { sel = d.id; this.click(); show(); this.audio.playVoice?.(d.id, 'select'); };
       grid.appendChild(c);
     }
     show();
