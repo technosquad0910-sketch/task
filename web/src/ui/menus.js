@@ -55,11 +55,12 @@ export class Menus {
     s.innerHTML = `<div class="title-bg"></div><div class="title-wrap">
       <div class="logo"><span class="l1">LEGENDS</span><span class="l2">of</span><span class="l3">ETERNITY</span></div>
       <p class="tag">5v5 Fantasy Battle Arena</p>
-      <button class="big play">⚔ Battle</button>
+      <div class="row"><button class="big play">⚔ Battle vs AI</button><button class="big online">🌐 Online</button></div>
       <div class="row"><button class="big ghost howto">How to Play</button><button class="big ghost settings">Settings</button></div>
       <p class="foot">Original game · Three lanes · 10 heroes · Touch & keyboard</p></div>`;
     this.root.appendChild(s);
     s.querySelector('.play').onclick = () => { this.click(); this.audio.playMusic('music_menu'); this.heroSelect(); };
+    s.querySelector('.online').onclick = () => { this.click(); this.audio.playMusic('music_menu'); this.onOnline?.(); };
     s.querySelector('.howto').onclick = () => { this.click(); this.howTo(); };
     s.querySelector('.settings').onclick = () => { this.click(); this.settingsScreen(); };
   }
@@ -170,12 +171,14 @@ export class Menus {
     };
   }
 
-  loading(blue, red, done) {
+  loading(blue, red, done, names) {
     this.clear();
     const heroes = Object.fromEntries(this.data.heroes.heroes.map((x) => [x.id, x]));
     const s = h('div', 'screen loading-screen');
-    const card = (id, team) => `<div class="lcard ${team}"><img src="${this.portraits.full[id]}"><b>${heroes[id].name}</b><small>${heroes[id].role}</small></div>`;
-    s.innerHTML = `<div class="lrow blue">${blue.map((id) => card(id, 'blue')).join('')}</div><div class="vs">VS</div><div class="lrow red">${red.map((id) => card(id, 'red')).join('')}</div><div class="lbar"><i></i></div><div class="ltip">Tip: turrets take reduced damage without your minions nearby.</div>`;
+    if (!this.portraits) this.portraits = renderPortraits(this.data.heroes.heroes);
+    const esc = (t) => String(t).replace(/[&<>"']/g, '');
+    const card = (id, team, i) => `<div class="lcard ${team}"><img src="${this.portraits.full[id]}"><b>${heroes[id].name}</b><small>${names && names[i] && !/\(AI\)$/.test(names[i]) ? '👤 ' + esc(names[i]) : heroes[id].role}</small></div>`;
+    s.innerHTML = `<div class="lrow blue">${blue.map((id, i) => card(id, 'blue', i)).join('')}</div><div class="vs">VS</div><div class="lrow red">${red.map((id, i) => card(id, 'red', i + 5)).join('')}</div><div class="lbar"><i></i></div><div class="ltip">Tip: turrets take reduced damage without your minions nearby.</div>`;
     this.root.appendChild(s);
     const bar = s.querySelector('.lbar i');
     let p = 0;

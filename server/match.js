@@ -155,6 +155,7 @@ export class Match {
   }
 
   command(slot, raw) {
+    if (process.env.LOE_DEBUG) console.log('[cmd]', slot.name, JSON.stringify(raw), this.phase, slot.connected, slot.bucket);
     if (this.phase !== 'live' || !slot.connected) return;
     // token bucket: ~30 commands/s sustained, bursts of 60
     if (slot.bucket < 1) return;

@@ -301,7 +301,7 @@ export class HUD {
   }
   renderScore() {
     const g = this.game;
-    const row = (u) => `<tr class="${u.isPlayer ? 'me' : ''}"><td class="hn"><span class="dot" style="background:${u.def.colors.primary}"></span>${u.name}<small>${u.role}</small></td><td>${u.level}</td><td>${u.kills}/${u.deaths}/${u.assists}</td><td>${u.cs}</td><td>${Math.round(u.goldEarned)}</td><td class="its">${u.items.map((i) => `<span title="${g.itemsById[i].name}">${g.itemsById[i].name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>`).join('')}</td><td>${u.alive ? '' : Math.ceil(u.respawnTimer) + 's'}</td></tr>`;
+    const row = (u) => `<tr class="${u.isPlayer ? 'me' : ''}"><td class="hn"><span class="dot" style="background:${u.def.colors.primary}"></span>${u.name}<small>${u.playerName ? '👤 ' + u.playerName : u.role}</small></td><td>${u.level}</td><td>${u.kills}/${u.deaths}/${u.assists}</td><td>${u.cs}</td><td>${Math.round(u.goldEarned)}</td><td class="its">${u.items.map((i) => `<span title="${g.itemsById[i].name}">${g.itemsById[i].name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>`).join('')}</td><td>${u.alive ? '' : Math.ceil(u.respawnTimer) + 's'}</td></tr>`;
     const team = (t) => `<table><tr><th>${t === 0 ? 'Blue Alliance' : 'Red Horde'}</th><th>Lv</th><th>K/D/A</th><th>CS</th><th>Gold</th><th>Items</th><th></th></tr>${g.heroes.filter((x) => x.team === t).map(row).join('')}</table>`;
     this.el.score.innerHTML = `<div class="panel-head"><h2>Battle Report</h2><button class="close">✕</button></div>${team(0)}${team(1)}`;
     this.el.score.querySelector('.close').onclick = () => this.toggleScore(false);
@@ -310,7 +310,7 @@ export class HUD {
   // ------------------------------------------------------------ pause
   buildPause() {
     const p = this.el.pause;
-    p.innerHTML = `<div class="panel-head"><h2>Paused</h2></div>
+    p.innerHTML = `<div class="panel-head"><h2>${this.game.net ? 'Menu — the match keeps running' : 'Paused'}</h2></div>
       <div class="pause-body">
       <label>Music <input type="range" min="0" max="1" step="0.05" id="vm"></label>
       <label>Effects <input type="range" min="0" max="1" step="0.05" id="vs"></label>
