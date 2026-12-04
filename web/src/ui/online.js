@@ -10,7 +10,7 @@ const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart
 
 export function rankBadge(rank, big = false) {
   const r = rank || { tier: 'Unranked', label: 'Unranked', color: '#667' };
-  return `<span class="rank-badge ${big ? 'big' : ''}" style="--rc:${r.color}"><i>${r.tier === 'Unranked' ? '?' : r.tier[0]}</i><span>${esc(r.label)}${r.tier !== 'Unranked' && r.tier !== 'Eternal' ? ` <small>${r.points} pts</small>` : ''}</span></span>`;
+  return `<span class="rank-badge ${big ? 'lg' : ''}" style="--rc:${r.color}"><i>${r.tier === 'Unranked' ? '?' : r.tier[0]}</i><span>${esc(r.label)}${r.tier !== 'Unranked' && r.tier !== 'Eternal' ? ` <small>${r.points} pts</small>` : ''}</span></span>`;
 }
 
 export class OnlineMenus {
@@ -228,7 +228,7 @@ export class OnlineMenus {
     const s = h('div', 'screen result-screen ' + (win ? 'win' : 'lose'));
     const row = (u) => `<tr class="${u === game.player ? 'me' : ''}"><td>${esc(u.name)}${u.playerName ? ` <small>👤 ${esc(u.playerName)}</small>` : ' <small>AI</small>'}</td><td>${u.level}</td><td>${u.kills}/${u.deaths}/${u.assists}</td><td>${Math.round(u.goldEarned)}</td></tr>`;
     const tbl = (t) => `<table><tr><th>${t === 0 ? 'Blue' : 'Red'}</th><th>Lv</th><th>KDA</th><th>Gold</th></tr>${game.heroes.filter((x) => x.team === t).map(row).join('')}</table>`;
-    const rk = r && end.results && r.after ? `<div class="mmr ${r.delta >= 0 ? 'up' : 'down'}">${rankBadge(r.after, true)}${r.delta ? `<b>${r.delta > 0 ? '+' : ''}${r.delta} MMR</b>` : ''}${r.before?.label !== r.after.label ? `<small>${esc(r.before.label)} → ${esc(r.after.label)}</small>` : ''}</div>` : '';
+    const rk = r && r.mmr !== undefined && r.after ? `<div class="mmr ${r.delta >= 0 ? 'up' : 'down'}">${rankBadge(r.after, true)}${r.delta ? `<b>${r.delta > 0 ? '+' : ''}${r.delta} MMR</b>` : ''}${r.before?.label !== r.after.label ? `<small>${esc(r.before.label)} → ${esc(r.after.label)}</small>` : ''}</div>` : '';
     s.innerHTML = `<div class="res-title">${win ? 'VICTORY' : 'DEFEAT'}</div><div class="res-sub">${end?.reason === 'nexus' || !end ? '' : esc(end.reason) + ' · '}${mmss(game.time)} · ${game.kills[0]} – ${game.kills[1]}</div>
       ${rk}<div class="res-tables">${tbl(0)}${tbl(1)}</div><div class="row"><button class="big lobbyb">Back to Lobby</button></div>`;
     this.root.appendChild(s);

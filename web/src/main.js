@@ -116,6 +116,7 @@ function startOnline(online, start, portrait) {
   net.start = start;
   net.cfg = { blue: start.blue, red: start.red, portrait, online: true };
   net.ls = new Lockstep(data, start, { onHash: (k, h) => online.send({ op: 'hash', k, h }) });
+  window.__net = net; // debugging / automated tests
   if (start.resume) { showOverlay('Rejoining the battle…'); return; } // the replay follows
   bindNetGame(net, net.ls.game);
   buildSession(net.ls.game, net.cfg, net);
@@ -159,8 +160,9 @@ function loop(now) {
     s.ctl.update(dt);
     const ls = s.net.ls;
     s.acc += dt;
-    let n = 0;
-    while (ls.backlog > 0 && n < 12 && (s.acc >= STEP || ls.backlog > 3)) { ls.stepOne(); s.acc = Math.max(0, s.acc - STEP); n++; }
+    // Time-budgeted catch-up: slow devices skip render work, not simulation.
+    const t0 = performance.now();
+    while (ls.backlog > 0 && (s.acc >= STEP || ls.backlog > 3) && performance.now() - t0 < 24) { ls.stepOne(); s.acc = Math.max(0, s.acc - STEP); }
     if (!ls.backlog) s.acc = Math.min(s.acc, STEP);
   } else if (!s.paused) {
     s.ctl.update(dt);

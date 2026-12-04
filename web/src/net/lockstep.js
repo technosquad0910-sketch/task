@@ -35,7 +35,7 @@ export class Lockstep {
       g.applyCommand(g.humans[hi], c);
     }
     g.update(Game.STEP);
-    if (g.tick !== k && !g.over) console.warn(`[lockstep] tick mismatch local=${g.tick} server=${k}`);
+    if (g.tick !== k) console.warn(`[lockstep] tick mismatch local=${g.tick} server=${k}`);
   }
 
   stepOne() {

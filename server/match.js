@@ -168,7 +168,7 @@ export class Match {
     const cmds = this.pending; this.pending = [];
     for (const [hi, c] of cmds) {
       if (hi < 0) { if (c.t === 'end') this.sim.forceEnd(c.w); continue; }
-      this.sim.applyCommand(this.sim.humans[hi], c);
+      if (this.sim.applyCommand(this.sim.humans[hi], c) && c.t === 'surrender') this.endReason = 'surrender';
     }
     this.sim.update(STEP);
     const k = this.sim.tick;
@@ -184,7 +184,7 @@ export class Match {
       const n = this.sim.nexus;
       this.pending.push([-1, { t: 'end', w: n[0].hp >= n[1].hp ? 0 : 1 }]);
     }
-    if (this.sim.over) this.finish('nexus');
+    if (this.sim.over) this.finish(this.endReason || (k >= MAX_TICKS ? 'time limit' : 'nexus'));
   }
 
   // Called by the server loop ~every 16 ms; keeps real time with catch-up.

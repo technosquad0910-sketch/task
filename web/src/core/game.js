@@ -526,7 +526,7 @@ export class Game {
 
   // ------------------------------------------------------------ simulation step
   update(dt) {
-    if (this.over) return;
+    if (this.over) { this.tick++; return; } // keep tick numbering in step with the server after the end
     setNextId(this.nextId);
     try { this.step(dt); } finally { this.nextId = getNextId(); }
   }

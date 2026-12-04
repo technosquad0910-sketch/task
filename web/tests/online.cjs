@@ -57,17 +57,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     // A walks with the keyboard; B must see A's hero move the same way.
     const idx = who.humans.indexOf('seren');
     const posB0 = await B.evaluate((i) => { const h = window.__game.humans[i]; return { x: h.x, z: h.z }; }, idx);
-    await A.bringToFront();
-    await A.evaluate(() => { window.__sent = []; const ws = WebSocket.prototype.send; WebSocket.prototype.send = function (d) { if (String(d).includes('"cmd"')) window.__sent.push(String(d)); return ws.call(this, d); }; });
-    await A.keyboard.down('d'); await A.waitForTimeout(700);
-    console.log('A debug', await A.evaluate(() => ({ md: window.__game.player.moveDir, sent: window.__sent.slice(0, 3), active: document.activeElement?.tagName, auto: window.__game.player.autoPilot })));
-    await A.waitForTimeout(800); await A.keyboard.up('d');
-    await A.waitForTimeout(800);
+    await A.keyboard.down('d'); await A.waitForTimeout(1500); await A.keyboard.up('d');
+    // wait until both clients have simulated past the server tick at which A stopped
+    const target = (await A.evaluate(() => window.__net.ls.lastQueued)) + 45;
+    await A.waitForFunction((t) => window.__game.tick >= t, target, { timeout: 60000 });
+    await B.waitForFunction((t) => window.__game.tick >= t, target, { timeout: 60000 });
     const posA = await A.evaluate(() => ({ x: window.__game.player.x, z: window.__game.player.z, t: window.__game.tick }));
     const posB = await B.evaluate((i) => { const h = window.__game.humans[i]; return { x: h.x, z: h.z, t: window.__game.tick }; }, idx);
     console.log('A hero on A', posA, 'on B', posB, 'B start', posB0);
     if (Math.abs(posB.x - posB0.x) < 3) throw new Error('B did not see A move');
-    if (Math.abs(posA.t - posB.t) < 15 && Math.hypot(posA.x - posB.x, posA.z - posB.z) > 2) throw new Error('positions disagree');
+    if (Math.hypot(posA.x - posB.x, posA.z - posB.z) > 0.01) throw new Error('positions disagree');
     // skill + quick chat
     await A.keyboard.press('Control+q');
     await A.click('.qchat-btn'); await A.click('.qchat-menu button:first-child');

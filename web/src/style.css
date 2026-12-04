@@ -245,7 +245,7 @@ tr.me td { background: #2a3a1a; color: #c8ffb0; }
 .toast.bad { background: #4a1420; border-color: #ff6a6a; }
 .rank-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--rc); vertical-align: middle; }
 .rank-badge i { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; font-style: normal; color: #111; font-size: 12px; background: radial-gradient(circle at 35% 30%, #fff, var(--rc) 55%, #222 120%); clip-path: polygon(50% 0, 100% 30%, 85% 100%, 15% 100%, 0 30%); }
-.rank-badge.big i { width: 34px; height: 34px; font-size: 17px; } .rank-badge.big { font-size: 17px; }
+.rank-badge.lg i { width: 34px; height: 34px; font-size: 17px; } .rank-badge.lg { font-size: 17px; }
 .rank-badge small { color: #b8c4e8; font-weight: 600; }
 .lobby .prof, .online-card .prof { display: flex; gap: 14px; align-items: center; justify-content: center; margin-bottom: 10px; }
 .avatar { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; color: #2a1a00; background: linear-gradient(180deg, #ffe7a0, #d8963a); border: 3px solid #fff6; text-transform: uppercase; }
