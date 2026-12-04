@@ -1,16 +1,15 @@
 # Build sizes (measured)
 
-Measured on 2026-12-04 with `du -sb` and `unzip -l` on the files in this repository. All figures are real file sizes, with no padding.
+Measured on 2026-12-04 with `du -sb`, `ls -l`, `gzip -c | wc -c` and `unzip -l` on the files in this repository. All figures are real file sizes, with no padding.
 
 | Artifact | Size | Notes |
 |---|---|---|
-| `builds/LegendsOfEternity.apk` | **7.07 MB** (7,409,380 bytes) | 97 entries, 7.96 MB uncompressed. Signed v1/v2/v3. OGG duplicates are excluded (MP3 only). |
-| `web/dist/` (browser build) | **10.15 MB** | Includes both MP3 and OGG audio. Without OGG it is 7.83 MB. |
-| └ JS bundle `bundle/index-*.js` | 726 KB (193 KB gzipped) | Game code plus three.js |
-| └ CSS | 22 KB | |
-| `assets/` (source assets) | 9.44 MB | audio 6.18 MB (35 OGG + 35 MP3), textures 2.74 MB (12 PNG), icons 0.97 MB |
-| `data/` | 31 KB | heroes / items / balance JSON |
-| `web/src/` | 0.25 MB | ≈5,060 lines of JS |
-| `godot/` | 6.7 MB | GDScript sources plus synced data and assets |
+| `builds/LegendsOfEternity.apk` (v1.1.0) | **8.20 MB** (8,597,081 bytes) | 185 entries, 9.22 MB uncompressed. Signed v1/v2/v3. MP3 audio only, including 88 voice clips. |
+| `web/dist/` (browser build) | **11.33 MB** | Includes MP3 and OGG audio. The APK and Docker builds drop the OGG copies. |
+| └ JS bundle `bundle/index-*.js` | 815 KB (223 KB gzipped) | Game code, online client and three.js |
+| `assets/` (source assets) | 10.51 MB | audio (SFX, music, 88 voice clips = 1.08 MB), textures, icons |
+| `server/` (excluding node_modules) | 0.05 MB | ≈690 lines of JS; its only dependency is `ws` |
+| `web/src/` | ≈7,000 lines of JS | core, render (including `render/heroes/` models), ui, net, audio, input |
+| `godot/` | 6.5 MB | GDScript port plus synced data and assets (written before the online and voice features were added) |
 
 The game is procedural: models, animation, terrain and VFX are built in code at runtime. That is why it is small. Content was not inflated to reach a size target.
