@@ -848,11 +848,12 @@ func update_buffs(u, dt: float) -> void:
 	for b in u.buffs:
 		b["t"] = float(b["t"]) + dt
 		var tick = b.get("tick", null)
-		if tick is Callable and (tick as Callable).is_valid():
+		if tick is Callable:
+			var tick_fn: Callable = tick
 			var nt: float = b.get("nextTick", 0.0)
-			if float(b["t"]) >= nt:
+			if tick_fn.is_valid() and float(b["t"]) >= nt:
 				b["nextTick"] = nt + float(b.get("tickEvery", 0.5))
-				(tick as Callable).call(u)
+				tick_fn.call(u)
 	var before: int = u.buffs.size()
 	var kept: Array = []
 	for b in u.buffs:
@@ -949,8 +950,10 @@ func resolve_attack(u, t) -> void:
 			extra = {"dmg": final_dmg, "dtype": u.dtype}
 		damage(u, t, extra["dmg"], extra.get("dtype", "phys"), {"attack": true, "crit": crit})
 		var after = extra.get("after", null)
-		if after is Callable and (after as Callable).is_valid():
-			(after as Callable).call()
+		if after is Callable:
+			var after_fn: Callable = after
+			if after_fn.is_valid():
+				after_fn.call()
 	if u.melee:
 		apply.call()
 		var hc: String = u.def["colors"]["accent"] if u.kind == "hero" else "#ffffff"
@@ -964,8 +967,10 @@ func resolve_attack(u, t) -> void:
 		else:
 			pcol = "#5ab4ff" if u.team == 0 else "#ff5a5a"
 		var vis: String = u.projectile if u.projectile != "" else "bolt"
+		var on_hit_fn := func(_hu, _hp) -> void:
+			apply.call()
 		var p = ProjectileScript.new().setup({"x": u.x, "z": u.z, "y": py, "homing": t, "speed": spd, "team": u.team, "src": u,
-			"visual": vis, "color": pcol, "onHit": func(_hu, _hp) -> void: apply.call()})
+			"visual": vis, "color": pcol, "onHit": on_hit_fn})
 		projectiles.append(p)
 	emit_event("attack", {"unit": u, "target": t})
 
@@ -986,8 +991,10 @@ func update_movement(u, dt: float) -> void:
 		d["remaining"] = float(d["remaining"]) - step
 		u.face = Util.angle_of(d["dx"], d["dz"])
 		var on_step = d.get("onStep", null)
-		if on_step is Callable and (on_step as Callable).is_valid():
-			(on_step as Callable).call(u)
+		if on_step is Callable:
+			var step_fn: Callable = on_step
+			if step_fn.is_valid():
+				step_fn.call(u)
 		if float(d["remaining"]) <= 0.01:
 			end_dash(u)
 		u.moving = true
@@ -1084,8 +1091,10 @@ func end_dash(u) -> void:
 	u.dash = null
 	if d != null:
 		var on_end = d.get("onEnd", null)
-		if on_end is Callable and (on_end as Callable).is_valid():
-			(on_end as Callable).call(u)
+		if on_end is Callable:
+			var end_fn: Callable = on_end
+			if end_fn.is_valid():
+				end_fn.call(u)
 
 
 func separate() -> void:
