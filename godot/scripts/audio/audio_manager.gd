@@ -83,7 +83,8 @@ func play_music(name_: String) -> void:
 	if st == null:
 		return
 	if st is AudioStreamOggVorbis:
-		(st as AudioStreamOggVorbis).loop = true
+		var _c101: AudioStreamOggVorbis = st
+		_c101.loop = true
 	# crossfade: old player fades out, new one fades in
 	var old := music_a
 	music_a = music_b

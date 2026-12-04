@@ -8,7 +8,7 @@ The game ships in three forms that share one design (`data/*.json`) and one set 
 |---|---|---|
 | **Browser (HTML5/WebGL)** | `web/` → `web/dist/` | Fully playable. Tested headless in Chromium (desktop and touch-phone emulation). |
 | **Android APK (native WebView shell)** | `android/webview-shell/` → `builds/LegendsOfEternity.apk` | Built and signed (v1/v2/v3) in this repository. **Not yet run on a physical device or emulator.** |
-| **Godot 4 native project** | `godot/` | Source port of the same rules for a future fully native build. See `godot/README_GODOT.md` for what is verified. |
+| **Godot 4 native project** | `godot/` | Complete GDScript port (≈7,200 lines: rules, AI, 3D view, HUD, touch input, audio, menus, Android/Web export presets). All 16 scripts pass a GDScript 4 syntax check (`gdparse`). **Not yet opened, run or exported in Godot.** See `godot/README_GODOT.md`. |
 
 ---
 
@@ -161,7 +161,7 @@ node tests/endgame.cjs /tmp/shots # fast-forwards to a victory/defeat screen
 **Not done / limitations:**
 - [ ] Online multiplayer. All other players are AI. The core is deterministic-step, so it is suitable for a future lockstep or authoritative server.
 - [ ] The APK has **not** been run on a real device or emulator here, because the cloud environment has no emulator or Android device. Runtime behaviour on Android depends on the device's System WebView (Chrome 80+ recommended).
-- [ ] The Godot project could not be opened, run or exported here, because Godot binaries are not downloadable from this environment. See `godot/README_GODOT.md`.
+- [ ] The Godot project is fully written and syntax-checked with `gdparse`, but it could not be opened, run or exported here, because Godot binaries are not downloadable from this environment. Expect type-checker fixes on first open. See `godot/README_GODOT.md`.
 - [ ] Hero models are procedural low-poly primitives with procedural animation, not hand-sculpted skinned meshes. There are no voice lines.
 - [ ] No ranked mode, account system or persistent progression. Only settings and last pick are saved locally.
 
