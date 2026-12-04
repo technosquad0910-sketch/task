@@ -168,8 +168,10 @@ node tests/endgame.cjs /tmp/shots # fast-forwards to a victory/defeat screen
 ### Build sizes (measured)
 | Artifact | Size |
 |---|---|
-| `web/dist/` (complete browser build, MP3+OGG) | see `docs/BUILD_SIZES.md` |
-| `builds/LegendsOfEternity.apk` | see `docs/BUILD_SIZES.md` |
+| `web/dist/` (complete browser build, MP3+OGG) | 10.15 MB (JS bundle 726 KB, 193 KB gzipped) |
+| `builds/LegendsOfEternity.apk` | 7.07 MB |
+
+Full breakdown: [`docs/BUILD_SIZES.md`](docs/BUILD_SIZES.md).
 
 ---
 
