@@ -24,7 +24,7 @@ The user runs a kids' YouTube channel (American audience, English videos). This 
    - Simple, positive, repetitive lyrics for 2–5-year-olds; rhymes in line pairs; one learning goal per video. Write original lyrics (public-domain rhymes are OK; never lyrics from copyrighted songs).
    - `intro` (≤ 3 s spoken, e.g. "Hi friends! I'm Lulu! Let's …!") and `outro` ("Yay! We … ! Let's … again!").
    - `who` on a line: `lulu` (default), `bobo` or `both` (both voices at once). `intro`/`outro` can be a string (Lulu) or a list like `[{"who":"lulu","text":"Hi friends! I'm Lulu!"},{"who":"bobo","text":"And I'm Bobo!"}]`. Karaoke outline colour shows who speaks (blue Lulu, brown Bobo, purple both). See `examples/animal_sounds.json`.
-   - `items`: what appears on/around the tree — `apple` (default), `balloon`, `star`, each with a `color`. Up to 10. Farm animals `cow`, `duck`, `pig`, `sheep` stand on the meadow by a fence; the camera flies to each one when it is named, and it hops on every later `pop`/`count` of its item (its sound).
+   - `items`: what appears on/around the tree — `apple` (default), `balloon`, `star`, each with a `color`. Up to 10. Farm animals `cow`, `duck`, `pig`, `sheep` stand on the meadow by a fence; fruits with smiling faces `banana`, `orange`, `strawberry`, `pear` sit on a red-and-white picnic blanket (`examples/yummy_fruits.json`, a guessing game: Lulu describes, Bobo names it, the fruit pops in on its name); the camera flies to each one when it is named, and it hops on every later `pop`/`count` of its item (its sound).
    - `pop` on a line makes item N appear when Lulu says `word`, with a big `label` (a digit for counting, the color word in CAPS for colors).
    - `"count": true` on a line like "One, two, three, four, five!" or "Red, blue, yellow, green!" → one word per beat, item k bounces, label = digit for number words, otherwise the word.
    - Punctuation shapes Lulu's delivery: `!` = excited, `?` = curious, commas = little breaths.
@@ -46,6 +46,7 @@ The user runs a kids' YouTube channel (American audience, English videos). This 
 - Title (≤ 100 chars): `<Song Title> <emoji> <Learning goal> for Kids | <Hook> with Lulu the Bunny #shorts`
 - Description: one friendly sentence, the full lyrics, "Original song, characters and animation.", hashtags (#kidssongs #nurseryrhymes #learn… #toddlers #shorts).
 - Studio settings: Audience **"Yes, it's made for kids"** (COPPA); tick **"Altered or synthetic content"** (AI voice); Category: Education.
+- Videos made so far (don't repeat): Five Red Apples (counting), Colorful Balloons (colors), Animal Sounds (Lulu & Bobo, farm animals), Yummy Fruits (Lulu & Bobo, fruit riddles).
 - Variety matters: YouTube may not monetize mass-produced look-alike videos — change topic, items, lyrics and colors between videos.
 
 ## Changing things

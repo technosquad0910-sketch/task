@@ -1,0 +1,23 @@
+{
+  "title": "Yummy Fruits",
+  "subtitle": "Guess with Lulu & Bobo!",
+  "bpm": 104,
+  "intro": [{ "who": "lulu", "text": "Hi friends! I'm Lulu!" }, { "who": "bobo", "text": "I'm Bobo! Let's guess!" }],
+  "outro": [{ "who": "lulu", "text": "Yay! You guessed them all!" }, { "who": "bobo", "text": "Bye-bye, friends!" }],
+  "end_card": { "title": "YAY!", "subtitle": "Fruits are yummy!" },
+  "items": [
+    { "kind": "banana" }, { "kind": "orange" }, { "kind": "strawberry" }, { "kind": "pear" }
+  ],
+  "lines": [
+    { "who": "lulu", "text": "Long and yellow, what can it be?" },
+    { "who": "bobo", "text": "A banana! Yummy for me!", "pop": { "word": "banana", "item": 0, "label": "BANANA" } },
+    { "who": "lulu", "text": "Round and orange, juicy and sweet," },
+    { "who": "bobo", "text": "An orange! What a tasty treat!", "pop": { "word": "orange", "item": 1, "label": "ORANGE" } },
+    { "who": "lulu", "text": "Small and red, with tiny seeds," },
+    { "who": "bobo", "text": "A strawberry! Just what I need!", "pop": { "word": "strawberry", "item": 2, "label": "STRAWBERRY" } },
+    { "who": "lulu", "text": "Green and sweet, shaped like a bell," },
+    { "who": "bobo", "text": "A pear! It's yummy, I can tell!", "pop": { "word": "pear", "item": 3, "label": "PEAR" } },
+    { "who": "both", "text": "Banana, orange, strawberry, pear!", "count": true },
+    { "who": "both", "text": "Yummy fruits for us to share!" }
+  ]
+}

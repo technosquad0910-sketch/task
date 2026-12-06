@@ -54,7 +54,7 @@ for (let i = 0; i < 90; i++) {
   const a = rnd() * Math.PI * 2, d = 4 + rnd() * 26;
   const x = Math.cos(a) * d, z = Math.sin(a) * d * 0.8 - 2;
   if (Math.hypot(x + 2.5, z - 1) < 2.6 || Math.hypot(x - 4, z + 3) < 3) continue;
-  if ((SONG.lines || []).some((l) => l.who && l.who !== 'lulu') && (Math.hypot(x + 1.2, z - 1.8) < 3.4 || (x > 1.2 && x < 8.4 && z > -2.4 && z < 2.2))) continue;
+  if ((SONG.lines || []).some((l) => l.who && l.who !== 'lulu') && (Math.hypot(x + 1.2, z - 1.8) < 3.4 || (x > 1.2 && x < 8.4 && z > -2.4 && z < 3.6))) continue;
   const f = new THREE.Group(); const col = flowerCols[i % flowerCols.length];
   const s = new THREE.Mesh(stemG, mat('#3a9a3a')); s.position.y = 0.25; f.add(s);
   for (let k = 0; k < 5; k++) { const p = new THREE.Mesh(petal, mat(col)); p.position.set(Math.cos(k * 1.257) * 0.17, 0.52, Math.sin(k * 1.257) * 0.17); p.scale.y = 0.5; f.add(p); }
@@ -105,10 +105,45 @@ const appleSpots = [[-0.45, -0.3, 0.84], [0.55, -0.15, 0.82], [0.0, 0.3, 0.95], 
   }
   return [0, 7, 3];
 });
+
+// cartoon fruits with happy faces, sitting on a picnic blanket
+function fruitFace(g, y, z, w = 0.2) {
+  animalEyes(g, y, z, w, 0.1);
+  const sm = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.03, 8, 16, Math.PI), mat('#5a2a1a')); sm.rotation.z = Math.PI; sm.position.set(0, y - 0.2, z + 0.02); g.add(sm);
+  for (const s of [-1, 1]) { const c = sph(0.08, mat('#ff7a8a', { transparent: true, opacity: 0.7 }), 10); c.scale.set(1, 0.6, 0.3); c.position.set(s * (w + 0.12), y - 0.14, z - 0.03); g.add(c); }
+}
+function lathe(points, m) { const x = new THREE.Mesh(new THREE.LatheGeometry(points.map(([a, b]) => new THREE.Vector2(a, b)), 40), m); x.castShadow = true; return x; }
+function leafOn(g, x, y, z, rz = -0.6) { const lf = sph(0.22, mat('#3fbf4a'), 12); lf.scale.set(1, 0.3, 0.55); lf.position.set(x, y, z); lf.rotation.z = rz; g.add(lf); }
+function makeFruit(kind) {
+  const g = new THREE.Group(); const body = new THREE.Group(); g.add(body); let head = body;
+  if (kind === 'banana') {
+    const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-0.72, 1.15, 0), new THREE.Vector3(0, 0.05, 0.2), new THREE.Vector3(0.72, 1.15, 0));
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.32, 24, false), mat('#ffd83a', { roughness: 0.45 })); tube.castShadow = true; body.add(tube);
+    for (const [x, sx] of [[-0.72, -1], [0.72, 1]]) { const e = sph(0.32, mat('#ffd83a', { roughness: 0.45 }), 16); e.position.set(x, 1.15, 0); body.add(e); const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.3, 10), mat('#6b4a20')); tip.position.set(x + sx * 0.1, 1.42, 0); tip.rotation.z = -sx * 0.5; body.add(tip); }
+    const face = new THREE.Group(); face.position.set(0, 0.5, 0.3); body.add(face); fruitFace(face, 0.05, 0.16, 0.16); head = face;
+  } else if (kind === 'orange') {
+    const o = sph(0.85, mat('#ff9a1f', { roughness: 0.65 }), 40); o.position.y = 0.85; body.add(o);
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.2, 8), mat('#6b4a20')); st.position.y = 1.72; body.add(st); leafOn(body, 0.22, 1.78, 0);
+    const face = new THREE.Group(); face.position.set(0, 0.85, 0.72); body.add(face); fruitFace(face, 0.08, 0.08, 0.24); head = face;
+  } else if (kind === 'strawberry') {
+    const b = lathe([[0, 0], [0.25, 0.08], [0.55, 0.45], [0.78, 0.95], [0.8, 1.25], [0.6, 1.5], [0, 1.58]], mat('#ff3348', { roughness: 0.4 })); body.add(b);
+    for (let k = 0; k < 36; k++) { const yy = 0.3 + (k % 9) * 0.12, r = 0.25 + 0.55 * Math.min(1, yy / 1.0), a = k * 2.4; if (Math.cos(a) > 0.55 && yy > 0.55 && yy < 1.15) continue; const sd = sph(0.04, mat('#ffe066'), 6); sd.position.set(Math.sin(a) * r * 0.98, yy, Math.cos(a) * r * 0.98); body.add(sd); }
+    for (let k = 0; k < 6; k++) { const lf = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.6, 6), mat('#3fbf4a')); lf.position.set(Math.cos(k * 1.05) * 0.3, 1.58, Math.sin(k * 1.05) * 0.3); lf.rotation.set(Math.sin(k * 1.05) * 1.3, 0, -Math.cos(k * 1.05) * 1.3); body.add(lf); }
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.25, 8), mat('#3a9a3a')); st.position.y = 1.72; body.add(st);
+    const face = new THREE.Group(); face.position.set(0, 0.85, 0.74); body.add(face); fruitFace(face, 0.05, 0.05, 0.2); head = face;
+  } else { // pear
+    const b = lathe([[0, 0], [0.55, 0.06], [0.8, 0.4], [0.82, 0.75], [0.6, 1.1], [0.42, 1.45], [0.36, 1.75], [0.2, 1.95], [0, 2.0]], mat('#b6d94a', { roughness: 0.5 })); body.add(b);
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.35, 8), mat('#6b4a20')); st.position.y = 2.1; st.rotation.z = 0.2; body.add(st); leafOn(body, 0.25, 2.15, 0);
+    const face = new THREE.Group(); face.position.set(0, 0.7, 0.76); body.add(face); fruitFace(face, 0.05, 0.03, 0.22); head = face;
+  }
+  g.userData.head = head; g.userData.body = body;
+  return g;
+}
+const FRUIT_SPOTS = [[3.4, 0.9], [4.6, 0.2], [5.7, 0.9], [6.8, 0.2], [4.0, -0.9], [6.2, -0.9]];
 const ANIMAL_SPOTS = [[3.0, 0.6], [4.3, -0.2], [5.6, 0.6], [6.8, -0.2], [3.7, -1.4], [6.2, -1.5]];
 function makeItem(it, i) {
-  if (ANIMAL_KINDS.includes(it.kind)) {
-    const g = makeAnimal(it.kind); const [x, z] = ANIMAL_SPOTS[i % ANIMAL_SPOTS.length];
+  if (GROUND_KINDS.includes(it.kind)) {
+    const fr = FRUIT_KINDS.includes(it.kind); const g = fr ? makeFruit(it.kind) : makeAnimal(it.kind); const [x, z] = (fr ? FRUIT_SPOTS : ANIMAL_SPOTS)[i % ANIMAL_SPOTS.length];
     g.position.set(x, 0, z); g.rotation.y = -0.25; g.scale.setScalar(0); scene.add(g); g.userData.base = g.position.clone(); g.userData.animal = true;
     return g;
   }
@@ -223,9 +258,17 @@ if (hasAnimalsEarly()) {
   for (const y of [0.55, 1.15]) { const rail = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.16, 0.1), wood); rail.position.set(5.2, y, -2.2); rail.castShadow = true; scene.add(rail); }
 }
 function hasAnimalsEarly() { return (SONG.items || []).some((it) => ['cow', 'duck', 'pig', 'sheep'].includes(it.kind)); }
+if ((SONG.items || []).some((it) => ['banana', 'orange', 'strawberry', 'pear'].includes(it.kind))) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g2 = c.getContext('2d');
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { g2.fillStyle = (i + j) % 2 ? '#ffffff' : '#ff5a6a'; g2.fillRect(i * 32, j * 32, 32, 32); }
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(3, 2);
+  const bl = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 3.6), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 }));
+  bl.rotation.x = -Math.PI / 2; bl.rotation.z = 0.05; bl.position.set(4.9, 0.03, 0.2); bl.receiveShadow = true; scene.add(bl);
+}
 // ---------------------------------------------------------------- farm animals (items of kind cow / duck / pig / sheep)
-const ANIMAL_KINDS = ['cow', 'duck', 'pig', 'sheep'];
-const hasAnimals = (SONG.items || []).some((it) => ANIMAL_KINDS.includes(it.kind));
+const ANIMAL_KINDS = ['cow', 'duck', 'pig', 'sheep'], FRUIT_KINDS = ['banana', 'orange', 'strawberry', 'pear'];
+const GROUND_KINDS = [...ANIMAL_KINDS, ...FRUIT_KINDS];
+const hasAnimals = (SONG.items || []).some((it) => GROUND_KINDS.includes(it.kind));
 function animalEyes(g, y, z, dx, size = 0.13) {
   for (const s of [-1, 1]) {
     const e = sph(size, dark, 16); e.scale.set(1, 1.2, 0.6); e.position.set(s * dx, y, z); g.add(e);
@@ -312,7 +355,7 @@ const SHOTS = DUO ? {
   wide: [[0.6, 7.0, 26], [0.6, 5.4, 0]], lulu: [[-1.3, 4.0, 11.5], [-1.6, 3.1, 1.6]], tree: [[2.4, 7.6, 14], [2.6, 7.0, -1]],
   both: [[-0.3, 5.8, 20], [-0.3, 4.6, 0]], low: [[-0.4, 2.6, 18.5], [-0.2, 5.0, 0]],
 };
-items.forEach((g, i) => { if (g.userData.animal) { const p = g.userData.base; SHOTS['item' + i] = [[p.x + 0.9, 3.0, p.z + 9.0], [p.x + 0.3, 1.4, p.z]]; } });
+items.forEach((g, i) => { if (g.userData.animal) { const p = g.userData.base; const fr = FRUIT_KINDS.includes(SONG.items[i].kind); SHOTS['item' + i] = fr ? [[p.x + 0.6, 2.4, p.z + 7.2], [p.x + 0.2, 1.05, p.z]] : [[p.x + 0.9, 3.0, p.z + 9.0], [p.x + 0.3, 1.4, p.z]]; } });
 const CYCLE = ['both', 'lulu', 'tree', 'lulu', 'tree', 'both', 'tree', 'lulu'];
 const lineWho = (i) => (SONG.lines[i] || {}).who || 'lulu';
 const plan = [['wide', 0]];
