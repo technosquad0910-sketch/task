@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "comfy": {
+      "command": "/home/user/studio/venv/bin/comfy-mcp-server",
+      "env": {
+        "COMFY_URL": "http://127.0.0.1:8188",
+        "COMFY_WORKFLOW_JSON_FILE": "/home/user/studio/workflows/sd_turbo_api.json",
+        "PROMPT_NODE_ID": "2",
+        "OUTPUT_NODE_ID": "7",
+        "OUTPUT_MODE": "file",
+        "COMFY_TIMEOUT": "600"
+      }
+    }
+  }
+}

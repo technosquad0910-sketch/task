@@ -1,0 +1,11 @@
+{
+  "title": "Тайны маяков",
+  "voice": "ru_RU-dmitri-medium",
+  "style": "cinematic lighting, dramatic atmosphere, highly detailed, sharp focus",
+  "scenes": [
+    {"prompt": "an old lighthouse on a rocky cliff at sunset, stormy sea", "text": "Маяки веками спасали корабли от гибели у опасных берегов.", "caption": "Маяки веками спасали корабли"},
+    {"prompt": "lighthouse keeper with an oil lamp climbing a spiral staircase, warm light", "text": "Смотритель маяка каждую ночь поднимался наверх, чтобы зажечь огонь.", "caption": "Смотритель зажигал огонь каждую ночь"},
+    {"prompt": "giant fresnel lens glowing inside a lighthouse lantern room", "text": "Линза Френеля позволяла увидеть свет за тридцать километров.", "caption": "Свет виден за 30 км"},
+    {"prompt": "modern automated lighthouse at night with a bright beam over the ocean", "text": "Сегодня маяки работают автоматически, но их свет по-прежнему ведёт моряков домой.", "caption": "Свет, который ведёт домой"}
+  ]
+}
