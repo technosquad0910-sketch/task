@@ -1,0 +1,23 @@
+{
+  "title": "Animal Sounds",
+  "subtitle": "with Lulu & Bobo!",
+  "bpm": 104,
+  "intro": [{ "who": "lulu", "text": "Hi friends! I'm Lulu!" }, { "who": "bobo", "text": "And I'm Bobo!" }],
+  "outro": [{ "who": "lulu", "text": "Yay! You know all the sounds!" }, { "who": "bobo", "text": "Bye-bye, friends!" }],
+  "end_card": { "title": "YAY!", "subtitle": "Let's play again!" },
+  "items": [
+    { "kind": "cow" }, { "kind": "duck" }, { "kind": "pig" }, { "kind": "sheep" }
+  ],
+  "lines": [
+    { "who": "lulu", "text": "Big brown cow, what do you say?", "pop": { "word": "cow", "item": 0, "label": "COW" } },
+    { "who": "bobo", "text": "Moo, moo, moo! Let's play all day!", "pop": { "word": "Moo", "item": 0, "label": "MOO!" } },
+    { "who": "lulu", "text": "Little duck, so yellow and bright,", "pop": { "word": "duck", "item": 1, "label": "DUCK" } },
+    { "who": "bobo", "text": "Quack, quack, quack! What a sight!", "pop": { "word": "Quack", "item": 1, "label": "QUACK!" } },
+    { "who": "lulu", "text": "Pink little pig, in the mud you go!", "pop": { "word": "pig", "item": 2, "label": "PIG" } },
+    { "who": "bobo", "text": "Oink, oink, oink! Hello, hello!", "pop": { "word": "Oink", "item": 2, "label": "OINK!" } },
+    { "who": "lulu", "text": "Fluffy sheep on the hill so green,", "pop": { "word": "sheep", "item": 3, "label": "SHEEP" } },
+    { "who": "bobo", "text": "Baa, baa, baa! The softest I've seen!", "pop": { "word": "Baa", "item": 3, "label": "BAA!" } },
+    { "who": "both", "text": "Moo! Quack! Oink! Baa!", "count": true },
+    { "who": "both", "text": "We love our animal friends!" }
+  ]
+}

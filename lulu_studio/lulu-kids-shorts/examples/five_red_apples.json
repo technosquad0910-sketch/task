@@ -1,0 +1,24 @@
+{
+  "title": "Five Red Apples",
+  "subtitle": "Count with Lulu!",
+  "bpm": 104,
+  "intro": "Hi friends! I'm Lulu! Let's count apples together!",
+  "outro": "Yay! We counted five red apples! Let's count again!",
+  "end_card": { "title": "YAY!", "subtitle": "Let's count again!" },
+  "items": [
+    { "kind": "apple", "color": "#ff2d3f" }, { "kind": "apple", "color": "#ff2d3f" }, { "kind": "apple", "color": "#ff2d3f" },
+    { "kind": "apple", "color": "#ff2d3f" }, { "kind": "apple", "color": "#ff2d3f" }
+  ],
+  "lines": [
+    { "text": "One red apple on the tree,", "pop": { "word": "One", "item": 0, "label": "1" } },
+    { "text": "Shiny apple, look and see!" },
+    { "text": "Two red apples! One, two,", "pop": { "word": "Two", "item": 1, "label": "2" } },
+    { "text": "One for me, and one for you!" },
+    { "text": "Three red apples, round and bright,", "pop": { "word": "Three", "item": 2, "label": "3" } },
+    { "text": "Four red apples, what a sight!", "pop": { "word": "Four", "item": 3, "label": "4" } },
+    { "text": "Five red apples in a row,", "pop": { "word": "Five", "item": 4, "label": "5" } },
+    { "text": "Count them all, and here we go!" },
+    { "text": "One, two, three, four, five!", "count": true },
+    { "text": "Yummy apples, one to five!" }
+  ]
+}

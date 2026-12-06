@@ -1,0 +1,22 @@
+{
+  "title": "Colorful Balloons",
+  "subtitle": "Learn colors with Lulu!",
+  "bpm": 104,
+  "intro": "Hi friends! I'm Lulu! Let's learn colors with balloons!",
+  "outro": "Yay! We found all the colors! Bye-bye, balloons!",
+  "end_card": { "title": "YAY!", "subtitle": "Let's sing again!" },
+  "items": [
+    { "kind": "balloon", "color": "#ff3b4e" }, { "kind": "balloon", "color": "#3fa0ff" },
+    { "kind": "balloon", "color": "#ffd23f" }, { "kind": "balloon", "color": "#49d16b" }
+  ],
+  "lines": [
+    { "text": "Red balloon, way up high,", "pop": { "word": "Red", "item": 0, "label": "RED" } },
+    { "text": "Floating, floating in the sky!" },
+    { "text": "Blue balloon, round and bright,", "pop": { "word": "Blue", "item": 1, "label": "BLUE" } },
+    { "text": "Yellow balloon, sunny light!", "pop": { "word": "Yellow", "item": 2, "label": "YELLOW" } },
+    { "text": "Green balloon, last of all,", "pop": { "word": "Green", "item": 3, "label": "GREEN" } },
+    { "text": "Now we have them, big and small!" },
+    { "text": "Red, blue, yellow, green!", "count": true },
+    { "text": "The prettiest colors I have seen!" }
+  ]
+}

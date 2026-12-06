@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: Fredoka; src: url(fredoka-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: Fredoka; src: url(fredoka-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8fd3ff; font-family: Fredoka, sans-serif; }
+canvas { position: absolute; inset: 0; }
+#title { position: absolute; top: 230px; width: 100%; text-align: center; }
+#title .t { font-size: 150px; font-weight: 700; line-height: .95; color: #ff4d5e; -webkit-text-stroke: 10px #fff; paint-order: stroke fill; text-shadow: 0 12px 0 #c22a3a, 0 20px 30px #0004; }
+#title .t span { display: inline-block; }
+#title .s { margin-top: 26px; font-size: 64px; font-weight: 600; color: #fff; text-shadow: 0 5px 0 #3a8be0, 0 8px 18px #0005; }
+#lyric { position: absolute; bottom: 430px; left: 50px; right: 50px; text-align: center; font-size: 96px; font-weight: 700; line-height: 1.1; }
+#lyric span { display: inline-block; margin: 0 10px; color: #fff; -webkit-text-stroke: 12px var(--stroke, #2b3a8f); paint-order: stroke fill; transition: none; }
+#lyric span.on { color: #ffe14d; }
+#num { position: absolute; top: 300px; width: 100%; text-align: center; font-size: 300px; line-height: 1; font-weight: 700; color: #ffd23f; -webkit-text-stroke: 16px #fff; paint-order: stroke fill; text-shadow: 0 18px 0 #e0a100, 0 30px 40px #0005; opacity: 0; }
+#end { position: absolute; top: 330px; width: 100%; text-align: center; opacity: 0; }
+#end .t { font-size: 190px; font-weight: 700; color: #49d16b; -webkit-text-stroke: 12px #fff; paint-order: stroke fill; text-shadow: 0 14px 0 #2a9a48; }
+#end .s { font-size: 70px; font-weight: 600; color: #fff; text-shadow: 0 5px 0 #3a8be0; margin-top: 10px; }
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="title"><div class="t"></div><div class="s"></div></div>
+<div id="num"></div>
+<div id="end"><div class="t"></div><div class="s"></div></div>
+<div id="lyric"></div>
+<script type="importmap">{ "imports": { "three": "/three/build/three.module.js" } }</script>
+<script type="module" src="scene.js"></script>
+</body></html>
