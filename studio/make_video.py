@@ -38,25 +38,26 @@ def comfy_free():
         pass
 
 
-def synth_all(spec, texts, outs, work):
-    """Озвучивает все реплики одним запуском модели."""
+def synth_all(spec, texts, outs, work, voices=None):
+    """Озвучивает реплики; голос можно задать на каждую сцену (scene.voice). Одна загрузка модели на голос."""
     engine = spec.get("engine", "qwen")
-    voice = spec.get("voice", "male")
-    if engine == "piper" or voice.startswith("piper:"):
-        model = VOICES / (voice.split(":", 1)[-1] if voice.startswith("piper:") else "ru_RU-dmitri-medium") 
-        for t, o in zip(texts, outs):
+    voices = voices or [spec.get("voice", "male")] * len(texts)
+    if engine == "piper":
+        for t, o, v in zip(texts, outs, voices):
+            model = VOICES / (v.split(":", 1)[-1] if v.startswith("piper:") else "ru_RU-dmitri-medium")
             subprocess.run([str(PIPER), "-m", f"{model}.onnx", "-f", str(o), "--sentence_silence", "0.3"],
                            input=t, text=True, check=True, capture_output=True)
         return
-    ref = Path(VOICE_REFS.get(voice, voice))
-    job = {"ref": str(ref), "ref_text": ref.with_suffix(".txt").read_text().strip(),
-           "exaggeration": spec.get("emotion", 0.5),
-           "items": [{"text": t, "out": str(o)} for t, o in zip(texts, outs)]}
-    jf = work / "tts_job.json"
-    jf.write_text(json.dumps(job, ensure_ascii=False))
     comfy_free()  # освобождаем RAM под TTS-модель
     py, script = {"qwen": ("qwen", "qwen_batch.py"), "chatterbox": ("cbox", "cbox_batch.py")}[engine]
-    subprocess.run([str(ROOT / py / "bin" / "python"), "-I", str(ROOT / "tts_engines" / script), str(jf)], check=True)
+    for v in dict.fromkeys(voices):
+        ref = Path(VOICE_REFS.get(v, v))
+        items = [{"text": t, "out": str(o)} for t, o, vv in zip(texts, outs, voices) if vv == v]
+        job = {"ref": str(ref), "ref_text": ref.with_suffix(".txt").read_text().strip(),
+               "exaggeration": spec.get("emotion", 0.5), "items": items}
+        jf = work / f"tts_job_{len(job['items'])}_{abs(hash(v))}.json"
+        jf.write_text(json.dumps(job, ensure_ascii=False))
+        subprocess.run([str(ROOT / py / "bin" / "python"), "-I", str(ROOT / "tts_engines" / script), str(jf)], check=True)
 
 
 def log(*a):
@@ -105,7 +106,8 @@ def main():
     # 1) озвучка всех сцен (первой — пока ComfyUI не занял память)
     log(f"озвучка {n} сцен ({spec.get('engine', 'qwen')}, {spec.get('voice', 'male')})")
     raw = [work / f"v{i:02d}.wav" for i in range(n)]
-    synth_all(spec, [sc["text"] for sc in spec["scenes"]], raw, work)
+    synth_all(spec, [sc["text"] for sc in spec["scenes"]], raw, work,
+              [sc.get("voice", spec.get("voice", "male")) for sc in spec["scenes"]])
 
     scenes, wavs = [], []
     for i, sc in enumerate(spec["scenes"]):
@@ -118,7 +120,8 @@ def main():
         img = pub / f"s{i:02d}.png"
         comfy_generate(f"{sc['prompt']}, {style}", img, seed=random.randint(0, 2**31))
         scenes.append({"image": f"job/s{i:02d}.png", "seconds": round(duration(padded), 3),
-                       "caption": sc.get("caption", "")})
+                       "caption": sc.get("caption", ""),
+                       "color": sc.get("color", "white")})
 
     # 3) склейка звука
     lst = work / "audio.txt"

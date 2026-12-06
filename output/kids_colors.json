@@ -1,0 +1,21 @@
+{
+  "title": "Учим цвета радуги!",
+  "engine": "qwen",
+  "voice": "female",
+  "music": "/home/user/studio/music/kids_loop.wav",
+  "style": "cute cartoon illustration for kids, 3d render, pixar style, bright vivid colors, soft lighting, cheerful, simple background",
+  "scenes": [
+    {"voice": "female", "prompt": "a bright rainbow over a green meadow with flowers and fluffy clouds, happy sunny day", "text": "Привет, ребята! Сегодня мы с вами будем учить цвета радуги!", "caption": "Привет, ребята!"},
+    {"voice": "male", "prompt": "a big colorful rainbow in the blue sky, little cute bunny looking up at it", "text": "А вы знаете, сколько цветов у радуги? Целых семь! Давайте познакомимся с каждым.", "caption": "У радуги 7 цветов"},
+    {"voice": "female", "prompt": "red strawberries, a shiny red apple and a cute red ladybug on a table", "text": "Первый цвет — красный! Красная клубника, красное яблоко и красная божья коровка.", "caption": "Красный", "color": "#ff3b30"},
+    {"voice": "male", "prompt": "orange oranges, carrots and a big orange pumpkin, autumn", "text": "Второй цвет — оранжевый. Оранжевый, как апельсин, морковка и большая тыква!", "caption": "Оранжевый", "color": "#ff9500"},
+    {"voice": "female", "prompt": "a smiling yellow sun, a fluffy yellow baby chick and yellow bananas", "text": "Третий цвет — жёлтый! Жёлтое солнышко, жёлтый цыплёнок и жёлтые бананы.", "caption": "Жёлтый", "color": "#ffd60a"},
+    {"voice": "male", "prompt": "a cute green frog sitting on a green leaf in green grass", "text": "Четвёртый цвет — зелёный. Зелёная травка, зелёные листочки и весёлый зелёный лягушонок.", "caption": "Зелёный", "color": "#34c759"},
+    {"voice": "female", "prompt": "light blue sky with a light blue balloon and a light blue butterfly", "text": "Пятый цвет — голубой! Голубое небо, голубой воздушный шарик и голубая бабочка.", "caption": "Голубой", "color": "#5ac8fa"},
+    {"voice": "male", "prompt": "a friendly blue whale swimming in the deep blue sea", "text": "Шестой цвет — синий. Синее море и добрый синий кит, который плавает в глубине.", "caption": "Синий", "color": "#0a5cff"},
+    {"voice": "female", "prompt": "purple grapes and beautiful purple violet flowers in a garden", "text": "И седьмой цвет — фиолетовый! Фиолетовый виноград и красивые фиолетовые цветы.", "caption": "Фиолетовый", "color": "#af52de"},
+    {"voice": "male", "prompt": "a full rainbow arching over a toy town, happy children playing", "text": "А теперь давайте повторим все вместе! Красный, оранжевый, жёлтый, зелёный, голубой, синий, фиолетовый!", "caption": "Повторим вместе!"},
+    {"voice": "female", "prompt": "a cute cartoon hunter boy in a forest looking at a colorful pheasant sitting on a branch", "text": "А чтобы легко запомнить порядок цветов, скажи волшебную фразу: Каждый Охотник Желает Знать, Где Сидит Фазан!", "caption": "Каждый Охотник Желает Знать, Где Сидит Фазан"},
+    {"voice": "male", "prompt": "a cute bunny waving goodbye under a rainbow, sunset, happy", "text": "Молодцы, ребята! Теперь вы знаете все цвета радуги. До новых встреч!", "caption": "Молодцы! Пока-пока!"}
+  ]
+}

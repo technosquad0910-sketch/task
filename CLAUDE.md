@@ -7,7 +7,7 @@
 1. `bash /home/user/studio/start.sh` — поднять ComfyUI (если не запущен).
 2. Написать сценарий `scenario.json` (5–10 сцен; `prompt` — на английском для картинки,
    `text` — текст диктора на русском, `caption` — короткая подпись). Формат — в шапке
-   `/home/user/studio/make_video.py`. Голос: `"voice": "male"` или `"female"`, движок `"engine": "qwen"` (по умолчанию, самый естественный) или `"chatterbox"`. Piper — робот, не использовать.
+   `/home/user/studio/make_video.py`. Голос: `"voice": "male"` или `"female"`, движок `"engine": "qwen"` (по умолчанию, самый естественный) или `"chatterbox"`. Piper — робот, не использовать. Голос можно менять по сценам (`scene.voice`) — два ведущих звучат живее. Цвет подписи: `scene.color`. Музыка: `"music": "/home/user/studio/music/kids_loop.wav"` (детская петля, `music_gen.py`).
 3. `python3 /home/user/studio/make_video.py scenario.json /home/user/task/output/<имя>.mp4`
    - картинки — ComfyUI (SD-Turbo, CPU), MCP-сервер `comfy` из `.mcp.json` даёт тот же генератор напрямую;
    - анимация — Remotion (`/home/user/studio/remotion`, композиция `Slideshow`, Ken Burns + кроссфейды + подписи);

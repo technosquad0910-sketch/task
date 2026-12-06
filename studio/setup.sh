@@ -3,7 +3,7 @@
 set -e
 REPO="$(cd "$(dirname "$0")" && pwd)"
 S=/home/user/studio
-mkdir -p $S && cp -r "$REPO"/make_video.py "$REPO"/start.sh "$REPO"/workflows "$REPO"/tts_engines "$REPO"/refs $S/ && mkdir -p $S/remotion && cp -r "$REPO"/remotion/. $S/remotion/
+mkdir -p $S && cp -r "$REPO"/make_video.py "$REPO"/start.sh "$REPO"/workflows "$REPO"/tts_engines "$REPO"/refs "$REPO"/music_gen.py $S/ && mkdir -p $S/remotion && cp -r "$REPO"/remotion/. $S/remotion/
 command -v ffmpeg >/dev/null || (apt-get update && apt-get install -y ffmpeg)
 cd $S
 [ -d ComfyUI ] || git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git
@@ -29,4 +29,6 @@ done
 [ -d cbox ] || python3 -m venv cbox
 ./cbox/bin/pip install -q chatterbox-tts "setuptools<81"
 (cd remotion && npm install --silent)
+# Фоновая детская музыка (генерируется, без авторских прав)
+mkdir -p music && [ -s music/kids_loop.wav ] || { ./qwen/bin/python -I music_gen.py music/kids_loop.wav; }
 echo "Студия установлена. Запуск ComfyUI: bash $S/start.sh"

@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
-export type Scene = {image: string; seconds: number; caption?: string};
+export type Scene = {image: string; seconds: number; caption?: string; color?: string};
 export type SlideshowProps = {scenes: Scene[]; title?: string};
 
 const FADE = 15; // кадров на кроссфейд
@@ -28,7 +28,8 @@ const SceneView: React.FC<{scene: Scene; index: number; frames: number}> = ({sce
       {scene.caption ? (
         <div style={{
           position: 'absolute', bottom: 80, left: 120, right: 120, textAlign: 'center',
-          color: 'white', fontSize: 56, fontWeight: 700, fontFamily: 'DejaVu Sans, Arial, sans-serif',
+          color: scene.color || 'white', fontSize: 64, fontWeight: 800,
+          WebkitTextStroke: scene.color && scene.color !== 'white' ? '2px white' : undefined, fontFamily: 'DejaVu Sans, Arial, sans-serif',
           textShadow: '0 4px 16px rgba(0,0,0,0.9)', opacity: capIn,
           transform: `translateY(${(1 - capIn) * 30}px)`,
         }}>{scene.caption}</div>
