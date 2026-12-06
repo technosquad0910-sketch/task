@@ -1,0 +1,21 @@
+{
+  "title": "Учим цифры от 1 до 10!",
+  "engine": "qwen",
+  "music": "/home/user/studio/music/kids_loop.wav",
+  "style": "cute cartoon illustration for kids, 3d render, pixar style, bright vivid colors, soft lighting, cheerful",
+  "scenes": [
+    {"voice": "female", "prompt": "colorful toy building blocks and balloons in a bright kids playroom", "text": "Привет, ребята! Сегодня мы будем учить цифры от одного до десяти. Давайте считать вместе!", "caption": "Давайте считать!"},
+    {"voice": "male", "count": 1, "color": "#ffd60a", "item_prompt": "smiling yellow sun", "prompt": "a sunny summer meadow with blue sky", "text": "Цифра один! Раз. Одно весёлое солнышко!", "caption": "Одно солнышко"},
+    {"voice": "female", "count": 2, "color": "#ff6fae", "item_prompt": "cute white bunny rabbit", "prompt": "a green forest clearing with flowers", "text": "Цифра два! Раз, два. Два пушистых зайчика!", "caption": "Два зайчика"},
+    {"voice": "male", "count": 3, "color": "#ff3b30", "item_prompt": "shiny red apple", "prompt": "an apple orchard with green trees", "text": "Цифра три! Раз, два, три. Три красных яблока!", "caption": "Три яблока"},
+    {"voice": "female", "count": 4, "color": "#ff9500", "item_prompt": "cute yellow baby duckling", "prompt": "a calm pond with reeds and lily pads", "text": "Цифра четыре! Раз, два, три, четыре. Четыре жёлтых утёнка!", "caption": "Четыре утёнка"},
+    {"voice": "male", "count": 5, "color": "#ff2d55", "item_prompt": "red strawberry", "prompt": "a strawberry garden in summer", "text": "Цифра пять! Раз, два, три, четыре, пять. Пять сладких клубничек!", "caption": "Пять клубничек"},
+    {"voice": "female", "count": 6, "color": "#5ac8fa", "item_prompt": "blue balloon", "prompt": "a blue sky with fluffy white clouds", "text": "Цифра шесть! Раз, два, три, четыре, пять, шесть. Шесть воздушных шариков!", "caption": "Шесть шариков"},
+    {"voice": "male", "count": 7, "color": "#ffcc00", "item_prompt": "golden yellow star", "prompt": "a magical night sky with soft purple clouds", "text": "Цифра семь! Раз, два, три, четыре, пять, шесть, семь. Семь ярких звёздочек!", "caption": "Семь звёздочек"},
+    {"voice": "female", "count": 8, "color": "#af52de", "item_prompt": "colorful butterfly", "prompt": "a flower garden full of colorful flowers", "text": "Цифра восемь! Раз, два, три, четыре, пять, шесть, семь, восемь. Восемь красивых бабочек!", "caption": "Восемь бабочек"},
+    {"voice": "male", "count": 9, "color": "#ff9500", "item_prompt": "orange carrot with green leaves", "prompt": "a vegetable garden on a farm", "text": "Цифра девять! Раз, два, три, четыре, пять, шесть, семь, восемь, девять. Девять вкусных морковок!", "caption": "Девять морковок"},
+    {"voice": "female", "count": 10, "color": "#34c759", "item_prompt": "cute orange goldfish", "prompt": "an underwater scene with seaweed and bubbles", "text": "Цифра десять! Раз, два, три, четыре, пять, шесть, семь, восемь, девять, десять. Десять маленьких рыбок!", "caption": "Десять рыбок"},
+    {"voice": "male", "prompt": "a bright rainbow over a toy town with happy balloons", "text": "А теперь посчитаем все вместе! Один, два, три, четыре, пять, шесть, семь, восемь, девять, десять!", "caption": "1 2 3 4 5 6 7 8 9 10"},
+    {"voice": "female", "prompt": "a cute bunny waving goodbye under a rainbow, sunset, happy", "text": "Молодцы, ребята! Вы отлично считаете! До новых встреч!", "caption": "Молодцы! Пока-пока!"}
+  ]
+}

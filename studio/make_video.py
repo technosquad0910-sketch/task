@@ -64,9 +64,11 @@ def log(*a):
     print("[make_video]", *a, flush=True)
 
 
-def comfy_generate(prompt: str, out: Path, seed: int):
+def comfy_generate(prompt: str, out: Path, seed: int, size=None):
     wf = json.loads(WORKFLOW.read_text())
     wf["2"]["inputs"]["text"] = prompt
+    if size:
+        wf["4"]["inputs"]["width"], wf["4"]["inputs"]["height"] = size
     wf["5"]["inputs"]["seed"] = seed
     req = urllib.request.Request(f"{COMFY}/prompt", json.dumps({"prompt": wf}).encode(),
                                  {"Content-Type": "application/json"})
@@ -119,7 +121,15 @@ def main():
         log(f"сцена {i+1}/{n}: картинка")
         img = pub / f"s{i:02d}.png"
         comfy_generate(f"{sc['prompt']}, {style}", img, seed=random.randint(0, 2**31))
-        scenes.append({"image": f"job/s{i:02d}.png", "seconds": round(duration(padded), 3),
+        extra = {}
+        if sc.get("count"):  # режим счёта: один предмет -> N карточек (точное количество)
+            item = pub / f"i{i:02d}.png"
+            log(f"сцена {i+1}/{n}: предмет для счёта")
+            comfy_generate(f"a single {sc['item_prompt']}, one object only, centered, isolated on plain white background, "
+                           "cute cartoon for kids, 3d render, pixar style, bright colors",
+                           item, seed=random.randint(0, 2**31), size=(512, 512))
+            extra = {"count": sc["count"], "item": f"job/i{i:02d}.png", "digit": sc.get("digit", str(sc["count"]))}
+        scenes.append({**extra, "image": f"job/s{i:02d}.png", "seconds": round(duration(padded), 3),
                        "caption": sc.get("caption", ""),
                        "color": sc.get("color", "white")})
 
