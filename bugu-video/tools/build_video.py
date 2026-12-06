@@ -45,6 +45,11 @@ def render_shot(n, d):
     vf = (f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={W*2}:{H*2},"
           f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={FPS},format=yuv420p")
     inputs = ["-loop", "1", "-i", os.path.join(FR, f"{n}.jpg")]
+    clip = os.path.join(ROOT, "clips", f"{n}.mp4")
+    if os.path.exists(clip):                            # анимированный клип вместо картинки
+        cl = dur(clip); slow = f"setpts=PTS*{d/cl:.4f}," if cl < d else ""
+        vf = f"{slow}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},format=yuv420p"
+        inputs = ["-an", "-i", clip]
     if n in LABELS:
         inputs += ["-loop", "1", "-i", os.path.join(OV, LABELS[n] + ".png")]
         vf = f"[0]{vf}[v];[1]format=rgba,fade=in:st=0.15:d=0.25:alpha=1[l];[v][l]overlay=10:150:shortest=1"
