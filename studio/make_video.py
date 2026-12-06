@@ -7,7 +7,8 @@
 Формат scenario.json:
 {
   "title": "Заголовок ролика",
-  "voice": "ru_RU-dmitri-medium",          # или ru_RU-irina-medium
+  "voice": "male",       # male | female | piper:ru_RU-dmitri-medium | путь/к/своему_образцу.wav (+ .txt рядом)
+  "engine": "qwen",      # qwen (по умолчанию, Qwen3-TTS 1.7B) | chatterbox | piper
   "style": "cinematic, highly detailed",   # добавляется к каждому промпту
   "scenes": [
     {"prompt": "english image prompt", "text": "Текст диктора для этой сцены", "caption": "необязательная подпись"}
@@ -24,6 +25,38 @@ REMOTION = ROOT / "remotion"
 PIPER = ROOT / "tts" / "bin" / "piper"
 VOICES = ROOT / "voices"
 PAD = 0.6  # секунд тишины после реплики
+REFS = ROOT / "refs"
+VOICE_REFS = {"male": REFS / "spk4471.wav", "female": REFS / "spk3056.wav"}
+
+
+def comfy_free():
+    try:
+        req = urllib.request.Request(f"{COMFY}/free", json.dumps({"unload_models": True, "free_memory": True}).encode(),
+                                     {"Content-Type": "application/json"})
+        urllib.request.urlopen(req)
+    except Exception:
+        pass
+
+
+def synth_all(spec, texts, outs, work):
+    """Озвучивает все реплики одним запуском модели."""
+    engine = spec.get("engine", "qwen")
+    voice = spec.get("voice", "male")
+    if engine == "piper" or voice.startswith("piper:"):
+        model = VOICES / (voice.split(":", 1)[-1] if voice.startswith("piper:") else "ru_RU-dmitri-medium") 
+        for t, o in zip(texts, outs):
+            subprocess.run([str(PIPER), "-m", f"{model}.onnx", "-f", str(o), "--sentence_silence", "0.3"],
+                           input=t, text=True, check=True, capture_output=True)
+        return
+    ref = Path(VOICE_REFS.get(voice, voice))
+    job = {"ref": str(ref), "ref_text": ref.with_suffix(".txt").read_text().strip(),
+           "exaggeration": spec.get("emotion", 0.5),
+           "items": [{"text": t, "out": str(o)} for t, o in zip(texts, outs)]}
+    jf = work / "tts_job.json"
+    jf.write_text(json.dumps(job, ensure_ascii=False))
+    comfy_free()  # освобождаем RAM под TTS-модель
+    py, script = {"qwen": ("qwen", "qwen_batch.py"), "chatterbox": ("cbox", "cbox_batch.py")}[engine]
+    subprocess.run([str(ROOT / py / "bin" / "python"), "-I", str(ROOT / "tts_engines" / script), str(jf)], check=True)
 
 
 def log(*a):
@@ -66,26 +99,26 @@ def main():
     shutil.rmtree(pub, ignore_errors=True)
     pub.mkdir(parents=True)
 
-    voice = VOICES / (spec.get("voice", "ru_RU-dmitri-medium") + ".onnx")
     style = spec.get("style", "cinematic lighting, highly detailed, sharp focus")
-    scenes, wavs = [], []
+    n = len(spec["scenes"])
 
+    # 1) озвучка всех сцен (первой — пока ComfyUI не занял память)
+    log(f"озвучка {n} сцен ({spec.get('engine', 'qwen')}, {spec.get('voice', 'male')})")
+    raw = [work / f"v{i:02d}.wav" for i in range(n)]
+    synth_all(spec, [sc["text"] for sc in spec["scenes"]], raw, work)
+
+    scenes, wavs = [], []
     for i, sc in enumerate(spec["scenes"]):
-        # 1) картинка
-        img = pub / f"s{i:02d}.png"
-        log(f"сцена {i+1}/{len(spec['scenes'])}: картинка")
-        comfy_generate(f"{sc['prompt']}, {style}", img, seed=random.randint(0, 2**31))
-        # 2) озвучка
-        wav = work / f"v{i:02d}.wav"
-        log(f"сцена {i+1}: озвучка")
-        subprocess.run([str(PIPER), "-m", str(voice), "-f", str(wav), "--sentence_silence", "0.3"],
-                       input=sc["text"], text=True, check=True, capture_output=True)
         padded = work / f"p{i:02d}.wav"
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", f"apad=pad_dur={PAD}",
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw[i]), "-af", f"apad=pad_dur={PAD}",
                         "-ar", "48000", "-ac", "2", str(padded)], check=True)
-        secs = duration(padded)
         wavs.append(padded)
-        scenes.append({"image": f"job/s{i:02d}.png", "seconds": round(secs, 3), "caption": sc.get("caption", "")})
+        # 2) картинка
+        log(f"сцена {i+1}/{n}: картинка")
+        img = pub / f"s{i:02d}.png"
+        comfy_generate(f"{sc['prompt']}, {style}", img, seed=random.randint(0, 2**31))
+        scenes.append({"image": f"job/s{i:02d}.png", "seconds": round(duration(padded), 3),
+                       "caption": sc.get("caption", "")})
 
     # 3) склейка звука
     lst = work / "audio.txt"

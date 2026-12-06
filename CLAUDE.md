@@ -7,10 +7,10 @@
 1. `bash /home/user/studio/start.sh` — поднять ComfyUI (если не запущен).
 2. Написать сценарий `scenario.json` (5–10 сцен; `prompt` — на английском для картинки,
    `text` — текст диктора на русском, `caption` — короткая подпись). Формат — в шапке
-   `/home/user/studio/make_video.py`. Голоса: `ru_RU-dmitri-medium`, `ru_RU-irina-medium`.
+   `/home/user/studio/make_video.py`. Голос: `"voice": "male"` или `"female"`, движок `"engine": "qwen"` (по умолчанию, самый естественный) или `"chatterbox"`. Piper — робот, не использовать.
 3. `python3 /home/user/studio/make_video.py scenario.json /home/user/task/output/<имя>.mp4`
    - картинки — ComfyUI (SD-Turbo, CPU), MCP-сервер `comfy` из `.mcp.json` даёт тот же генератор напрямую;
    - анимация — Remotion (`/home/user/studio/remotion`, композиция `Slideshow`, Ken Burns + кроссфейды + подписи);
-   - озвучка — Piper TTS;
+   - озвучка — Qwen3-TTS 1.7B, клон живого диктора (~6 c счёта на 1 c речи на CPU);
    - финал — ffmpeg: H.264 High, yuv420p, 1080p30, AAC 192k, громкость −14 LUFS, faststart.
 4. Отправить готовый mp4 пользователю (SendUserFile).

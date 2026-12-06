@@ -1,6 +1,6 @@
 {
   "title": "Тайны маяков",
-  "voice": "ru_RU-dmitri-medium",
+  "voice": "male", "engine": "qwen",
   "style": "cinematic lighting, dramatic atmosphere, highly detailed, sharp focus",
   "scenes": [
     {"prompt": "an old lighthouse on a rocky cliff at sunset, stormy sea", "text": "Маяки веками спасали корабли от гибели у опасных берегов.", "caption": "Маяки веками спасали корабли"},
