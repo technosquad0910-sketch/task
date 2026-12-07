@@ -1,0 +1,102 @@
+"""Озвучка: Piper TTS (русский мужской голос) + пословные тайминги через faster-whisper.
+Выход: build/<ep>/voice.wav, build/<ep>/timeline.json"""
+import json, sys, os, re, subprocess, wave, difflib
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VOICES = os.environ.get("VOICES_DIR", os.path.join(ROOT, "assets", "voices"))
+SR = 22050
+
+def read_wav(p):
+    w = wave.open(p); sr = w.getframerate()
+    a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    return a, sr
+
+def trim(a, thr=0.008):
+    idx = np.where(np.abs(a) > thr)[0]
+    if len(idx) == 0: return a
+    return a[max(0, idx[0] - 200): idx[-1] + 600]
+
+def words_of(text):
+    """[(word, highlighted)] — *слово* выделяется жёлтым."""
+    out, hl = [], False
+    for tok in re.findall(r"\*|[^\s*]+", text):
+        if tok == "*": hl = not hl; continue
+        out.append([tok, hl])
+    # склеиваем знаки препинания, отделённые звёздочками (*Пустой*.)
+    res = []
+    for w, h in out:
+        if res and re.fullmatch(r"[.,:;!?—…]+", w): res[-1][0] += w
+        else: res.append([w, h])
+    return res
+
+def norm(w): return re.sub(r"[^а-яёa-z0-9]", "", w.lower().replace("ё", "е"))
+
+def main(ep_path):
+    ep = json.load(open(ep_path))
+    out_dir = os.path.join(ROOT, "build", ep["id"]); os.makedirs(out_dir, exist_ok=True)
+    model = os.path.join(VOICES, ep["voice"] + ".onnx")
+    from faster_whisper import WhisperModel
+    wm = WhisperModel("small", device="cpu", compute_type="int8")
+    t = ep.get("lead_in", 0.4); chunks = []; lines = []
+    for i, ln in enumerate(ep["lines"]):
+        clean = ln["text"].replace("*", "")
+        wp = os.path.join(out_dir, f"line_{i:02d}.wav")
+        subprocess.run([sys.executable, "-m", "piper", "-m", model, "-f", wp,
+                        "--length-scale", str(ep.get("length_scale", 1.0)), "--sentence-silence", "0.28"],
+                       input=clean.encode(), check=True, capture_output=True)
+        a, sr = read_wav(wp); a = trim(a); assert sr == SR
+        dur = len(a) / SR
+        # распознаём для QC и таймингов
+        a16 = np.interp(np.linspace(0, len(a) - 1, int(len(a) * 16000 / SR)), np.arange(len(a)), a).astype(np.float32)
+        script = words_of(ln["text"])
+        rec = []
+        for prompt in (clean, None):  # повтор без подсказки, если Whisper «галлюцинирует»
+            segs, _ = wm.transcribe(a16, language="ru", word_timestamps=True, initial_prompt=prompt)
+            rec = [w for s in segs for w in s.words]
+            if difflib.SequenceMatcher(a=[norm(w) for w, _ in script], b=[norm(r.word) for r in rec]).ratio() > 0.7: break
+        # сопоставление слов сценария и распознанных слов
+        sm = difflib.SequenceMatcher(a=[norm(w) for w, _ in script], b=[norm(r.word) for r in rec])
+        times = [None] * len(script)
+        for blk in sm.get_matching_blocks():
+            for k in range(blk.size):
+                r = rec[blk.b + k]; times[blk.a + k] = (r.start, r.end)
+        # интерполяция пропусков пропорционально длине слов
+        known = [(i2, tt) for i2, tt in enumerate(times) if tt]
+        anchors = [(-1, (0.0, 0.0))] + known + [(len(script), (dur, dur))]
+        for (ia, ta), (ib, tb) in zip(anchors, anchors[1:]):
+            gap = list(range(ia + 1, ib))
+            if not gap: continue
+            s0, s1 = ta[1], tb[0]; L = sum(len(script[g][0]) for g in gap); c = s0
+            for g in gap:
+                d = (s1 - s0) * len(script[g][0]) / max(L, 1); times[g] = (c, c + d); c += d
+        recog = " ".join(r.word.strip() for r in rec)
+        ratio = sm.ratio()
+        print(f"[{i:02d}] {dur:5.2f}s match={ratio:.2f} | {recog}")
+        words = [{"w": w, "hl": h, "start": round(t + s, 3), "end": round(t + e, 3)} for (w, h), (s, e) in zip(script, times)]
+        lines.append({"shot": ln["shot"], "text": clean, "start": round(t, 3), "end": round(t + dur, 3),
+                      "words": words, "asr": recog, "asr_match": round(ratio, 3)})
+        chunks.append(np.zeros(int(round((t - (sum(len(c) for c in chunks) / SR)) * SR)), np.float32))
+        chunks.append(a)
+        t += dur + ln.get("gap", 0.4)
+    total = t + ep.get("tail", 2.5)
+    voice = np.concatenate(chunks); voice = np.pad(voice, (0, int(total * SR) - len(voice)))
+    voice = voice / max(1e-6, np.abs(voice).max()) * 0.89
+    with wave.open(os.path.join(out_dir, "voice.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((voice * 32767).astype(np.int16).tobytes())
+    # шоты: шот длится от начала первой реплики до начала следующего шота
+    shots = []
+    for ln in lines:
+        if shots and shots[-1]["id"] == ln["shot"]: continue
+        shots.append({"id": ln["shot"], "start": ln["start"]})
+    for k, s in enumerate(shots):
+        s["start"] = 0.0 if k == 0 else round(s["start"] - 0.15, 3)
+    for k, s in enumerate(shots):
+        s["end"] = shots[k + 1]["start"] if k + 1 < len(shots) else round(total, 3)
+    json.dump({"id": ep["id"], "title": ep["title"], "duration": round(total, 3), "shots": shots, "lines": lines},
+              open(os.path.join(out_dir, "timeline.json"), "w"), ensure_ascii=False, indent=1)
+    print("total", round(total, 2), "s")
+
+if __name__ == "__main__":
+    main(sys.argv[1])
