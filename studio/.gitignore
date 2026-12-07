@@ -3,3 +3,4 @@ assets/voices/*.onnx
 assets/voices/*.onnx.json
 output/**/*.wav
 output/**/*.mp4
+.venv-qwen

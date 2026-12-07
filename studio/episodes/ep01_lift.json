@@ -1,8 +1,8 @@
 {
   "id": "ep01_lift",
   "title": "Лифт на минус седьмой",
-  "voice": "ru_RU-dmitri-medium",
-  "length_scale": 1.08,
+  "engine": "qwen",
+  "narrator": "narrator_ref",
   "lead_in": 0.4,
   "tail": 2.6,
   "lines": [

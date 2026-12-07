@@ -35,26 +35,40 @@ def norm(w): return re.sub(r"[^а-яёa-z0-9]", "", w.lower().replace("ё", "е"
 def main(ep_path):
     ep = json.load(open(ep_path))
     out_dir = os.path.join(ROOT, "build", ep["id"]); os.makedirs(out_dir, exist_ok=True)
-    model = os.path.join(VOICES, ep["voice"] + ".onnx")
+    model = os.path.join(VOICES, ep.get("voice", "ru_RU-dmitri-medium") + ".onnx")
     from faster_whisper import WhisperModel
     wm = WhisperModel("small", device="cpu", compute_type="int8")
+    engine = ep.get("engine", "qwen")
     t = ep.get("lead_in", 0.4); chunks = []; lines = []
+    texts = [ln["text"].replace("*", "") for ln in ep["lines"]]
+    paths = [os.path.join(out_dir, f"line_{i:02d}.wav") for i in range(len(texts))]
+    if engine == "qwen":
+        todo = [{"text": tx, "out": p} for tx, p in zip(texts, paths) if "--retts" in sys.argv or not os.path.exists(p)]
+        if todo:
+            jp = os.path.join(out_dir, "tts_jobs.json"); json.dump(todo, open(jp, "w"), ensure_ascii=False)
+            qpy = os.environ.get("QWEN_PY", os.path.join(ROOT, ".venv-qwen", "bin", "python"))
+            ref = os.path.join(VOICES, ep.get("narrator", "narrator_ref"))
+            subprocess.run([qpy, os.path.join(ROOT, "pipeline", "qwen_synth.py"), jp, ref + ".wav", ref + ".txt"], check=True)
     for i, ln in enumerate(ep["lines"]):
-        clean = ln["text"].replace("*", "")
-        wp = os.path.join(out_dir, f"line_{i:02d}.wav")
-        subprocess.run([sys.executable, "-m", "piper", "-m", model, "-f", wp,
-                        "--length-scale", str(ep.get("length_scale", 1.0)), "--sentence-silence", "0.28"],
-                       input=clean.encode(), check=True, capture_output=True)
-        a, sr = read_wav(wp); a = trim(a); assert sr == SR
+        clean = texts[i]; wp = paths[i]
+        if engine == "piper":
+            subprocess.run([sys.executable, "-m", "piper", "-m", model, "-f", wp,
+                            "--length-scale", str(ep.get("length_scale", 1.0)), "--sentence-silence", "0.28"],
+                           input=clean.encode(), check=True, capture_output=True)
+        a, sr = read_wav(wp)
+        if sr != SR: a = np.interp(np.linspace(0, len(a) - 1, int(len(a) * SR / sr)), np.arange(len(a)), a).astype(np.float32)
+        a = trim(a)
         dur = len(a) / SR
         # распознаём для QC и таймингов
         a16 = np.interp(np.linspace(0, len(a) - 1, int(len(a) * 16000 / SR)), np.arange(len(a)), a).astype(np.float32)
         script = words_of(ln["text"])
-        rec = []
-        for prompt in (clean, None):  # повтор без подсказки, если Whisper «галлюцинирует»
+        rec, best = [], -1
+        for prompt in (clean, None):  # с подсказкой и без: Whisper иногда пропускает начало
             segs, _ = wm.transcribe(a16, language="ru", word_timestamps=True, initial_prompt=prompt)
-            rec = [w for s in segs for w in s.words]
-            if difflib.SequenceMatcher(a=[norm(w) for w, _ in script], b=[norm(r.word) for r in rec]).ratio() > 0.7: break
+            cand = [w for s in segs for w in s.words]
+            r = difflib.SequenceMatcher(a=[norm(w) for w, _ in script], b=[norm(x.word) for x in cand]).ratio()
+            if r > best: rec, best = cand, r
+            if r >= 0.98: break
         # сопоставление слов сценария и распознанных слов
         sm = difflib.SequenceMatcher(a=[norm(w) for w, _ in script], b=[norm(r.word) for r in rec])
         times = [None] * len(script)
