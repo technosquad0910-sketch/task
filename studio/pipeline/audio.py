@@ -97,7 +97,8 @@ def amb_static(d):
 def music(total, shots, cut_silence):
     t = T(total); out = np.zeros((len(t), 2))
     # интенсивность по шотам
-    lvl = {'hookbus': .8, 'stop': .45, 'arrive': .6, 'inside': .65, 'mirror': .85, 'turn': .9, 'mirror2': 1.0, 'driver': .9, 'home': .95, 'morning': .4, 'twist': 1.0, 'cta2': .7,
+    lvl = {'aptdoor': .7, 'shoes': .6, 'kitchen': .9, 'faces': .8, 'elder': .7, 'clock': .85, 'turnall': .95, 'leave': .8, 'newbie': 1.0, 'cta3': .7,
+           'hookbus': .8, 'stop': .45, 'arrive': .6, 'inside': .65, 'mirror': .85, 'turn': .9, 'mirror2': 1.0, 'driver': .9, 'home': .95, 'morning': .4, 'twist': 1.0, 'cta2': .7,
            'hook': .8, 'booth': .45, 'monitor': .65, 'walk': .7, 'elevator': 1.0, 'corridor': .9, 'double': 1.0, 'wake': .4, 'final': .9, 'cta': .7}
     inten = np.zeros(len(t))
     for s in shots: inten[int(s['start'] * SR):int(s['end'] * SR)] = lvl.get(s['id'], .6)
@@ -227,6 +228,48 @@ def cues_ep02(put, bed, wt, S):
     return (tw['end'] - 0.3, ct['start'] + 0.3)
 
 CUES = {'ep01_lift': cues_ep01, 'ep02_bus': cues_ep02}
+
+def s_clock_chime(n=4):
+    out = np.zeros(int((n * 1.1 + 2.5) * SR))
+    for k in range(n):
+        t = T(2.5); x = sum(np.sin(2 * np.pi * f * t) * a for f, a in [(392, 1), (784, .4), (1176, .15)]) * np.exp(-t * 1.6)
+        i = int(k * 1.1 * SR); out[i:i + len(x)] += x * 0.35
+    return out
+def s_horn():
+    t = T(1.0); x = (signal.square(2 * np.pi * 311 * t) + signal.square(2 * np.pi * 370 * t)) * 0.08
+    return lp(x, 2500) * np.minimum(1, t * 20) * np.minimum(1, (1 - t) * 10)
+def s_cups():
+    out = np.zeros(int(1.5 * SR))
+    for k in range(4):
+        t = T(0.3); x = sum(np.sin(2 * np.pi * f * t) for f in (2400 + 300 * k, 3900 + 200 * k)) * np.exp(-t * 30) * 0.05
+        i = int(k * 0.33 * SR); out[i:i + len(x)] += x
+    return out
+def amb_room(d):
+    return lp(noise(d), 300) * 0.03 + amb_hum(d, 50) * 0.3
+
+def cues_ep03(put, bed, wt, S):
+    tot = S['cta3']['end']
+    bed(amb_room(S['cta3']['start']), 0, S['cta3']['start'], 1.0, fade=0.5)
+    a = S['aptdoor']; put(s_creak(1.2), a['start'] + 0.1, 0.8)
+    for k in np.arange(a['start'] + 0.6, a['end'], 1.6): put(s_cups(), k, 0.8)
+    put(s_impact(1.6, 55), wt('мой', a['start']), 0.6)
+    sh = S['shoes']; put(s_impact(1.5, 50), wt('тридцать', sh['start']), 0.5)
+    tt = wt('крался', sh['start'])
+    while tt < sh['end'] - 0.2: put(s_step(0.4), tt, 0.6); tt += np.pi / 4
+    for k in np.arange(S['shoes']['start'], S['cta3']['start'], 1.0): put(s_tick(), k, 0.5)
+    kt = S['kitchen']; put(s_riser(1.6), wt('все', kt['start'] + 2) - 1.4, 0.6); put(s_impact(2.2, 42), wt('все', kt['start'] + 2), 1.0); put(s_whoosh(0.3), wt('все', kt['start'] + 2) - 0.15, 0.8)
+    f = S['faces']
+    t1 = wt('этот', f['start']); t2 = wt('этот', t1 + 0.3); t3 = wt('совсем', f['start']) - 0.5
+    for tm in (t1 - 0.1, t2 - 0.15, t3): put(s_impact(1.0, 70), tm, 0.45)
+    el = S['elder']; put(s_heart(), el['start'] + 0.5, 0.4)
+    ck = S['clock']; put(s_clock_chime(4), wt('четыре', ck['start']), 1.0); put(s_horn(), wt('автобус', ck['start']) - 0.2, 0.9)
+    ta = S['turnall']; put(s_whoosh(0.35), ta['start'], 0.8); put(s_heart(), ta['start'] + 0.6, 0.6); put(s_heart(), ta['start'] + 1.6, 0.6)
+    lv = S['leave']; put(s_horn(), lv['start'] + 2.0, 0.6); put(s_impact(2.2, 40), wt('уезжать', lv['start']), 0.8)
+    nb = S['newbie']; put(s_riser(nb['end'] - nb['start'] - 0.3), nb['start'], 0.6); put(s_impact(3.0, 34), nb['end'] - 0.3, 1.1)
+    ct = S['cta3']; put(s_heart(), ct['start'] + 0.8, 0.5)
+    return (nb['end'] - 0.3, ct['start'] + 0.3)
+
+CUES['ep03_guests'] = cues_ep03
 
 def main(ep_id):
     d = os.path.join(ROOT, 'build', ep_id)

@@ -181,11 +181,11 @@ function drawHead(c, x, y, o, back) {
   if (o.headSquash != null) c.scale(o.headSquash, 1);
   // уши
   if (!back) {
-    if (tr < 0.6) { ell(c, R - 6 + tr * 20, 12, 20, 26); fs(c, PAL.skin, 6); }
-    if (tr > -0.6) { ell(c, -R + 6 + tr * 20, 12, 20, 26); fs(c, PAL.skin, 6); }
+    if (tr < 0.6) { ell(c, R - 6 + tr * 20, 12, 20, 26); fs(c, o.skinCol || PAL.skin, 6); }
+    if (tr > -0.6) { ell(c, -R + 6 + tr * 20, 12, 20, 26); fs(c, o.skinCol || PAL.skin, 6); }
   } else { ell(c, R - 8, 12, 18, 24); fs(c, PAL.skin, 6); ell(c, -R + 8, 12, 18, 24); fs(c, PAL.skin, 6); }
   // голова
-  ell(c, 0, 0, R, R * 0.98); fs(c, PAL.skin, 8);
+  ell(c, 0, 0, R, R * 0.98); fs(c, o.skinCol || PAL.skin, 8);
   if (back) {
     // затылок, стрижка
     c.save(); ell(c, 0, 0, R, R * 0.98); c.clip();
@@ -197,6 +197,7 @@ function drawHead(c, x, y, o, back) {
   } else {
     // щетина
     c.save(); ell(c, 0, 0, R, R * 0.98); c.clip();
+    if (o.young) c.globalAlpha = 0;
     c.fillStyle = 'rgba(70,40,30,0.33)'; c.beginPath(); c.ellipse(tr * 30, 62, R * 0.8, 52, 0, 0, Math.PI * 2); c.fill();
     c.fillStyle = 'rgba(50,25,15,0.55)';
     for (let i = 0; i < 46; i++) { const a = hash(i * 3.1) * Math.PI, r = 30 + hash(i * 7.7) * 55;
@@ -238,7 +239,7 @@ function drawFace(c, o, tr, R) {
   const bY = { neutral: -34, worried: -42, angry: -30, up: -50 }[brow] ?? -34;
   for (const s of [-1, 1]) {
     c.save(); c.translate(fx + s * 38, bY + (eyes === 'wide' ? -8 : 0)); c.rotate(s * bAng);
-    rr(c, -24, -7, 48, 14, 7); fs(c, PAL.stache, 0); c.restore();
+    rr(c, -24, -7, 48, 14, 7); fs(c, o.stacheCol || PAL.stache, 0); c.restore();
   }
   // глаза
   for (const s of [-1, 1]) {
@@ -267,7 +268,9 @@ function drawFace(c, o, tr, R) {
   const mouth = o.mouth || 'flat';
   const mx = fx * 1.15, my = 70;
   c.save();
-  if (mouth === 'open' || mouth === 'o') {
+  if (o.talk > 0.05) {
+    ell(c, mx, my + 6, 22, 4 + o.talk * 16); fs(c, '#3a0c0c', 6);
+  } else if (mouth === 'open' || mouth === 'o') {
     const w = mouth === 'o' ? 16 : 26; ell(c, mx, my + 6, w, 18); fs(c, '#3a0c0c', 6);
   } else if (mouth === 'grit') {
     rr(c, mx - 32, my - 6, 64, 28, 8); fs(c, '#fbf7ee', 6);
@@ -286,9 +289,20 @@ function drawFace(c, o, tr, R) {
   for (const s of [-1, 1]) {
     c.beginPath(); c.moveTo(0, -4);
     c.bezierCurveTo(s * 20, -14, s * 52, -8, s * 56, 12);
-    c.bezierCurveTo(s * 40, 6, s * 20, 10, 0, 6); c.closePath(); fs(c, PAL.stache, 5);
+    c.bezierCurveTo(s * 40, 6, s * 20, 10, 0, 6); c.closePath(); fs(c, o.stacheCol || PAL.stache, 5);
   }
   c.restore();
+  if (o.wrinkles) {
+    c.save(); c.globalAlpha = o.wrinkles; c.strokeStyle = 'rgba(110,60,45,0.9)'; c.lineWidth = 4; c.lineCap = 'round';
+    for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(fx - 40, -50 - k * 12 - 4); c.quadraticCurveTo(fx, -58 - k * 12, fx + 40, -50 - k * 12 - 4); c.stroke(); }
+    for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(fx + sx * 22, 22); c.quadraticCurveTo(fx + sx * 36, 30, fx + sx * 52, 22); c.stroke();
+      c.beginPath(); c.moveTo(fx + sx * 60, -10); c.lineTo(fx + sx * 72, -18); c.moveTo(fx + sx * 60, -2); c.lineTo(fx + sx * 74, -2); c.stroke(); }
+    c.restore();
+  }
+  if (o.bruise) {
+    ell(c, fx * 1.15 + 26, 72, 14, 10); fs(c, 'rgba(120,30,90,0.6)', 0);
+    c.save(); c.translate(fx - 55, 30); c.rotate(0.5); rr(c, -24, -8, 48, 16, 3); fs(c, '#efe2c4', 3); rr(c, -8, -24, 16, 48, 3); fs(c, '#efe2c4', 3); c.restore();
+  }
 }
 
 // Персонаж через offscreen-буфер с объёмным светом: key-тень + цветной контровой свет
@@ -324,6 +338,7 @@ function drawGosha(c, x, y, s, o, light = {}) {
   c.save(); c.translate(x, y); c.scale(s, s);
   // мягкая тень на полу
   if (!o.noShadow) { c.fillStyle = 'rgba(0,0,0,0.45)'; c.beginPath(); c.ellipse(0, -16, 140, 26, 0, 0, Math.PI * 2); c.fill(); }
+  if (o.alpha != null) c.globalAlpha *= o.alpha;
   c.drawImage(charCv, -cw / 2, -(ch - 40));
   c.restore();
 }
