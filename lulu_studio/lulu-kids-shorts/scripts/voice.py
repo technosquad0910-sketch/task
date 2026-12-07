@@ -15,6 +15,10 @@ SPEAKERS = {
     'lulu': {'voice': 'af_heart:60,af_bella:40', 'formant': 1.17, 'pitch_hz': 300, 'range': 1.3, 'speed': 0.95},  # girl
     'bobo': {'voice': 'af_heart:50,am_puck:50', 'formant': 1.15, 'pitch_hz': 265, 'range': 1.3, 'speed': 0.97},   # boy (kid_boy preset)
 }
+# Alternative voice for a variant video (default stays Lulu): LULU_VOICE='af_kore:50,af_nicole:50'
+# LULU_KID='{"formant": 1.12, "pitch_hz": 255, "range": 1.35}'   (formant 1.0 + pitch_hz 0 = unchanged adult voice)
+if os.environ.get('LULU_VOICE'): SPEAKERS['lulu'] = {**SPEAKERS['lulu'], 'voice': os.environ['LULU_VOICE']}
+if os.environ.get('LULU_KID'): SPEAKERS['lulu'] = {**SPEAKERS['lulu'], **json.loads(os.environ['LULU_KID'])}
 VOICE, KID = SPEAKERS['lulu']['voice'], SPEAKERS['lulu']      # kept for reference
 INTRO_BARS, OUTRO_BARS, BEATS_PER_LINE = 2, 2, 8
 

@@ -1,0 +1,92 @@
+{
+  "title": "Five Shiny Stars",
+  "subtitle": "Count stars with Lulu!",
+  "scene": "night",
+  "bpm": 104,
+  "intro": "Hi friends! I'm Lulu! Let's count shiny stars!",
+  "outro": "Yay! We counted five shiny stars! Let's count again!",
+  "end_card": {
+    "title": "YAY!",
+    "subtitle": "Let's count again!"
+  },
+  "items": [
+    {
+      "kind": "star",
+      "color": "#ffd23f"
+    },
+    {
+      "kind": "star",
+      "color": "#ffb02e"
+    },
+    {
+      "kind": "star",
+      "color": "#4fb3ff"
+    },
+    {
+      "kind": "star",
+      "color": "#ff7eb6"
+    },
+    {
+      "kind": "star",
+      "color": "#b98cff"
+    }
+  ],
+  "lines": [
+    {
+      "text": "One little star, shining bright,",
+      "pop": {
+        "word": "One",
+        "item": 0,
+        "label": "1"
+      }
+    },
+    {
+      "text": "Sparkle, sparkle, what a light!"
+    },
+    {
+      "text": "Two little stars, up so high,",
+      "pop": {
+        "word": "Two",
+        "item": 1,
+        "label": "2"
+      }
+    },
+    {
+      "text": "Waving hello to the sky!"
+    },
+    {
+      "text": "Three little stars, shiny and blue,",
+      "pop": {
+        "word": "Three",
+        "item": 2,
+        "label": "3"
+      }
+    },
+    {
+      "text": "Four little stars, a pink one too!",
+      "pop": {
+        "word": "Four",
+        "item": 3,
+        "label": "4"
+      }
+    },
+    {
+      "text": "Five little stars, all in a row,",
+      "pop": {
+        "word": "Five",
+        "item": 4,
+        "label": "5"
+      }
+    },
+    {
+      "text": "Count them all, and here we go!"
+    },
+    {
+      "text": "One, two, three, four, five!",
+      "count": true
+    },
+    {
+      "text": "Shiny stars, one to five!"
+    }
+  ]
+}

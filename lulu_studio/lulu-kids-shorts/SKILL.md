@@ -1,6 +1,6 @@
 ---
-name: lulu-kids-shorts
-description: Produce original 3D animated kids' YouTube Shorts (nursery-rhyme / counting / colors / learning songs) starring Lulu the bunny, voiced by Lulu's natural childlike girl voice, using the user's approved free pipeline (Kokoro TTS + child voice shift, synthesized music, Three.js scene, lip-sync, karaoke captions, YouTube metadata). Use this whenever the user asks for a new kids' video, Short, cartoon, nursery rhyme, counting song, colors/animals/ABC song, "another Lulu video", wants to change Lulu's lines, or mentions their kids' channel, even if they don't say "Lulu" or "skill". Everything is free and local — no paid APIs.
+name: "lulu-kids-shorts"
+description: Produce original 3D animated kids' YouTube Shorts (nursery-rhyme / counting / colors / learning songs) starring Lulu the bunny, voiced by Lulu's natural childlike girl voice, using the user's approved free pipeline (Kokoro TTS + child voice shift, synthesized music, Three.js scene, lip-sync, karaoke captions, YouTube metadata). Use this whenever the user asks for a new kids' video, Short, cartoon, nursery rhyme, counting song, colors/animals/ABC song, "another Lulu video", wants to change Lulu's lines, or mentions their kids' channel, even if they don't say "Lulu" or "skill". Also use it to check a finished Short before upload, write its YouTube/TikTok/Reels texts, pick titles/tags (YouTube SEO), or plan the next videos and series for the channel. Everything is free and local — no paid APIs.
 ---
 
 # Lulu kids' Shorts
@@ -9,8 +9,15 @@ The user runs a kids' YouTube channel (American audience, English videos). This 
 
 ## What the user approved (keep these unless they ask otherwise)
 
-- **Character:** Lulu, an original white bunny with a pink bow, blue overalls, big shiny eyes, on a sunny meadow with an apple tree, smiling sun, clouds, flowers. Original designs only — never copy Cocomelon or any existing show's characters, songs or look (copyright + YouTube policy).
-- **Second character — Bobo** (added Dec 2026, user-approved idea): Lulu's friend, an original brown bear cub boy with a red cap and an orange T-shirt with a white star. Voice: Kokoro `af_heart` 50% + `am_puck` 50%, formant ×1.15, pitch 265 Hz (the `kid_boy` preset). Dialogue videos: Lulu asks, Bobo answers; both say the finale together. Bobo appears automatically when any line has `"who": "bobo"` or `"both"`; without that the video is Lulu-only, exactly as before.
+- **Character:** Lulu, an original white bunny with a pink bow, blue overalls, big shiny eyes.
+- **Second character — Bobo:** Lulu's friend, an original brown bear cub boy with a red cap and an orange T-shirt with a white star. Voice: Kokoro `af_heart` 50% + `am_puck` 50%, formant ×1.15, pitch 265 Hz (`SPEAKERS['bobo']` in `scripts/voice.py`). Dialogue videos: Lulu asks, Bobo answers, both say the finale together. Bobo appears automatically when any line has `"who": "bobo"` or `"both"`; without that the video is Lulu-only, as before. The user liked the duo videos (Animal Sounds, Yummy Fruits).
+- **Places (vary them!):** `"scene"` in song.json — `meadow` (apple tree, smiling sun, clouds, flowers, butterflies), `night`
+  (starry twinkling sky, sleepy moon, glowing magic tree, fireflies, glowing mushrooms — great for stars/bedtime songs), `jungle` (dinosaur valley: palms, ferns, rocks, a friendly volcano puffing smoke — dinosaurs, adventure songs), `beach`
+  (animated sea, palm tree, sand castle, bouncing beach ball, gulls, shells & starfish — summer/ocean/colors songs). The user
+  complained when every video looked the same: pick the place that fits the topic and do not reuse the last video's place.
+- **Animation:** Lulu dances a different move on each line (bounce, hop, side sway with paws up, clapping, a spin at the end of
+  the line), jumps on every counting beat, spins and jumps in the finale; music notes float from her while she sings; sparkle
+  bursts when an item appears or is counted; confetti at the end. Original designs only — never copy Cocomelon or any existing show's characters, songs or look (copyright + YouTube policy).
 - **Voice:** Lulu's natural, warm, childlike girl voice for *everything* (intro, song, outro). Kokoro `af_heart` 60% + `af_bella` 40%, child shift formant ×1.17, pitch 300 Hz, intonation range ×1.3 (in `scripts/voice.py`).
 - **No autotune singing.** The user explicitly rejected the robotic pitch-corrected singing. Lulu *recites* the song naturally and rhythmically, each line starting on its downbeat; the melody lives in the music (bells). Counting lines put one word exactly on each beat.
 - **Music:** original synthesized backing (ukulele, bass, kick/clap, bell melody), 104 BPM, dips slightly under Lulu's voice.
@@ -19,12 +26,14 @@ The user runs a kids' YouTube channel (American audience, English videos). This 
 
 ## How to make a new video
 
-1. **Write the song spec** (`song.json`) with the user's idea. Copy the structure of `examples/five_red_apples.json` (counting) or `examples/colorful_balloons.json` (colors). Rules that make it sound and look good:
+1. **Write the song spec** (`song.json`) with the user's idea. Copy the structure of `examples/five_red_apples.json` (counting), `examples/colorful_balloons.json` (colors) or `examples/five_shiny_stars.json` (counting with stars). Pick a topic different from previous videos. Rules that make it sound and look good:
    - 6–10 lines; each line is 2 bars and must be speakable in ~2–2.5 s (≈ 4–8 words). Total stays under 60 s: duration ≈ 4.6 s × (lines + 2) + 1.5 s at 104 BPM.
    - Simple, positive, repetitive lyrics for 2–5-year-olds; rhymes in line pairs; one learning goal per video. Write original lyrics (public-domain rhymes are OK; never lyrics from copyrighted songs).
    - `intro` (≤ 3 s spoken, e.g. "Hi friends! I'm Lulu! Let's …!") and `outro` ("Yay! We … ! Let's … again!").
-   - `who` on a line: `lulu` (default), `bobo` or `both` (both voices at once). `intro`/`outro` can be a string (Lulu) or a list like `[{"who":"lulu","text":"Hi friends! I'm Lulu!"},{"who":"bobo","text":"And I'm Bobo!"}]`. Karaoke outline colour shows who speaks (blue Lulu, brown Bobo, purple both). See `examples/animal_sounds.json`.
-   - `items`: what appears on/around the tree — `apple` (default), `balloon`, `star`, each with a `color`. Up to 10. Farm animals `cow`, `duck`, `pig`, `sheep` stand on the meadow by a fence; fruits with smiling faces `banana`, `orange`, `strawberry`, `pear` sit on a red-and-white picnic blanket (`examples/yummy_fruits.json`, a guessing game: Lulu describes, Bobo names it, the fruit pops in on its name); the camera flies to each one when it is named, and it hops on every later `pop`/`count` of its item (its sound).
+   - `scene`: `meadow` | `night` | `beach` | `jungle` (see above).
+   - `who` on a line: `lulu` (default), `bobo` or `both` (both voices at once). `intro`/`outro` can be a string (Lulu) or a list like `[{"who":"lulu","text":"Hi friends! I'm Lulu!"},{"who":"bobo","text":"And I'm Bobo!"}]`. The karaoke outline colour shows who speaks (blue Lulu, brown Bobo, purple both). Riddle pattern that works: Lulu describes, Bobo names it, the item pops in on its name.
+   - `items`: what appears on/around the tree — `apple` (default), `balloon`, `star`, each with a `color`. Up to 10.
+   - Ground items (up to 4, stand on the right of the friends; the camera flies to each one when it first pops, and it hops on every later pop/count and in the finale): farm animals `cow` `duck` `pig` `sheep` (with a fence, `examples/animal_sounds.json`), fruits with faces `banana` `orange` `strawberry` `pear` (on a picnic blanket, `examples/yummy_fruits.json`), dinosaurs `trex` `triceratops` `stegosaurus` `longneck` (`examples/dino_friends.json`, use with `"scene": "jungle"`).
    - `pop` on a line makes item N appear when Lulu says `word`, with a big `label` (a digit for counting, the color word in CAPS for colors).
    - `"count": true` on a line like "One, two, three, four, five!" or "Red, blue, yellow, green!" → one word per beat, item k bounces, label = digit for number words, otherwise the word.
    - Punctuation shapes Lulu's delivery: `!` = excited, `?` = curious, commas = little breaths.
@@ -46,15 +55,35 @@ The user runs a kids' YouTube channel (American audience, English videos). This 
 - Title (≤ 100 chars): `<Song Title> <emoji> <Learning goal> for Kids | <Hook> with Lulu the Bunny #shorts`
 - Description: one friendly sentence, the full lyrics, "Original song, characters and animation.", hashtags (#kidssongs #nurseryrhymes #learn… #toddlers #shorts).
 - Studio settings: Audience **"Yes, it's made for kids"** (COPPA); tick **"Altered or synthetic content"** (AI voice); Category: Education.
-- Videos made so far (don't repeat): Five Red Apples (counting), Colorful Balloons (colors), Animal Sounds (Lulu & Bobo, farm animals), Yummy Fruits (Lulu & Bobo, fruit riddles).
 - Variety matters: YouTube may not monetize mass-produced look-alike videos — change topic, items, lyrics and colors between videos.
+
+## After the render: check, texts, publishing, channel plan
+
+Adapted (MIT) from the ECC skills `short-video-distribution`, `content-engine` and `seo`; written in Russian for the user.
+- **Check before upload:** `python scripts/check_short.py VIDEO.mp4 youtube_metadata.txt` — 9:16, ≤ 3 min, H.264/AAC,
+  loudness, title/description/tag lengths, hashtag count, no foreign brands. Fix every ❌ before handing the video over.
+- **Publishing:** follow `references/publishing.md` — separate texts per platform, "made for kids" + "altered/synthetic
+  content" always on, privacy chosen by the user, explicit "yes" before anything is posted. Default path is a
+  manual upload sheet (free); never ask for passwords, never click Upload in a browser for the user, no paid publishers.
+- **Titles, tags, description:** `references/youtube_seo.md` (one search phrase per video, lyrics in the description,
+  3–8 hashtags, never other brands like Cocomelon in texts).
+- **What to make next:** `references/content_plan.md` — series bank (ABC, colors, animals, counting, shapes…),
+  posting rhythm, playlists. Tick off finished videos there so topics don't repeat.
 
 ## Changing things
 
 - Lulu's lines only → edit `song.json`, rerun `make_video.sh` (voice + music are quick; rendering is the slow part).
 - Voice is too childlike / not enough → `KID['formant']` in `scripts/voice.py`: 1.12 milder, 1.17 approved, ≥ 1.22 starts to sound like a chipmunk and loses clarity.
 - Faster/slower → `bpm` in `song.json` (keep 96–112 for toddlers).
-- New object kinds or scenery → `scene/scene.js` (`makeItem`, landscape section). Keep it deterministic (no `Math.random` in `renderAt`), since frames are rendered one by one.
+- **Second voice / A-B variants** (the user likes getting two versions: Lulu + another voice). Same `song.json`, run the
+  pipeline twice into different workdirs; for the variant set env vars before `make_video.sh` (or `voice.py`):
+  `LULU_VOICE='af_sky:50,af_aoede:50' LULU_KID='{"formant":1.15,"pitch_hz":290,"range":1.4}'` = "bright girl" (used for the
+  stars video). Other measured options (all 100 % Whisper clarity): soft girl `af_kore:50,af_nicole:50` + `{"formant":1.12,"pitch_hz":255,"range":1.35}`;
+  big sister (young adult) `af_bella:70,af_sarah:30` + `{"formant":1.05,"pitch_hz":0,"range":1.4}`. Keep the visuals identical;
+  only the voice (and lip-sync, computed from it) changes. Unset the vars afterwards so the next video uses Lulu again.
+- New object kinds, places or dance moves → `scene/scene.js` (`makeItem`; the `THEME`/`TH` table and the landscape section;
+  `MOVES` in `renderAt`). A new place needs: sky colors, lights, ground, decorations, a tree (items hang on `CANOPY`), and its
+  own little animations. Keep it deterministic (no `Math.random` in `renderAt`), since frames are rendered one by one.
 - Real singing in a natural child voice is not possible with free TTS; options are the user (or someone they know) recording over the backing track, or an open-source singing model (e.g. DiffSinger) after checking each voicebank's license. Say this if asked.
 
 ## Environment notes

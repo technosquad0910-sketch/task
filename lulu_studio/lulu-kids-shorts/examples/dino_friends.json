@@ -1,0 +1,24 @@
+{
+  "title": "Dino Friends",
+  "subtitle": "with Lulu & Bobo!",
+  "scene": "jungle",
+  "bpm": 104,
+  "intro": [{ "who": "lulu", "text": "Hi friends! I'm Lulu!" }, { "who": "bobo", "text": "I'm Bobo! Dinosaurs!" }],
+  "outro": [{ "who": "lulu", "text": "Yay! We found all the dinosaurs!" }, { "who": "bobo", "text": "Roar! Bye-bye!" }],
+  "end_card": { "title": "ROAR!", "subtitle": "Let's play again!" },
+  "items": [
+    { "kind": "trex" }, { "kind": "triceratops" }, { "kind": "stegosaurus" }, { "kind": "longneck" }
+  ],
+  "lines": [
+    { "who": "lulu", "text": "Who has big teeth and a mighty roar?" },
+    { "who": "bobo", "text": "T-Rex! Roar! Let's stomp some more!", "pop": { "word": "Rex", "item": 0, "label": "T-REX" } },
+    { "who": "lulu", "text": "Who has three horns upon its head?" },
+    { "who": "bobo", "text": "Triceratops! Big and red!", "pop": { "word": "Triceratops", "item": 1, "label": "TRICERATOPS" } },
+    { "who": "lulu", "text": "Who has plates along its back?" },
+    { "who": "bobo", "text": "Stegosaurus! Time for a snack!", "pop": { "word": "Stegosaurus", "item": 2, "label": "STEGOSAURUS" } },
+    { "who": "lulu", "text": "Who has a neck so long and tall?" },
+    { "who": "bobo", "text": "Brachiosaurus! The biggest of all!", "pop": { "word": "Brachiosaurus", "item": 3, "label": "BRACHIOSAURUS" } },
+    { "who": "both", "text": "One, two, three, four!", "count": true },
+    { "who": "both", "text": "Dino friends, let's stomp and roar!" }
+  ]
+}
