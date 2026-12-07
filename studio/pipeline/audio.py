@@ -97,7 +97,8 @@ def amb_static(d):
 def music(total, shots, cut_silence):
     t = T(total); out = np.zeros((len(t), 2))
     # интенсивность по шотам
-    lvl = {'hook': .8, 'booth': .45, 'monitor': .65, 'walk': .7, 'elevator': 1.0, 'corridor': .9, 'double': 1.0, 'wake': .4, 'final': .9, 'cta': .7}
+    lvl = {'hookbus': .8, 'stop': .45, 'arrive': .6, 'inside': .65, 'mirror': .85, 'turn': .9, 'mirror2': 1.0, 'driver': .9, 'home': .95, 'morning': .4, 'twist': 1.0, 'cta2': .7,
+           'hook': .8, 'booth': .45, 'monitor': .65, 'walk': .7, 'elevator': 1.0, 'corridor': .9, 'double': 1.0, 'wake': .4, 'final': .9, 'cta': .7}
     inten = np.zeros(len(t))
     for s in shots: inten[int(s['start'] * SR):int(s['end'] * SR)] = lvl.get(s['id'], .6)
     inten = lp(inten, 0.6, 1)
@@ -134,23 +135,7 @@ def music(total, shots, cut_silence):
     return out * fade[:, None]
 
 # ---------------- монтаж событий ----------------
-def main(ep_id):
-    d = os.path.join(ROOT, 'build', ep_id)
-    TL = json.load(open(os.path.join(d, 'timeline.json')))
-    total = TL['duration']; N = int(total * SR) + SR
-    sfx = np.zeros(N)
-    def put(x, at, g=1.0):
-        i = int(max(0, at) * SR); j = min(N, i + len(x)); sfx[i:j] += x[:j - i] * g
-    def bed(x, a, b, g=1.0, fade=0.3):
-        n = min(len(x), int((b - a) * SR)); x = x[:n].copy(); f = min(int(fade * SR), n // 2)
-        if f > 0: x[:f] *= np.linspace(0, 1, f); x[n - f:] *= np.linspace(1, 0, f)
-        put(x, a, g)
-    def wt(sub, frm=0.0, which='start'):
-        for ln in TL['lines']:
-            for w in ln['words']:
-                if w['start'] >= frm and re.sub(r'[^а-яёa-z0-9]', '', w['w'].lower()).startswith(sub): return w[which]
-        return frm
-    S = {s['id']: s for s in TL['shots']}
+def cues_ep01(put, bed, wt, S):
     # HOOK
     h = S['hook']; bed(amb_hum(h['end']), 0, h['end'], 1.2)
     tf = wt('лифт') + 0.2
@@ -196,8 +181,74 @@ def main(ep_id):
     # CTA
     ct = S['cta']; put(s_heart(), ct['start'] + 0.8, 0.5); put(s_heart(), ct['start'] + 1.9, 0.4)
 
+    return (f['end'] - 0.25, ct['start'] + 0.3)
+
+def s_hiss(d=0.9):
+    t = T(d); return hp(noise(d), 3000) * np.exp(-t * 3) * 0.25
+def s_wiper():
+    t = T(0.5); return bp(noise(0.5), 300, 1200) * np.sin(np.pi * t / 0.5) ** 2 * 0.12
+def s_creak(d=2.2):
+    t = T(d); f = 180 + 60 * np.sin(2 * np.pi * 0.6 * t) + 40 * noise(d) * 0.05
+    x = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * t))
+    return bp(x, 300, 2500) * np.sin(np.pi * t / d) * 0.25
+def amb_engine(d, rev=0.3):
+    t = T(d); f = 38 + 6 * rev
+    return (signal.sawtooth(2 * np.pi * f * t) * 0.3 + lp(noise(d), 150) * 2) * 0.12
+def amb_bus(d):
+    return amb_engine(d) + bp(noise(d), 100, 400) * 0.04
+
+def cues_ep02(put, bed, wt, S):
+    tot = S['cta2']['end']
+    # дождь — на всех уличных сценах
+    for k in ('hookbus', 'stop', 'arrive', 'home'):
+        bed(amb_rain(S[k]['end'] - S[k]['start']), S[k]['start'], S[k]['end'], 1.1)
+    h = S['hookbus']; tc = wt('пришёл')
+    bed(amb_engine(h['end'] - h['start'], 1.0), h['start'] + 1.0, h['end'], 0.8, fade=2.0)
+    put(s_whoosh(0.9), tc - 0.9, 0.9); put(s_impact(2.2, 50), tc, 0.9); put(s_hiss(), tc + 0.3, 1.0)
+    st = S['stop']; put(s_beep(660, 0.25), wt('сел', st['start']) - 0.05, 0.9); put(s_beep(440, 0.4), wt('сел', st['start']) + 0.25, 0.9)
+    a = S['arrive']; bed(amb_engine(a['end'] - a['start']), a['start'], a['end'], 1.0)
+    d_ = a['end'] - a['start']; put(s_hiss(1.2), a['start'] + d_ * 0.62, 1.0); put(s_door(0.8), a['start'] + d_ * 0.66, 0.8)
+    put(s_impact(1.8, 45), wt('ноль', a['start']), 0.6)
+    for k in ('inside', 'mirror', 'turn', 'mirror2', 'driver'):
+        bed(amb_bus(S[k]['end'] - S[k]['start']), S[k]['start'], S[k]['end'], 1.0, fade=0.1)
+    for k in np.arange(S['inside']['start'], S['driver']['end'], 1.05): put(s_wiper(), k, 0.8)
+    m = S['mirror']; put(s_riser(2.0), wt('битком', m['start']) - 1.6, 0.6); put(s_impact(2.0, 42), wt('меня', m['start']), 0.8)
+    tu = S['turn']; put(s_whoosh(0.35), tu['start'] - 0.1, 1.0); put(s_heart(), tu['start'] + 0.7, 0.7)
+    m2 = S['mirror2']; put(s_riser(m2['end'] - m2['start']), m2['start'], 0.6); put(s_impact(2.0, 40), wt('ближе', m2['start']), 0.9)
+    dr = S['driver']; put(s_heart(), dr['start'] + 0.3, 0.5); put(s_heart(), dr['start'] + 1.3, 0.5)
+    hm = S['home']; to = wt('открылись', hm['start']); put(s_hiss(1.2), to - 0.1, 1.0); put(s_door(0.8), to, 0.8)
+    tt = to + 0.5
+    while tt < hm['end'] - 0.2: put(s_step(0.6), tt, 0.7); tt += 0.21
+    mo = S['morning']; put(s_impact(1.5, 55), wt('целая', mo['start']), 0.5)
+    for k in np.arange(mo['start'] + 0.5, mo['end'], 1.0): put(s_tick(), k, 0.6)
+    tw = S['twist']; put(s_creak(tw['end'] - tw['start'] - 0.3), tw['start'], 1.0)
+    put(s_impact(3.0, 34), tw['end'] - 0.3, 1.1)
+    ct = S['cta2']; put(s_heart(), ct['start'] + 0.8, 0.5)
+    return (tw['end'] - 0.3, ct['start'] + 0.3)
+
+CUES = {'ep01_lift': cues_ep01, 'ep02_bus': cues_ep02}
+
+def main(ep_id):
+    d = os.path.join(ROOT, 'build', ep_id)
+    TL = json.load(open(os.path.join(d, 'timeline.json')))
+    total = TL['duration']; N = int(total * SR) + SR
+    sfx = np.zeros(N)
+    def put(x, at, g=1.0):
+        i = int(max(0, at) * SR); j = min(N, i + len(x)); sfx[i:j] += x[:j - i] * g
+    def bed(x, a, b, g=1.0, fade=0.3):
+        n = min(len(x), int((b - a) * SR)); x = x[:n].copy(); f = min(int(fade * SR), n // 2)
+        if f > 0: x[:f] *= np.linspace(0, 1, f); x[n - f:] *= np.linspace(1, 0, f)
+        put(x, a, g)
+    def wt(sub, frm=0.0, which='start'):
+        for ln in TL['lines']:
+            for w in ln['words']:
+                if w['start'] >= frm and re.sub(r'[^а-яёa-z0-9]', '', w['w'].lower()).startswith(sub): return w[which]
+        return frm
+    S = {s['id']: s for s in TL['shots']}
+    cut_silence = CUES[TL['id']](put, bed, wt, S)
+
     voice = read_wav(os.path.join(d, 'voice.wav')); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
-    mus = music(N / SR, TL['shots'], (f['end'] - 0.25, ct['start'] + 0.3))
+    mus = music(N / SR, TL['shots'], cut_silence)
     # дакинг: огибающая голоса приглушает музыку и эмбиент
     venv = lp(np.abs(voice), 6, 1); venv = venv / max(venv.max(), 1e-6)
     duck = 1 - 0.78 * np.clip(venv * 4, 0, 1)

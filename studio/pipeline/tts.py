@@ -108,7 +108,7 @@ def main(ep_path):
         s["start"] = 0.0 if k == 0 else round(s["start"] - 0.15, 3)
     for k, s in enumerate(shots):
         s["end"] = shots[k + 1]["start"] if k + 1 < len(shots) else round(total, 3)
-    json.dump({"id": ep["id"], "title": ep["title"], "duration": round(total, 3), "shots": shots, "lines": lines},
+    json.dump({"id": ep["id"], "title": ep["title"], "duration": round(total, 3), "hard_cuts": ep.get("hard_cuts", ["walk", "double", "cta"]), "shots": shots, "lines": lines},
               open(os.path.join(out_dir, "timeline.json"), "w"), ensure_ascii=False, indent=1)
     print("total", round(total, 2), "s")
 

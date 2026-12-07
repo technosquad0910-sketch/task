@@ -50,6 +50,12 @@ function wordTime(sub, which = 'start', from = 0) {
   return from;
 }
 function lineAt(i) { return TL.lines[i]; }
+// «говорит ли» диктор в момент t (для липсинка персонажей): 0..1
+function speaking(t, fromT = 0, toT = 1e9) {
+  if (t < fromT || t > toT) return 0;
+  for (const ln of TL.lines) for (const w of ln.words) if (t >= w.start && t <= w.end) return 0.35 + 0.65 * Math.abs(Math.sin(t * 17 + w.start * 5));
+  return 0;
+}
 
 // =====================================================================
 //  ПЕРСОНАЖ: ГОША — ночной охранник
@@ -151,6 +157,12 @@ function drawGoshaRaw(c, o) {
   const hl = drawArm(c, -74, -398, aL.a1, aL.a2, -1, o);
   const hr = drawArm(c, 74, -398, aR.a1, aR.a2, 1, o);
   if (o.mug) drawMug(c, hr.hx + 6, hr.hy + 14, 0.9);
+  if (o.phone != null) {
+    c.save(); c.translate(hr.hx - 6, hr.hy - 30); c.rotate(-0.25);
+    rr(c, -22, -40, 44, 78, 8); fs(c, '#151515', 5);
+    rr(c, -16, -32, 32, 60, 4); fs(c, o.phone > 0 ? '#bfe6ff' : '#050608', 0);
+    c.restore();
+  }
   if (o.flashlight) {
     c.save(); c.translate(hr.hx, hr.hy); c.rotate(-0.15);
     rr(c, -6, -14, 70, 26, 6); fs(c, '#333', 5); rr(c, 58, -18, 18, 34, 4); fs(c, '#777', 5); c.restore();
@@ -956,7 +968,7 @@ function drawSubs(c, t) {
   const size = 96;
   c.save(); c.font = `900 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.lineJoin = 'round';
   // разбиение на строки по ширине
-  const words = s.words.map(w => ({ ...w, txt: w.w.toUpperCase() }));
+  const words = s.words.map(w => ({ ...w, txt: w.w.toUpperCase().replace(/—$/, ' —') }));
   const sp = c.measureText(' ').width;
   const lines = []; let cur = [], cw = 0;
   for (const w of words) { const ww = c.measureText(w.txt).width; if (cur.length && cw + sp + ww > 940) { lines.push(cur); cur = []; cw = 0; } cur.push({ ...w, ww }); cw += (cur.length > 1 ? sp : 0) + ww; }
@@ -1010,7 +1022,7 @@ window.STUDIO = {
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     // переходы: короткое затемнение на стыках (кроме резких склеек)
     const edge = Math.min(lt, d - lt);
-    const hard = ['walk', 'double', 'cta'].includes(sh.id) && lt < d / 2;
+    const hard = (TL.hard_cuts || ['walk', 'double', 'cta']).includes(sh.id) && lt < d / 2;
     if (!hard && edge < 0.18) { c.fillStyle = `rgba(0,0,0,${(1 - edge / 0.18) * 0.85})`; c.fillRect(0, 0, W, H); }
     if (t < 0.35) { c.fillStyle = `rgba(0,0,0,${1 - t / 0.35})`; c.fillRect(0, 0, W, H); }
     applyGrain(c, t);
