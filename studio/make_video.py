@@ -15,7 +15,7 @@
   ]
 }
 """
-import json, os, random, shutil, subprocess, sys, time, urllib.parse, urllib.request
+import json, os, random, re, shutil, subprocess, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -59,6 +59,13 @@ def synth_all(spec, texts, outs, work, voices=None):
         jf = work / f"tts_job_{len(job['items'])}_{abs(hash(v))}.json"
         jf.write_text(json.dumps(job, ensure_ascii=False))
         subprocess.run([str(ROOT / py / "bin" / "python"), "-I", str(ROOT / "tts_engines" / script), str(jf)], check=True)
+
+
+def expand(spec, text):
+    """Подставляет описания персонажей (spec.characters) вместо их имён-токенов в промпте."""
+    for k, v in spec.get("characters", {}).items():
+        text = re.sub(rf"\b{re.escape(k)}\b", v, text)
+    return text
 
 
 def log(*a):
@@ -121,7 +128,9 @@ def main():
         # 2) картинка
         log(f"сцена {i+1}/{n}: картинка")
         img = pub / f"s{i:02d}.png"
-        comfy_generate(f"{sc['prompt']}, {style}", img, seed=random.randint(0, 2**31))
+        size = tuple(spec["size"]) if spec.get("size") else None  # напр. [432, 768] — вертикальный кадр
+        if not spec.get("skip_images"):
+            comfy_generate(f"{expand(spec, sc['prompt'])}, {style}", img, seed=sc.get("seed", random.randint(0, 2**31)), size=size)
         extra = {}
         if sc.get("count"):  # режим счёта: один предмет -> N карточек (точное количество)
             item = pub / f"i{i:02d}.png"
@@ -144,6 +153,9 @@ def main():
     # 4) анимация в Remotion
     props = work / "props.json"
     props.write_text(json.dumps({"scenes": scenes, "title": spec.get("title", "")}, ensure_ascii=False))
+    if spec.get("assets_only"):  # только озвучка + картинки; монтаж делает другая композиция
+        log(f"готово (assets_only): {work}")
+        return
     silent = work / "video_silent.mp4"
     log("Remotion: рендер анимации")
     subprocess.run(["npx", "remotion", "render", "src/index.ts", "Slideshow", str(silent),

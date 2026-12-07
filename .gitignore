@@ -1,2 +1,4 @@
 output/*.mp4
 output/*_work/
+output/*.zip
+output/kaggle_dataset/

@@ -35,3 +35,14 @@ SD-Turbo не умеет рисовать точное количество. Д�
    `python3 build_anim.py scenario.json <work> <work>/anim.json <work>/props_anim.json`,
    `npx remotion render src/index.ts Animated ...` и та же финальная команда ffmpeg с музыкой.
 Пример — `output/little_frog.json`.
+
+## Вертикальный сюжетный ролик (Shorts) + ИИ-видео через Kaggle — композиция `Flip`
+Пример — `output/flip_jeep.json` («купил → прокачал → продал»: неоновые ценники `tag`/`tagColor`, итоговая таблица `table`).
+1. `make_video.py` со `"size": [432,768]`, `"assets_only": true` (озвучка; персонажи — токены из `characters` в промптах).
+   Кадры выбрать (по 2 варианта, SD-Turbo в высоком кадре часто рисует двух персонажей) → `remotion/public/flip/sNN.png`.
+2. `tools`/`pa` python: `prep_anim.py <work> scenario.json ru <work>/anim.json`.
+3. Предпросмотр: `render_flip.sh scenario.json <work> out.mp4` (бит `music/beat_loop.wav`).
+4. ИИ-видео: `kaggle/make_notebook.py` → `wan_clips.ipynb` (Wan 2.2 TI2V-5B, ComfyUI без UI). Датасет: кадры 544x960 + `shots.json`
+   (`motion` + промпт сцены). Пользователь запускает на Kaggle (T4, бесплатно) и присылает `clips.zip`.
+5. Клипы распаковать в `remotion/public/flip/clips/sNN.mp4` и снова `render_flip.sh` — клипы подставятся сами
+   (замедление под длину реплики, затем стоп-кадр).

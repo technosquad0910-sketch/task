@@ -3,7 +3,7 @@
 set -e
 REPO="$(cd "$(dirname "$0")" && pwd)"
 S=/home/user/studio
-mkdir -p $S && cp -r "$REPO"/make_video.py "$REPO"/start.sh "$REPO"/workflows "$REPO"/tts_engines "$REPO"/refs "$REPO"/music_gen.py "$REPO"/prep_anim.py "$REPO"/build_anim.py "$REPO"/cutout.py "$REPO"/sprites $S/ && mkdir -p $S/remotion && cp -r "$REPO"/remotion/. $S/remotion/
+mkdir -p $S && cp -r "$REPO"/make_video.py "$REPO"/start.sh "$REPO"/workflows "$REPO"/tts_engines "$REPO"/refs "$REPO"/music_gen.py "$REPO"/prep_anim.py "$REPO"/build_anim.py "$REPO"/cutout.py "$REPO"/sprites "$REPO"/music_beat.py "$REPO"/build_flip.py "$REPO"/render_flip.sh "$REPO"/kaggle $S/ && mkdir -p $S/remotion && cp -r "$REPO"/remotion/. $S/remotion/
 command -v ffmpeg >/dev/null || (apt-get update && apt-get install -y ffmpeg)
 cd $S
 [ -d ComfyUI ] || git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git
@@ -34,4 +34,5 @@ done
 ./tools/bin/pip install -q "rembg[cpu]" pillow faster-whisper soundfile numpy
 # Фоновая детская музыка (генерируется, без авторских прав)
 mkdir -p music && [ -s music/kids_loop.wav ] || { ./qwen/bin/python -I music_gen.py music/kids_loop.wav; }
+[ -s music/beat_loop.wav ] || ./qwen/bin/python -I music_beat.py music/beat_loop.wav
 echo "Студия установлена. Запуск ComfyUI: bash $S/start.sh"

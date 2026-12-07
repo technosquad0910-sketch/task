@@ -1,0 +1,29 @@
+{
+  "title": "Купил → прокачал → продал",
+  "engine": "qwen",
+  "language": "Russian",
+  "size": [432, 768],
+  "assets_only": true,
+  "style": "cinematic 3d animated movie still, pixar style, hyperrealistic fur and materials, dramatic lighting, highly detailed, vertical composition, solo character",
+  "characters": {
+    "BO": "an anthropomorphic badger man mechanic with black and white striped badger face, wearing orange work overalls and welding goggles on his forehead, chubby, friendly grin",
+    "FOX": "an anthropomorphic red fox businessman in an expensive dark suit with a gold watch, confident smirk",
+    "CAR": "an old boxy black off-road SUV without any logos"
+  },
+  "scenes": [
+    {"voice": "/home/user/studio/refs/flip/bo.wav", "prompt": "close-up of BO holding a smartphone and smiling excitedly, in a garage", "motion": "the badger talks excitedly to the camera and gestures with the phone", "text": "Купил старый джип за двенадцать тысяч долларов. Через неделю продам за пятьдесят. Смотрите, как!"},
+    {"voice": "/home/user/studio/refs/flip/bo.wav", "prompt": "CAR, dusty and scratched with rust spots, parked at a used car market, BO standing next to it with arms crossed", "motion": "slow camera push in on the dusty car, the badger nods", "text": "Вот он. Старый, пыльный, весь в царапинах. Хозяин просил пятнадцать, сторговался на двенадцать.", "tag": "Покупка: $12 000", "tagColor": "#00e5ff"},
+    {"voice": "/home/user/studio/refs/flip/bo.wav", "prompt": "BO installing a shiny new supercharged V8 engine into an open SUV engine bay, sparks and garage lights", "motion": "the badger tightens bolts with a wrench, sparks fly", "text": "Первым делом мотор. Ставлю новый вэ восемь с компрессором. Теперь он рычит как зверь!", "tag": "Мотор V8: $9 000", "tagColor": "#ff2d95"},
+    {"voice": "/home/user/studio/refs/flip/bo.wav", "prompt": "BO mounting a big glossy black forged alloy wheel onto an SUV in a garage", "motion": "the badger lifts and mounts the wheel onto the car", "text": "Дальше колёса. Кованые чёрные диски, двадцать два дюйма.", "tag": "Диски R22: $3 500", "tagColor": "#00e5ff"},
+    {"voice": "/home/user/studio/refs/flip/bo.wav", "prompt": "luxury SUV interior with brand new black and red quilted leather seats, soft studio light, no people", "motion": "slow cinematic camera glide through the car interior", "text": "Салон полностью перетянул в кожу. Пахнет как новый.", "tag": "Кожаный салон: $4 000", "tagColor": "#ff2d95"},
+    {"voice": "/home/user/studio/refs/flip/bo.wav", "prompt": "dark car ceiling headliner glowing with hundreds of tiny fiber optic star lights like a night sky, no people", "motion": "the tiny star lights twinkle, slow camera tilt", "text": "А это моя фишка. Звёздное небо прямо в потолке.", "tag": "Звёздный потолок: $2 500", "tagColor": "#b388ff"},
+    {"voice": "/home/user/studio/refs/flip/bo.wav", "prompt": "BO applying matte black wrap film to the hood of an SUV with a squeegee in a bright garage", "motion": "the badger smooths the black film with a squeegee", "text": "И напоследок матовая чёрная плёнка. Смотрится дерзко.", "tag": "Матовая плёнка: $3 000", "tagColor": "#00e5ff"},
+    {"voice": "/home/user/studio/refs/flip/bo.wav", "prompt": "a tuned matte black boxy off-road SUV with black wheels and bright LED headlights on a wet night street, reflections, no people, no logos", "motion": "the SUV slowly drives toward the camera, headlights glowing", "text": "Ну что, смотрите, что получилось! Всего вложил двадцать две тысячи.", "tag": "Вложено: $22 000", "tagColor": "#ff2d95"},
+    {"voice": "/home/user/studio/refs/flip/fox.wav", "prompt": "FOX standing next to a tuned matte black SUV at night, looking impressed, city lights", "motion": "the fox walks around the car and nods approvingly", "text": "Хм. Машина впечатляет. Даю пятьдесят тысяч, и по рукам."},
+    {"voice": "/home/user/studio/refs/flip/bo.wav", "prompt": "close-up of BO smirking slyly and raising one finger, night street", "motion": "the badger smirks and shakes his finger", "text": "Пятьдесят две, и ключи ваши. Тут одно звёздное небо чего стоит!"},
+    {"voice": "/home/user/studio/refs/flip/fox.wav", "prompt": "FOX handing a thick stack of dollar banknotes, close-up of hands and money, night", "motion": "the fox hands over the money", "text": "Договорились. Держи деньги.", "tag": "Продано: $52 000", "tagColor": "#00ff9c"},
+    {"voice": "/home/user/studio/refs/flip/bo.wav", "prompt": "BO sitting at a wooden desk with stacks of dollar banknotes and a desk lamp, happy, cozy room at night", "motion": "the badger counts money happily", "text": "Итог. Купил за двенадцать, вложил двадцать две, продал за пятьдесят две. Чистая прибыль восемнадцать тысяч!", "table": true},
+    {"voice": "/home/user/studio/refs/flip/bo.wav", "prompt": "BO winking at the camera and giving a thumbs up in a garage", "motion": "the badger winks and gives a thumbs up", "text": "Какую тачку прокачать следующей? Пишите в комментариях!"}
+  ],
+  "table": [["Покупка", "$12 000"], ["Доработки", "−$22 000"], ["Продажа", "+$52 000"], ["Чистая прибыль", "+$18 000"]]
+}
