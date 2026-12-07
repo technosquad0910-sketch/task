@@ -8,6 +8,6 @@ prompt = m.create_voice_clone_prompt(ref_audio=job["ref"], ref_text=job["ref_tex
     if hasattr(m, "create_voice_clone_prompt") else None
 for it in job["items"]:
     kw = {"voice_clone_prompt": prompt} if prompt is not None else {"ref_audio": job["ref"], "ref_text": job["ref_text"]}
-    wavs, sr = m.generate_voice_clone(text=it["text"], language="Russian", **kw)
+    wavs, sr = m.generate_voice_clone(text=it["text"], language=job.get("language", "Russian"), **kw)
     sf.write(it["out"], wavs[0], sr)
     print("ok", it["out"], flush=True)

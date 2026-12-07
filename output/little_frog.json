@@ -1,0 +1,19 @@
+{
+  "title": "Hop, Hop, Little Frog!",
+  "engine": "qwen",
+  "language": "English",
+  "music": "/home/user/studio/music/kids_loop.wav",
+  "style": "3d animated nursery rhyme cartoon for toddlers, pixar style, bright saturated colors, soft lighting, cute and happy",
+  "scenes": [
+    {"voice": "/home/user/studio/refs/en/host.wav", "prompt": "a cute little green cartoon frog with big round shiny eyes and a red bow tie waving hello on a lily pad in a sunny pond with flowers", "text": "Hello, friends! Today we're going to sing and play with our buddy, Little Frog! Are you ready? Let's go!", "caption": "Hello, friends!"},
+    {"voice": "/home/user/studio/refs/en/frog.wav", "prompt": "close-up of a cute little green cartoon frog with big round shiny eyes and a red bow tie smiling happily, green pond background", "text": "Ribbit, ribbit! Hi, everybody! I'm Little Frog! Can you hop like me? Let's try!", "caption": "Hi! I'm Little Frog!", "color": "#34c759"},
+    {"voice": "/home/user/studio/refs/en/host.wav", "prompt": "a cute little green cartoon frog with big round shiny eyes and a red bow tie jumping high in the air above a lily pad, happy", "text": "Little Frog on a lily pad, hop, hop, hop! Little Frog on a lily pad, hop, hop, hop! Jump up high and never stop! Hop, hop, hop!", "caption": "Hop, hop, hop!", "color": "#34c759"},
+    {"voice": "/home/user/studio/refs/en/frog.wav", "prompt": "a cute little green cartoon frog with big round shiny eyes and a red bow tie splashing in clear blue water, water drops flying", "text": "Little Frog in the big blue pond, splash, splash, splash! Kick your feet and make a splash! Splash, splash, splash!", "caption": "Splash, splash, splash!", "color": "#0a84ff"},
+    {"voice": "/home/user/studio/refs/en/host.wav", "prompt": "a cute little green cartoon frog with big round shiny eyes and a red bow tie next to a cute yellow duck friend on a pond, both waving", "text": "Little Frog has a friend, Miss Duck! Quack, quack, quack! Wave hello and quack right back! Quack, quack, quack!", "caption": "Quack, quack, quack!", "color": "#ffd60a"},
+    {"voice": "/home/user/studio/refs/en/frog.wav", "prompt": "a cute little green cartoon frog with big round shiny eyes and a red bow tie looking at a big colorful butterfly in a flower meadow", "text": "Little Frog sees a butterfly, flap, flap, flap! Flap your arms and fly with me! Flap, flap, flap!", "caption": "Flap, flap, flap!", "color": "#af52de"},
+    {"voice": "/home/user/studio/refs/en/host.wav", "prompt": "a cute little green cartoon frog with big round shiny eyes and a red bow tie holding a tiny umbrella in gentle rain on a pond", "text": "Now it's raining on the pond, drip, drop, drip! Little Frog loves rainy days! Drip, drop, drip!", "caption": "Drip, drop, drip!", "color": "#5ac8fa"},
+    {"voice": "/home/user/studio/refs/en/frog.wav", "prompt": "a cute little green cartoon frog with big round shiny eyes and a red bow tie clapping happily under a big bright rainbow over a pond", "text": "Look, a rainbow in the sky! Clap, clap, clap! Clap your hands and shout hooray! Clap, clap, clap!", "caption": "Clap, clap, clap!", "color": "#ff9500"},
+    {"voice": "/home/user/studio/refs/en/host.wav", "prompt": "a cute little green cartoon frog with big round shiny eyes and a red bow tie yawning sleepily on a lily pad at sunset, stars appearing", "text": "The sun goes down, it's time for bed. Yawn, yawn, yawn. Stretch your arms and rest your head. Shh, shh, shh.", "caption": "Good night, Little Frog!", "color": "#ffcc00"},
+    {"voice": "/home/user/studio/refs/en/frog.wav", "prompt": "a cute little green cartoon frog with big round shiny eyes and a red bow tie waving goodbye in a moonlit pond with fireflies", "text": "Great job, friends! You hopped and splashed and clapped with me! See you next time! Ribbit, bye-bye!", "caption": "Bye-bye, friends!", "color": "#34c759"}
+  ]
+}

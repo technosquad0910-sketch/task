@@ -19,3 +19,8 @@
 SD-Turbo не умеет рисовать точное количество. Для счёта в сцене задавай `"count": N, "item_prompt": "red apple"`
 (и `"digit"`, если надо не число) — ComfyUI рисует ОДИН предмет, Remotion раскладывает N карточек с большой цифрой,
 карточки появляются по одной под счёт «раз, два…». Пример — `output/kids_numbers.json`.
+
+## Видео на английском
+`"language": "English"`, голоса — `"voice": "/home/user/studio/refs/en/host.wav"` (ведущая) и `.../en/frog.wav` (мультяшный персонаж).
+Новый голос по описанию: `qwen/bin/python -I tts_engines/qwen_design.py out.wav English "описание" < text.txt`, рядом положить `out.txt` с текстом.
+Не копировать чужие песни/персонажей (Baby Shark, Cocomelon и т.п.) — делать оригинальные в том же жанре. Пример — `output/little_frog.json`.

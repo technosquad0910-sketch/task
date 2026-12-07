@@ -54,7 +54,8 @@ def synth_all(spec, texts, outs, work, voices=None):
         ref = Path(VOICE_REFS.get(v, v))
         items = [{"text": t, "out": str(o)} for t, o, vv in zip(texts, outs, voices) if vv == v]
         job = {"ref": str(ref), "ref_text": ref.with_suffix(".txt").read_text().strip(),
-               "exaggeration": spec.get("emotion", 0.5), "items": items}
+               "exaggeration": spec.get("emotion", 0.5), "items": items,
+               "language": spec.get("language", "Russian")}
         jf = work / f"tts_job_{len(job['items'])}_{abs(hash(v))}.json"
         jf.write_text(json.dumps(job, ensure_ascii=False))
         subprocess.run([str(ROOT / py / "bin" / "python"), "-I", str(ROOT / "tts_engines" / script), str(jf)], check=True)
