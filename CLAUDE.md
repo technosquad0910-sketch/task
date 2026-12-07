@@ -24,3 +24,14 @@ SD-Turbo не умеет рисовать точное количество. Д�
 `"language": "English"`, голоса — `"voice": "/home/user/studio/refs/en/host.wav"` (ведущая) и `.../en/frog.wav` (мультяшный персонаж).
 Новый голос по описанию: `qwen/bin/python -I tts_engines/qwen_design.py out.wav English "описание" < text.txt`, рядом положить `out.txt` с текстом.
 Не копировать чужие песни/персонажей (Baby Shark, Cocomelon и т.п.) — делать оригинальные в том же жанре. Пример — `output/little_frog.json`.
+
+## Анимированный мультик (персонаж двигается) — композиция `Animated`
+1. Персонаж: сгенерировать спрайт на белом фоне (ComfyUI, 512x512), вырезать фон:
+   `tools/bin/python -I cutout.py isnet-anime raw.png remotion/public/job/actor.png` (готовые: `sprites/frog.png`, `duck.png`, `butterfly.png`).
+2. Фоны БЕЗ персонажей → `remotion/public/job/bgNN.png`.
+3. В сценарии у сцен: `"action"`: wave|hop|splash|duck|butterfly|rain|clap|sleep, `"speaker": "actor"` если говорит персонаж.
+4. Сначала обычный `make_video.py` (даёт озвучку и `<имя>_work/`), затем:
+   `tools/bin/python -I prep_anim.py <work> scenario.json en <work>/anim.json` (громкость + тайминги слов для караоке),
+   `python3 build_anim.py scenario.json <work> <work>/anim.json <work>/props_anim.json`,
+   `npx remotion render src/index.ts Animated ...` и та же финальная команда ffmpeg с музыкой.
+Пример — `output/little_frog.json`.
