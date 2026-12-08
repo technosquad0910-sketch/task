@@ -3,7 +3,7 @@
 import json, sys, os, time
 import torch, soundfile as sf
 from qwen_tts import Qwen3TTSModel
-jobs = json.load(open(sys.argv[1])); ref_wav, ref_txt = sys.argv[2], open(sys.argv[3]).read().strip()
+jobs = json.load(open(sys.argv[1], encoding="utf-8")); ref_wav, ref_txt = sys.argv[2], open(sys.argv[3], encoding="utf-8").read().strip()
 model_id = os.environ.get("QWEN_TTS_MODEL", "Qwen/Qwen3-TTS-12Hz-1.7B-Base")
 torch.set_num_threads(os.cpu_count() or 4); torch.manual_seed(int(os.environ.get("TTS_SEED", "7")))
 m = Qwen3TTSModel.from_pretrained(model_id, device_map="cpu", dtype=torch.float32)

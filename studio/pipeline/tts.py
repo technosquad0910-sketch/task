@@ -32,8 +32,42 @@ def words_of(text):
 
 def norm(w): return re.sub(r"[^а-яёa-z0-9]", "", w.lower().replace("ё", "е"))
 
+SPEC_KEYS = ("scene", "hero", "mood", "camera", "fx", "extra", "variant", "title")
+
+def assemble_timeline(ep, lines, total):
+    """Группирует реплики в шоты. Реплика без "shot" — универсальная сцена из конструктора."""
+    gid = -1
+    for i, (ln, src) in enumerate(zip(lines, ep["lines"])):
+        if not src.get("shot"):
+            if not (src.get("cont") and i > 0): gid += 1
+            ln["shot"] = f"g{gid}"; ln["spec"] = {k: src[k] for k in SPEC_KEYS if src.get(k)}
+    shots = []
+    for ln in lines:
+        if shots and shots[-1]["id"] == ln["shot"]: continue
+        sh = {"id": ln["shot"], "start": ln["start"]}
+        if "spec" in ln: sh["spec"] = ln["spec"]
+        shots.append(sh)
+    for k, s in enumerate(shots):
+        s["start"] = 0.0 if k == 0 else round(s["start"] - 0.15, 3)
+    for k, s in enumerate(shots):
+        s["end"] = shots[k + 1]["start"] if k + 1 < len(shots) else round(total, 3)
+    return {"id": ep["id"], "title": ep["title"], "duration": round(total, 3),
+            "hard_cuts": ep.get("hard_cuts", ["walk", "double", "cta"]), "shots": shots, "lines": lines}
+
+def draft_timeline(ep):
+    """Черновой таймлайн без озвучки (оценка длительности по тексту) — для превью кадров."""
+    t = ep.get("lead_in", 0.4); lines = []
+    for ln in ep["lines"]:
+        ws = words_of(ln["text"]); total_chars = sum(len(w) for w, _ in ws) or 1
+        dur = 0.3 + 0.075 * len(ln["text"].replace("*", "")); c = t; words = []
+        for w, h in ws:
+            d = dur * len(w) / total_chars; words.append({"w": w, "hl": h, "start": round(c, 3), "end": round(c + d, 3)}); c += d
+        lines.append({"shot": ln.get("shot", ""), "text": ln["text"].replace("*", ""), "start": round(t, 3), "end": round(t + dur, 3), "words": words})
+        t += dur + ln.get("gap", 0.4)
+    return assemble_timeline(ep, lines, t + ep.get("tail", 2.5))
+
 def main(ep_path):
-    ep = json.load(open(ep_path))
+    ep = json.load(open(ep_path, encoding="utf-8"))
     out_dir = os.path.join(ROOT, "build", ep["id"]); os.makedirs(out_dir, exist_ok=True)
     model = os.path.join(VOICES, ep.get("voice", "ru_RU-dmitri-medium") + ".onnx")
     from faster_whisper import WhisperModel
@@ -45,8 +79,8 @@ def main(ep_path):
     if engine == "qwen":
         todo = [{"text": tx, "out": p} for tx, p in zip(texts, paths) if "--retts" in sys.argv or not os.path.exists(p)]
         if todo:
-            jp = os.path.join(out_dir, "tts_jobs.json"); json.dump(todo, open(jp, "w"), ensure_ascii=False)
-            qpy = os.environ.get("QWEN_PY", os.path.join(ROOT, ".venv-qwen", "bin", "python"))
+            jp = os.path.join(out_dir, "tts_jobs.json"); json.dump(todo, open(jp, "w", encoding="utf-8"), ensure_ascii=False)
+            qpy = os.environ.get("QWEN_PY") or (os.path.join(ROOT, ".venv-qwen", "bin", "python") if os.path.exists(os.path.join(ROOT, ".venv-qwen", "bin", "python")) else sys.executable)
             ref = os.path.join(VOICES, ep.get("narrator", "narrator_ref"))
             subprocess.run([qpy, os.path.join(ROOT, "pipeline", "qwen_synth.py"), jp, ref + ".wav", ref + ".txt"], check=True)
     for i, ln in enumerate(ep["lines"]):
@@ -88,7 +122,7 @@ def main(ep_path):
         ratio = sm.ratio()
         print(f"[{i:02d}] {dur:5.2f}s match={ratio:.2f} | {recog}")
         words = [{"w": w, "hl": h, "start": round(t + s, 3), "end": round(t + e, 3)} for (w, h), (s, e) in zip(script, times)]
-        lines.append({"shot": ln["shot"], "text": clean, "start": round(t, 3), "end": round(t + dur, 3),
+        lines.append({"shot": ln.get("shot", ""), "text": clean, "start": round(t, 3), "end": round(t + dur, 3),
                       "words": words, "asr": recog, "asr_match": round(ratio, 3)})
         chunks.append(np.zeros(int(round((t - (sum(len(c) for c in chunks) / SR)) * SR)), np.float32))
         chunks.append(a)
@@ -99,17 +133,8 @@ def main(ep_path):
     with wave.open(os.path.join(out_dir, "voice.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((voice * 32767).astype(np.int16).tobytes())
-    # шоты: шот длится от начала первой реплики до начала следующего шота
-    shots = []
-    for ln in lines:
-        if shots and shots[-1]["id"] == ln["shot"]: continue
-        shots.append({"id": ln["shot"], "start": ln["start"]})
-    for k, s in enumerate(shots):
-        s["start"] = 0.0 if k == 0 else round(s["start"] - 0.15, 3)
-    for k, s in enumerate(shots):
-        s["end"] = shots[k + 1]["start"] if k + 1 < len(shots) else round(total, 3)
-    json.dump({"id": ep["id"], "title": ep["title"], "duration": round(total, 3), "hard_cuts": ep.get("hard_cuts", ["walk", "double", "cta"]), "shots": shots, "lines": lines},
-              open(os.path.join(out_dir, "timeline.json"), "w"), ensure_ascii=False, indent=1)
+    tl = assemble_timeline(ep, lines, total)
+    json.dump(tl, open(os.path.join(out_dir, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("total", round(total, 2), "s")
 
 if __name__ == "__main__":

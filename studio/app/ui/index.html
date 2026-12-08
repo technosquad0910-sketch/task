@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Моя студия Shorts</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#120708;--panel:#1d0d0f;--panel2:#26120f;--line:#3a1c1c;--red:#c8202a;--red2:#ff3b3b;--yel:#ffd21f;--txt:#f1e6e2;--dim:#a8908a}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;height:100vh;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--red)}button.main{background:var(--red);border-color:var(--red);font-weight:600}button.main:hover{background:var(--red2)}
+button:disabled{opacity:.45;cursor:default}
+select,input,textarea{background:#0e0506;border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+textarea{width:100%;resize:vertical;min-height:44px}
+#side{width:250px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column}
+#side h1{font-size:17px;margin:16px 16px 4px;letter-spacing:.5px}#side h1 b{color:var(--red2)}
+#side .sub{color:var(--dim);font-size:12px;margin:0 16px 12px}
+#eps{flex:1;overflow:auto;padding:0 8px}
+.ep{padding:9px 10px;border-radius:8px;cursor:pointer;margin-bottom:3px;border:1px solid transparent}
+.ep:hover{background:var(--panel2)}.ep.on{background:var(--panel2);border-color:var(--red)}
+.ep small{display:block;color:var(--dim)}
+#side .btns{padding:10px;display:flex;gap:6px;flex-direction:column}
+#main{flex:1;overflow:auto;padding:18px 22px 120px}
+#right{width:380px;background:var(--panel);border-left:1px solid var(--line);padding:14px;overflow:auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.row label{color:var(--dim);font-size:12px}
+#title{font-size:20px;font-weight:600;width:420px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;position:relative}
+.card .num{position:absolute;left:-12px;top:10px;background:var(--red);border-radius:50%;width:24px;height:24px;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.card .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.card .opts select{max-width:190px}
+.card .tools{display:flex;gap:4px;margin-left:auto}.card .tools button{padding:3px 8px}
+.tag{background:#3a1c1c;border-radius:5px;padding:2px 7px;font-size:12px;color:var(--yel)}
+.hint{color:var(--dim);font-size:12px}
+.hint b{color:var(--yel)}
+#prev{width:100%;aspect-ratio:9/16;background:#000;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--dim);overflow:hidden}
+#prev img,#prev video{width:100%;height:100%;object-fit:contain}
+.bar{height:10px;background:#0e0506;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--yel));transition:width .5s}
+#log{background:#0a0304;border:1px solid var(--line);border-radius:8px;font:11px/1.35 Consolas,monospace;padding:8px;height:150px;overflow:auto;white-space:pre-wrap;color:#c9b2ab;margin-top:8px}
+#files a{display:block;color:var(--yel);margin:3px 0;text-decoration:none}#files a:hover{text-decoration:underline}
+h3{margin:16px 0 8px;font-size:14px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+#idea{display:none;background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--red);padding:10px 18px;border-radius:10px;font-weight:600;display:none;z-index:9}
+</style></head><body>
+<div id="side">
+  <h1>МОЯ <b>СТУДИЯ</b></h1><div class="sub">Shorts без кредитов · работает без интернета</div>
+  <div id="eps"></div>
+  <div class="btns"><button class="main" onclick="newEp()">＋ Новый ролик</button><button onclick="dupEp()">Копия этого ролика</button></div>
+</div>
+<div id="main">
+  <div class="row"><input id="title" placeholder="Название ролика" oninput="dirty()"></div>
+  <div class="row">
+    <label>ID (имя файла)</label><input id="eid" size="16" oninput="dirty()">
+    <label>Голос</label><select id="voice" onchange="dirty()">
+      <option value="quality">Нейро-голос, лучшее качество (медленно)</option>
+      <option value="fast">Нейро-голос, быстрый (чуть проще)</option>
+      <option value="piper">Простой голос (очень быстро, роботизированный)</option></select>
+    <button onclick="save()">💾 Сохранить</button>
+    <button onclick="delEp()" title="Удалить ролик">🗑</button>
+  </div>
+  <div id="idea">
+    <div class="row"><b>✨ Сценарий по идее (локальная нейросеть Ollama)</b><span class="hint" id="ollamaInfo"></span></div>
+    <div class="row"><input id="ideaText" style="flex:1" placeholder="Например: Гоша находит в подвале дверь, которой нет на плане"><select id="ollamaModel"></select><button class="main" id="ideaBtn" onclick="genStory()">Написать</button></div>
+  </div>
+  <div class="hint" style="margin-bottom:10px">Каждая карточка — одна фраза рассказчика и одна сцена. Слова в <b>*звёздочках*</b> будут жёлтыми и с акцентом камеры.
+    Галочка «продолжить» — фраза идёт в той же сцене без склейки. 👁 — посмотреть кадр.</div>
+  <div id="lines"></div>
+  <div class="row"><button onclick="addLine()">＋ Добавить фразу</button></div>
+</div>
+<div id="right">
+  <div id="prev">Нажмите 👁 у фразы,<br>чтобы увидеть кадр</div>
+  <h3>Сборка видео</h3>
+  <div class="row"><button class="main" id="buildBtn" onclick="build()" style="flex:1">🎬 Собрать видео</button></div>
+  <div class="row"><label><input type="checkbox" id="retts"> переозвучить все фразы заново</label></div>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="row" style="margin-top:6px"><span id="pstat" class="hint">Готово к работе</span></div>
+  <div id="log"></div>
+  <h3>Файлы ролика</h3><div id="files" class="hint">Пока нет</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+let OPT = {}, EP = null, FILE = null, changed = false;
+const FIELDS = [['scene','Сцена'],['hero','Гоша'],['mood','Эмоция'],['camera','Камера'],['fx','Эффект'],['extra','Кто ещё'],['variant','Вид Гоши']];
+const api = async (u, o) => { const r = await fetch(u, o); const ct = r.headers.get('content-type') || '';
+  if (!r.ok) throw new Error(ct.includes('json') ? (await r.json()).error : r.statusText);
+  return ct.includes('json') ? r.json() : r.blob(); };
+const post = (u, b) => api(u, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(b)});
+function toast(t){ const e=$('#toast'); e.textContent=t; e.style.display='block'; clearTimeout(e._t); e._t=setTimeout(()=>e.style.display='none',2600); }
+function dirty(){ changed = true; }
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function loadEps(sel){
+  const eps = await api('/api/episodes');
+  $('#eps').innerHTML = eps.map(e => `<div class="ep ${e.file===FILE?'on':''}" data-f="${esc(e.file)}">${esc(e.title)}
+    <small>${e.lines} фраз ${e.video?'· 🎬 есть видео':''} ${e.custom?'':'· готовые сцены'}</small></div>`).join('');
+  document.querySelectorAll('.ep').forEach(d => d.onclick = () => openEp(d.dataset.f));
+  if (sel) openEp(sel); else if (!FILE && eps.length) openEp((eps.find(e=>e.custom)||eps[0]).file);
+}
+async function openEp(f){
+  if (changed && FILE && !confirm('Есть несохранённые изменения. Перейти без сохранения?')) return;
+  EP = await api('/api/episode?f=' + encodeURIComponent(f)); FILE = f; changed = false;
+  document.querySelectorAll('.ep').forEach(d => d.classList.toggle('on', d.dataset.f === f));
+  $('#title').value = EP.title || ''; $('#eid').value = EP.id || '';
+  $('#voice').value = EP.engine === 'piper' ? 'piper' : (EP.qwen_model || 'quality');
+  renderLines(); loadFiles();
+}
+function sel(field, val){
+  const o = OPT[field] || []; let h = `<select data-k="${field}" title="${FIELDS.find(x=>x[0]===field)[1]}">`;
+  if (!o.some(x => x[0] === '')) h += `<option value="">${FIELDS.find(x=>x[0]===field)[1]}: —</option>`;
+  for (const [k, v] of o) h += `<option value="${k}" ${k===(val||'')?'selected':''}>${FIELDS.find(x=>x[0]===field)[1]}: ${esc(v)}</option>`;
+  return h + '</select>';
+}
+function renderLines(){
+  $('#lines').innerHTML = EP.lines.map((l, i) => {
+    const fixed = !!l.shot;
+    const opts = fixed ? `<span class="tag">готовая сцена: ${esc(l.shot)}</span>`
+      : FIELDS.map(([k]) => sel(k, l[k])).join('') +
+        (l.scene === 'black' ? `<input data-k="title" placeholder="Крупная надпись" value="${esc(l.title)}" size="14">` : '') +
+        (i > 0 ? `<label class="hint"><input type="checkbox" data-k="cont" ${l.cont?'checked':''}> продолжить сцену</label>` : '');
+    return `<div class="card" data-i="${i}"><div class="num">${i+1}</div>
+      <textarea data-k="text" rows="2">${esc(l.text)}</textarea>
+      <div class="opts">${opts}<label class="hint">пауза <input data-k="gap" type="number" step="0.1" min="0" max="3" value="${l.gap ?? 0.4}" style="width:58px"> с</label>
+      <div class="tools"><button data-a="prev" title="Посмотреть кадр">👁</button><button data-a="up">↑</button><button data-a="down">↓</button><button data-a="del" title="Удалить">✕</button></div></div></div>`;
+  }).join('');
+  document.querySelectorAll('.card').forEach(card => {
+    const i = +card.dataset.i;
+    card.querySelectorAll('[data-k]').forEach(inp => inp.onchange = inp.oninput = () => {
+      const k = inp.dataset.k, l = EP.lines[i];
+      const v = inp.type === 'checkbox' ? inp.checked : inp.type === 'number' ? parseFloat(inp.value) : inp.value;
+      if (v === '' || v === false || Number.isNaN(v)) delete l[k]; else l[k] = v;
+      dirty(); if (k === 'scene' && inp.tagName === 'SELECT') renderLines();
+    });
+    card.querySelectorAll('[data-a]').forEach(b => b.onclick = () => act(b.dataset.a, i));
+  });
+}
+function act(a, i){
+  const L = EP.lines;
+  if (a === 'del') { if (!confirm('Удалить фразу?')) return; L.splice(i, 1); }
+  if (a === 'up' && i > 0) [L[i-1], L[i]] = [L[i], L[i-1]];
+  if (a === 'down' && i < L.length - 1) [L[i+1], L[i]] = [L[i], L[i+1]];
+  if (a === 'prev') return previewLine(i);
+  dirty(); renderLines();
+}
+function addLine(){
+  const last = EP.lines.filter(l => !l.shot).slice(-1)[0] || {};
+  EP.lines.push({text: 'Новая фраза с *ключевым* словом.', scene: last.scene || 'lift', hero: 'stand', mood: 'worried', camera: 'push', gap: 0.4});
+  dirty(); renderLines(); $('#main').scrollTop = 1e9;
+}
+async function previewLine(i){
+  $('#prev').innerHTML = 'Рисую кадр…';
+  try { const b = await post('/api/preview', {episode: collect(), index: i});
+    $('#prev').innerHTML = `<img src="${URL.createObjectURL(b)}">`; }
+  catch (e) { $('#prev').textContent = 'Ошибка: ' + e.message; }
+}
+function collect(){
+  EP.title = $('#title').value.trim() || 'Без названия'; EP.id = $('#eid').value.trim();
+  const v = $('#voice').value;
+  if (v === 'piper') { EP.engine = 'piper'; delete EP.qwen_model; } else { EP.engine = 'qwen'; EP.qwen_model = v; EP.narrator = EP.narrator || 'narrator_ref'; }
+  return EP;
+}
+async function save(){
+  collect();
+  if (!/^[\w-]+$/.test(EP.id)) return toast('ID: только латиница, цифры, _ и -');
+  const f = FILE && FILE.replace(/\.json$/, '') === EP.id ? FILE : EP.id + '.json';
+  try { const r = await post('/api/episode?f=' + encodeURIComponent(f), EP); FILE = r.file; changed = false; toast('Сохранено'); loadEps(); return true; }
+  catch (e) { toast(e.message); return false; }
+}
+function newId(){ const d = new Date(); return 'ep_' + d.toISOString().slice(2,10).replace(/-/g,'') + '_' + d.getHours() + d.getMinutes(); }
+async function newEp(){
+  if (changed && !confirm('Есть несохранённые изменения. Создать новый без сохранения?')) return;
+  EP = {id: newId(), title: 'Новый ролик', engine: 'qwen', qwen_model: 'quality', narrator: 'narrator_ref', lines: [
+    {text: 'Ночью Гоша услышал *странный звук*.', scene: 'booth', hero: 'sit', mood: 'worried', camera: 'push', gap: 0.4},
+    {text: 'Подпишись, чтобы узнать, *что было дальше*.', scene: 'black', hero: 'none', title: 'ПОДПИШИСЬ', gap: 0.4}]};
+  FILE = null; changed = true; $('#title').value = EP.title; $('#eid').value = EP.id; $('#voice').value = 'quality';
+  document.querySelectorAll('.ep').forEach(d => d.classList.remove('on')); renderLines(); loadFiles(); $('#title').focus();
+}
+async function dupEp(){
+  if (!EP) return; collect(); EP = JSON.parse(JSON.stringify(EP)); EP.id = newId(); EP.title += ' (копия)';
+  FILE = null; changed = true; $('#title').value = EP.title; $('#eid').value = EP.id; toast('Копия создана — не забудьте сохранить');
+}
+async function delEp(){
+  if (!FILE || !confirm('Удалить ролик «' + EP.title + '»? Готовые видео в папке output останутся.')) return;
+  await post('/api/delete?f=' + encodeURIComponent(FILE), {}); FILE = null; EP = null; changed = false; loadEps();
+}
+async function build(){
+  if (!(await save())) return;
+  try { await post('/api/build', {file: FILE, retts: $('#retts').checked}); poll(); }
+  catch (e) { toast(e.message); }
+}
+const STAGES = {tts: 'Озвучка (самый долгий этап)…', render: 'Рисую анимацию…', audio: 'Музыка и звуки…', mux: 'Сведение и монтаж…', done: 'Готово!'};
+let pollT = null;
+async function poll(){
+  clearTimeout(pollT);
+  const j = await api('/api/job');
+  $('#pbar').style.width = j.pct + '%';
+  const el = j.started ? Math.round(Date.now()/1000 - j.started) : 0;
+  const mm = `${Math.floor(el/60)}:${String(el%60).padStart(2,'0')}`;
+  $('#pstat').textContent = j.error ? '❌ ' + j.error : j.running ? `${STAGES[j.stage] || j.stage} ${Math.round(j.pct)}% · ${mm}` : (j.stage === 'done' ? `✅ Готово за ${mm}` : 'Готово к работе');
+  $('#buildBtn').disabled = j.running;
+  const lg = $('#log'); lg.textContent = j.log.join('\n'); lg.scrollTop = 1e9;
+  if (j.running) pollT = setTimeout(poll, 1500);
+  else if (j.result) { loadFiles(); loadEps(); }
+}
+function fmt(n){ return n > 1e6 ? (n/1e6).toFixed(1) + ' МБ' : Math.round(n/1e3) + ' КБ'; }
+async function loadFiles(){
+  if (!EP || !EP.id) return;
+  const fs = await api('/api/outputs?id=' + encodeURIComponent(EP.id));
+  const names = {'.mp4':'🎬 Видео', '.srt':'💬 Субтитры', '_voice.wav':'🎙 Голос', '_music.wav':'🎵 Музыка', '_sfx.wav':'🔊 Звуки', '_timeline.json':'⏱ Таймлайн'};
+  $('#files').innerHTML = fs.length ? fs.map(f => { const k = Object.keys(names).find(s => f.name.endsWith(s));
+      return `<a href="${f.url}?dl=1">${k ? names[k] : '📄'} — ${esc(f.name)} (${fmt(f.size)})</a>`; }).join('') +
+      `<button style="margin-top:6px" onclick="api('/api/open_folder?id='+encodeURIComponent(EP.id))">📂 Открыть папку</button>` : 'Пока нет — нажмите «Собрать видео»';
+  const v = fs.find(f => f.name === EP.id + '.mp4');
+  if (v) $('#prev').innerHTML = `<video src="${v.url}?t=${Date.now()}" controls playsinline></video>`;
+  else $('#prev').innerHTML = 'Нажмите 👁 у фразы,<br>чтобы увидеть кадр';
+}
+async function genStory(){
+  const idea = $('#ideaText').value.trim(); if (!idea) return toast('Напишите идею');
+  if (EP.lines.length > 2 && !confirm('Заменить текущие фразы новым сценарием?')) return;
+  $('#ideaBtn').disabled = true; $('#ideaBtn').textContent = 'Пишу… (1–3 мин)';
+  try { const r = await post('/api/story', {idea, model: $('#ollamaModel').value});
+    if (!r.lines.length) throw new Error('модель не дала фраз, попробуйте ещё раз');
+    EP.lines = r.lines; $('#title').value = r.title; dirty(); renderLines(); toast('Сценарий готов — проверьте и поправьте');
+  } catch (e) { toast('Ошибка: ' + e.message); }
+  $('#ideaBtn').disabled = false; $('#ideaBtn').textContent = 'Написать';
+}
+window.onbeforeunload = () => changed ? true : undefined;
+(async () => {
+  OPT = await api('/api/options'); await loadEps(); poll();
+  const o = await api('/api/ollama');
+  if (o.ok && o.models.length) { $('#idea').style.display = 'block';
+    $('#ollamaModel').innerHTML = o.models.map(m => `<option>${esc(m)}</option>`).join('');
+    $('#ollamaInfo').textContent = '— пишет черновик, вы правите'; }
+})();
+</script></body></html>

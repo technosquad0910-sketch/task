@@ -1,0 +1,17 @@
+{
+  "id": "demo_constructor",
+  "title": "Пробный ролик из конструктора",
+  "engine": "qwen",
+  "narrator": "narrator_ref",
+  "lead_in": 0.4,
+  "tail": 2.6,
+  "lines": [
+    {"text": "Ночью в подъезде *погас свет*.", "scene": "stairwell", "hero": "stand", "mood": "worried", "camera": "push", "fx": "flash", "gap": 0.4},
+    {"text": "Я спустился к лифту, а табло показывало *минус семь*.", "scene": "lift", "hero": "stand", "mood": "scared", "camera": "shake", "fx": "redalert", "gap": 0.4},
+    {"text": "На мониторе в будке кто-то *помахал мне рукой*.", "scene": "cctv", "hero": "none", "mood": "calm", "camera": "push", "fx": "glitch", "gap": 0.4},
+    {"text": "Я обернулся. За спиной стоял *второй я*.", "scene": "corridor", "hero": "back", "mood": "shocked", "camera": "push", "fx": "none", "extra": "double", "gap": 0.4},
+    {"text": "На кухне меня ждали *гости*.", "scene": "kitchen", "hero": "none", "camera": "pan", "extra": "guards", "gap": 0.4},
+    {"text": "Старик сказал: *ты опоздал*.", "scene": "kitchen", "hero": "closeup", "mood": "talk", "variant": "old", "camera": "static", "fx": "blackout", "gap": 0.6},
+    {"text": "Подпишись, чтобы узнать, *что было дальше*.", "scene": "black", "hero": "stand", "mood": "worried", "camera": "pull", "title": "Пробный ролик", "gap": 0}
+  ]
+}

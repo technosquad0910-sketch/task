@@ -2,7 +2,7 @@
 # Установка зависимостей студии (один раз на новую машину/сессию)
 set -e
 cd "$(dirname "$0")"
-pip install -q piper-tts faster-whisper scipy numpy
+pip install -q -r requirements.txt && python3 -m playwright install chromium
 mkdir -p assets/voices assets/fonts
 V=ru_RU-dmitri-medium
 [ -f assets/voices/$V.onnx ] || {

@@ -101,7 +101,10 @@ def music(total, shots, cut_silence):
            'hookbus': .8, 'stop': .45, 'arrive': .6, 'inside': .65, 'mirror': .85, 'turn': .9, 'mirror2': 1.0, 'driver': .9, 'home': .95, 'morning': .4, 'twist': 1.0, 'cta2': .7,
            'hook': .8, 'booth': .45, 'monitor': .65, 'walk': .7, 'elevator': 1.0, 'corridor': .9, 'double': 1.0, 'wake': .4, 'final': .9, 'cta': .7}
     inten = np.zeros(len(t))
-    for s in shots: inten[int(s['start'] * SR):int(s['end'] * SR)] = lvl.get(s['id'], .6)
+    MOOD_LVL = {'calm': .45, 'worried': .6, 'scared': .9, 'shocked': 1.0, 'happy': .4, 'talk': .6, 'creepy': 1.0}
+    for s in shots:
+        v = MOOD_LVL.get(s['spec'].get('mood', 'calm'), .6) if 'spec' in s else lvl.get(s['id'], .6)
+        inten[int(s['start'] * SR):int(s['end'] * SR)] = v
     inten = lp(inten, 0.6, 1)
     # дрон: Am — A1, E2, C3 + расстроенные голоса
     drone = np.zeros(len(t))
@@ -271,9 +274,46 @@ def cues_ep03(put, bed, wt, S):
 
 CUES['ep03_guests'] = cues_ep03
 
+# ---------- универсальная партитура для роликов из конструктора ----------
+AMB = {'lift': 'hum', 'cabin': 'rumble', 'corridor': 'hum', 'booth': 'rain', 'cctv': 'static', 'street': 'rain', 'busstop': 'rain',
+       'busfront': 'rain', 'bus': 'bus', 'mirror': 'bus', 'kitchen': 'room', 'stairwell': 'room', 'darkdoor': 'drone', 'black': None}
+def amb_drone(d):
+    t = T(d); return lp(noise(d), 80) * 2.5 * 0.1 + np.sin(2 * np.pi * 41 * t) * 0.04
+def cues_generic(put, bed, wt, TL):
+    shots = TL['shots']; lines = TL['lines']
+    makers = {'hum': lambda d: amb_hum(d), 'rumble': lambda d: amb_rumble(d), 'rain': amb_rain, 'static': amb_static,
+              'bus': lambda d: amb_engine(d) + bp(noise(d), 100, 400) * 0.04, 'room': lambda d: lp(noise(d), 300) * 0.03 + amb_hum(d, 50) * 0.3, 'drone': amb_drone}
+    cut = (0, 0)
+    for k, s in enumerate(shots):
+        sp = s.get('spec', {}); a, b = s['start'], s['end']; kind = AMB.get(sp.get('scene'))
+        if kind: bed(makers[kind](b - a), a, b, 1.0, fade=0.15)
+        if sp.get('scene') in ('booth', 'kitchen', 'stairwell'):
+            for tt in np.arange(a + 0.5, b, 1.0): put(s_tick(), tt, 0.5)
+        if k > 0: put(s_whoosh(0.35), a - 0.12, 0.45)
+        mood = sp.get('mood'); fx = sp.get('fx', 'none')
+        if mood in ('scared', 'shocked', 'creepy'):
+            for tt in np.arange(a + 0.4, b - 0.3, 0.95): put(s_heart(), tt, 0.45)
+        if sp.get('hero') == 'walk':
+            tt = a + 0.1
+            while tt < b - 0.2: put(s_step(), tt, 0.8); tt += np.pi / 7
+        if fx == 'glitch': put(s_glitch(), a + 0.1, 0.8)
+        if fx == 'redalert': bed(s_alarm(b - a), a, b, 0.8)
+        if fx == 'blackout': put(s_impact(3.0, 34), b - 0.3, 1.1); cut = (b - 0.3, b + 0.3)
+        # удар на первом ключевом слове каждой реплики этого шота
+        for ln in lines:
+            if not (a <= ln['start'] < b): continue
+            hl = [w for w in ln['words'] if w['hl']]
+            if hl:
+                g = 0.9 if fx in ('flash', 'redalert') else 0.5
+                put(s_impact(1.8, 48), hl[0]['start'] - 0.05, g)
+                if fx == 'flash': put(s_ding(), hl[0]['start'], 0.35)
+    put(s_heart(), shots[-1]['start'] + 0.8, 0.5)
+    return cut
+
+
 def main(ep_id):
     d = os.path.join(ROOT, 'build', ep_id)
-    TL = json.load(open(os.path.join(d, 'timeline.json')))
+    TL = json.load(open(os.path.join(d, 'timeline.json'), encoding="utf-8"))
     total = TL['duration']; N = int(total * SR) + SR
     sfx = np.zeros(N)
     def put(x, at, g=1.0):
@@ -288,7 +328,8 @@ def main(ep_id):
                 if w['start'] >= frm and re.sub(r'[^а-яёa-z0-9]', '', w['w'].lower()).startswith(sub): return w[which]
         return frm
     S = {s['id']: s for s in TL['shots']}
-    cut_silence = CUES[TL['id']](put, bed, wt, S)
+    fn = CUES.get(TL['id'])
+    cut_silence = fn(put, bed, wt, S) if fn else cues_generic(put, bed, wt, TL)
 
     voice = read_wav(os.path.join(d, 'voice.wav')); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
     mus = music(N / SR, TL['shots'], cut_silence)

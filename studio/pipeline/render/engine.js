@@ -1033,7 +1033,7 @@ window.STUDIO = {
     let k = shots.findIndex(s => t >= s.start && t < s.end); if (k < 0) k = shots.length - 1;
     const sh = shots[k];
     const lt = t - sh.start, d = sh.end - sh.start;
-    c.save(); SHOTS[sh.id](c, lt, d, { shotStart: sh.start, global: t }); c.restore();
+    c.save(); const T_ = { shotStart: sh.start, global: t }; if (SHOTS[sh.id]) SHOTS[sh.id](c, lt, d, T_); else GENERIC(c, lt, d, T_, sh.spec); c.restore();
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     // переходы: короткое затемнение на стыках (кроме резких склеек)
     const edge = Math.min(lt, d - lt);

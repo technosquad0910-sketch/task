@@ -1,0 +1,483 @@
+{
+ "id": "demo_constructor",
+ "title": "Пробный ролик из конструктора",
+ "duration": 27.422,
+ "hard_cuts": [
+  "walk",
+  "double",
+  "cta"
+ ],
+ "shots": [
+  {
+   "id": "g0",
+   "start": 0.0,
+   "spec": {
+    "scene": "stairwell",
+    "hero": "stand",
+    "mood": "worried",
+    "camera": "push",
+    "fx": "flash"
+   },
+   "end": 3.216
+  },
+  {
+   "id": "g1",
+   "start": 3.216,
+   "spec": {
+    "scene": "lift",
+    "hero": "stand",
+    "mood": "scared",
+    "camera": "shake",
+    "fx": "redalert"
+   },
+   "end": 7.765
+  },
+  {
+   "id": "g2",
+   "start": 7.765,
+   "spec": {
+    "scene": "cctv",
+    "hero": "none",
+    "mood": "calm",
+    "camera": "push",
+    "fx": "glitch"
+   },
+   "end": 12.246
+  },
+  {
+   "id": "g3",
+   "start": 12.246,
+   "spec": {
+    "scene": "corridor",
+    "hero": "back",
+    "mood": "shocked",
+    "camera": "push",
+    "fx": "none",
+    "extra": "double"
+   },
+   "end": 16.123
+  },
+  {
+   "id": "g4",
+   "start": 16.123,
+   "spec": {
+    "scene": "kitchen",
+    "hero": "none",
+    "camera": "pan",
+    "extra": "guards"
+   },
+   "end": 18.441
+  },
+  {
+   "id": "g5",
+   "start": 18.441,
+   "spec": {
+    "scene": "kitchen",
+    "hero": "closeup",
+    "mood": "talk",
+    "camera": "static",
+    "fx": "blackout",
+    "variant": "old"
+   },
+   "end": 21.782
+  },
+  {
+   "id": "g6",
+   "start": 21.782,
+   "spec": {
+    "scene": "black",
+    "hero": "stand",
+    "mood": "worried",
+    "camera": "pull",
+    "title": "Пробный ролик"
+   },
+   "end": 27.422
+  }
+ ],
+ "lines": [
+  {
+   "shot": "g0",
+   "text": "Ночью в подъезде погас свет.",
+   "start": 0.4,
+   "end": 2.966,
+   "words": [
+    {
+     "w": "Ночью",
+     "hl": false,
+     "start": 0.4,
+     "end": 1.02
+    },
+    {
+     "w": "в",
+     "hl": false,
+     "start": 1.02,
+     "end": 1.14
+    },
+    {
+     "w": "подъезде",
+     "hl": false,
+     "start": 1.14,
+     "end": 1.84
+    },
+    {
+     "w": "погас",
+     "hl": true,
+     "start": 1.84,
+     "end": 2.34
+    },
+    {
+     "w": "свет.",
+     "hl": true,
+     "start": 2.34,
+     "end": 2.68
+    }
+   ],
+   "asr": "Ночью в подъезде погас свет.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "stairwell",
+    "hero": "stand",
+    "mood": "worried",
+    "camera": "push",
+    "fx": "flash"
+   }
+  },
+  {
+   "shot": "g1",
+   "text": "Я спустился к лифту, а табло показывало минус семь.",
+   "start": 3.366,
+   "end": 7.515,
+   "words": [
+    {
+     "w": "Я",
+     "hl": false,
+     "start": 3.366,
+     "end": 3.586
+    },
+    {
+     "w": "спустился",
+     "hl": false,
+     "start": 3.586,
+     "end": 4.206
+    },
+    {
+     "w": "к",
+     "hl": false,
+     "start": 4.206,
+     "end": 4.406
+    },
+    {
+     "w": "лифту,",
+     "hl": false,
+     "start": 4.406,
+     "end": 4.906
+    },
+    {
+     "w": "а",
+     "hl": false,
+     "start": 5.306,
+     "end": 5.426
+    },
+    {
+     "w": "табло",
+     "hl": false,
+     "start": 5.426,
+     "end": 5.786
+    },
+    {
+     "w": "показывало",
+     "hl": false,
+     "start": 5.786,
+     "end": 6.486
+    },
+    {
+     "w": "минус",
+     "hl": true,
+     "start": 6.486,
+     "end": 6.926
+    },
+    {
+     "w": "семь.",
+     "hl": true,
+     "start": 6.926,
+     "end": 7.246
+    }
+   ],
+   "asr": "Я спустился к лифту, а табло показывало минус семь.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "lift",
+    "hero": "stand",
+    "mood": "scared",
+    "camera": "shake",
+    "fx": "redalert"
+   }
+  },
+  {
+   "shot": "g2",
+   "text": "На мониторе в будке кто-то помахал мне рукой.",
+   "start": 7.915,
+   "end": 11.996,
+   "words": [
+    {
+     "w": "На",
+     "hl": false,
+     "start": 7.915,
+     "end": 8.075
+    },
+    {
+     "w": "мониторе",
+     "hl": false,
+     "start": 8.075,
+     "end": 8.595
+    },
+    {
+     "w": "в",
+     "hl": false,
+     "start": 8.595,
+     "end": 8.695
+    },
+    {
+     "w": "будке",
+     "hl": false,
+     "start": 8.695,
+     "end": 9.075
+    },
+    {
+     "w": "кто-то",
+     "hl": false,
+     "start": 9.075,
+     "end": 10.295
+    },
+    {
+     "w": "помахал",
+     "hl": true,
+     "start": 10.295,
+     "end": 11.195
+    },
+    {
+     "w": "мне",
+     "hl": true,
+     "start": 11.195,
+     "end": 11.395
+    },
+    {
+     "w": "рукой.",
+     "hl": true,
+     "start": 11.395,
+     "end": 11.915
+    }
+   ],
+   "asr": "На мониторе в будке кто -то помахал мне рукой.",
+   "asr_match": 0.824,
+   "spec": {
+    "scene": "cctv",
+    "hero": "none",
+    "mood": "calm",
+    "camera": "push",
+    "fx": "glitch"
+   }
+  },
+  {
+   "shot": "g3",
+   "text": "Я обернулся. За спиной стоял второй я.",
+   "start": 12.396,
+   "end": 15.873,
+   "words": [
+    {
+     "w": "Я",
+     "hl": false,
+     "start": 12.396,
+     "end": 12.616
+    },
+    {
+     "w": "обернулся.",
+     "hl": false,
+     "start": 12.616,
+     "end": 13.436
+    },
+    {
+     "w": "За",
+     "hl": false,
+     "start": 14.036,
+     "end": 14.136
+    },
+    {
+     "w": "спиной",
+     "hl": false,
+     "start": 14.136,
+     "end": 14.616
+    },
+    {
+     "w": "стоял",
+     "hl": false,
+     "start": 14.616,
+     "end": 15.116
+    },
+    {
+     "w": "второй",
+     "hl": true,
+     "start": 15.116,
+     "end": 15.356
+    },
+    {
+     "w": "я.",
+     "hl": true,
+     "start": 15.356,
+     "end": 15.716
+    }
+   ],
+   "asr": "Я обернулся. За спиной стоял второй я.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "corridor",
+    "hero": "back",
+    "mood": "shocked",
+    "camera": "push",
+    "fx": "none",
+    "extra": "double"
+   }
+  },
+  {
+   "shot": "g4",
+   "text": "На кухне меня ждали гости.",
+   "start": 16.273,
+   "end": 18.191,
+   "words": [
+    {
+     "w": "На",
+     "hl": false,
+     "start": 16.273,
+     "end": 16.433
+    },
+    {
+     "w": "кухне",
+     "hl": false,
+     "start": 16.433,
+     "end": 16.953
+    },
+    {
+     "w": "меня",
+     "hl": false,
+     "start": 16.953,
+     "end": 17.173
+    },
+    {
+     "w": "ждали",
+     "hl": false,
+     "start": 17.173,
+     "end": 17.633
+    },
+    {
+     "w": "гости.",
+     "hl": true,
+     "start": 17.633,
+     "end": 18.073
+    }
+   ],
+   "asr": "На кухне меня ждали гости.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "kitchen",
+    "hero": "none",
+    "camera": "pan",
+    "extra": "guards"
+   }
+  },
+  {
+   "shot": "g5",
+   "text": "Старик сказал: ты опоздал.",
+   "start": 18.591,
+   "end": 21.332,
+   "words": [
+    {
+     "w": "Старик",
+     "hl": false,
+     "start": 18.591,
+     "end": 18.971
+    },
+    {
+     "w": "сказал:",
+     "hl": false,
+     "start": 18.971,
+     "end": 19.311
+    },
+    {
+     "w": "ты",
+     "hl": true,
+     "start": 19.991,
+     "end": 20.371
+    },
+    {
+     "w": "опоздал.",
+     "hl": true,
+     "start": 20.371,
+     "end": 21.271
+    }
+   ],
+   "asr": "Старик сказал, ты опоздал.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "kitchen",
+    "hero": "closeup",
+    "mood": "talk",
+    "camera": "static",
+    "fx": "blackout",
+    "variant": "old"
+   }
+  },
+  {
+   "shot": "g6",
+   "text": "Подпишись, чтобы узнать, что было дальше.",
+   "start": 21.932,
+   "end": 24.822,
+   "words": [
+    {
+     "w": "Подпишись,",
+     "hl": false,
+     "start": 21.932,
+     "end": 22.652
+    },
+    {
+     "w": "чтобы",
+     "hl": false,
+     "start": 22.872,
+     "end": 23.112
+    },
+    {
+     "w": "узнать,",
+     "hl": false,
+     "start": 23.112,
+     "end": 23.832
+    },
+    {
+     "w": "что",
+     "hl": true,
+     "start": 23.832,
+     "end": 24.052
+    },
+    {
+     "w": "было",
+     "hl": true,
+     "start": 24.052,
+     "end": 24.272
+    },
+    {
+     "w": "дальше.",
+     "hl": true,
+     "start": 24.272,
+     "end": 24.552
+    }
+   ],
+   "asr": "Подпишись, чтобы узнать, что было дальше.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "black",
+    "hero": "stand",
+    "mood": "worried",
+    "camera": "pull",
+    "title": "Пробный ролик"
+   }
+  }
+ ]
+}
