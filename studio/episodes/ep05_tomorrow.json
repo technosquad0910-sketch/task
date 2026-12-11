@@ -1,0 +1,22 @@
+{
+ "id": "ep05_tomorrow",
+ "title": "Запись из завтрашнего дня",
+ "engine": "qwen",
+ "narrator": "narrator_ref",
+ "lines": [
+  {"text": "Под утро на пульте *включилась запись*.", "scene": "booth", "hero": "sit", "mood": "worried", "camera": "push", "fx": "flash", "gap": 0.35},
+  {"text": "Дата на экране: *завтра*.", "scene": "cctv", "hero": "none", "mood": "calm", "camera": "push", "fx": "glitch", "gap": 0.4},
+  {"text": "На записи я шёл по красному коридору.", "scene": "corridor", "hero": "walk", "mood": "worried", "camera": "pan", "gap": 0.35},
+  {"text": "Я там *никогда* не был.", "scene": "corridor", "hero": "stand", "mood": "scared", "camera": "push", "gap": 0.4, "cont": true},
+  {"text": "Коридор вёл к лифту, которого *нет на плане*.", "scene": "lift", "hero": "stand", "mood": "worried", "camera": "push", "gap": 0.4},
+  {"text": "Двери открылись. В кабине стоял *я*.", "scene": "cabin", "hero": "stand", "mood": "shocked", "camera": "push", "extra": "double", "fx": "redalert", "gap": 0.45},
+  {"text": "Он смотрел в камеру и *считал на пальцах*.", "scene": "cabin", "hero": "closeup", "mood": "creepy", "camera": "push", "gap": 0.4},
+  {"text": "Три. Два. *Один*.", "scene": "cabin", "hero": "closeup", "mood": "shocked", "camera": "shake", "fx": "flash", "gap": 0.5, "cont": true},
+  {"text": "Запись оборвалась. И свет в будке *погас*.", "scene": "booth", "hero": "stand", "mood": "scared", "camera": "push", "fx": "blackout", "gap": 0.5},
+  {"text": "Кто-то *тихо* позвал меня по имени.", "scene": "corridor", "hero": "back", "mood": "scared", "camera": "push", "fx": "glitch", "gap": 0.4},
+  {"text": "Я не ответил. Я нажал *стоп*.", "scene": "booth", "hero": "closeup", "mood": "shocked", "camera": "shake", "gap": 0.4},
+  {"text": "Но лифт уже *гудел* за стеной.", "scene": "lift", "hero": "stand", "mood": "scared", "camera": "shake", "fx": "redalert", "gap": 0.5},
+  {"text": "Теперь я знаю: завтра начинается *сегодня*.", "scene": "booth", "hero": "sit", "mood": "calm", "camera": "pull", "fx": "blackout", "gap": 0.6},
+  {"text": "Подпишись, чтобы узнать, *что за дверью лифта*.", "scene": "black", "hero": "none", "title": "ПОДПИШИСЬ", "gap": 0.4}
+ ]
+}
