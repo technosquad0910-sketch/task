@@ -1,0 +1,895 @@
+{
+ "id": "ep05_tomorrow",
+ "title": "Запись из завтрашнего дня",
+ "duration": 47.588,
+ "hard_cuts": [
+  "walk",
+  "double",
+  "cta"
+ ],
+ "shots": [
+  {
+   "id": "g0",
+   "start": 0.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "sit",
+    "mood": "worried",
+    "camera": "push",
+    "fx": "flash"
+   },
+   "end": 2.83
+  },
+  {
+   "id": "g1",
+   "start": 2.83,
+   "spec": {
+    "scene": "cctv",
+    "hero": "none",
+    "mood": "calm",
+    "camera": "push",
+    "fx": "glitch"
+   },
+   "end": 5.171
+  },
+  {
+   "id": "g2",
+   "start": 5.171,
+   "spec": {
+    "scene": "corridor",
+    "hero": "walk",
+    "mood": "worried",
+    "camera": "pan"
+   },
+   "end": 9.988
+  },
+  {
+   "id": "g3",
+   "start": 9.988,
+   "spec": {
+    "scene": "lift",
+    "hero": "stand",
+    "mood": "worried",
+    "camera": "push"
+   },
+   "end": 13.031
+  },
+  {
+   "id": "g4",
+   "start": 13.031,
+   "spec": {
+    "scene": "cabin",
+    "hero": "stand",
+    "mood": "shocked",
+    "camera": "push",
+    "fx": "redalert",
+    "extra": "double"
+   },
+   "end": 17.334
+  },
+  {
+   "id": "g5",
+   "start": 17.334,
+   "spec": {
+    "scene": "cabin",
+    "hero": "closeup",
+    "mood": "creepy",
+    "camera": "push"
+   },
+   "end": 24.099
+  },
+  {
+   "id": "g6",
+   "start": 24.099,
+   "spec": {
+    "scene": "booth",
+    "hero": "stand",
+    "mood": "scared",
+    "camera": "push",
+    "fx": "blackout"
+   },
+   "end": 28.488
+  },
+  {
+   "id": "g7",
+   "start": 28.488,
+   "spec": {
+    "scene": "corridor",
+    "hero": "back",
+    "mood": "scared",
+    "camera": "push",
+    "fx": "glitch"
+   },
+   "end": 31.124
+  },
+  {
+   "id": "g8",
+   "start": 31.124,
+   "spec": {
+    "scene": "booth",
+    "hero": "closeup",
+    "mood": "shocked",
+    "camera": "shake"
+   },
+   "end": 34.679
+  },
+  {
+   "id": "g9",
+   "start": 34.679,
+   "spec": {
+    "scene": "lift",
+    "hero": "stand",
+    "mood": "scared",
+    "camera": "shake",
+    "fx": "redalert"
+   },
+   "end": 37.393
+  },
+  {
+   "id": "g10",
+   "start": 37.393,
+   "spec": {
+    "scene": "booth",
+    "hero": "sit",
+    "mood": "calm",
+    "camera": "pull",
+    "fx": "blackout"
+   },
+   "end": 41.603
+  },
+  {
+   "id": "g11",
+   "start": 41.603,
+   "spec": {
+    "scene": "black",
+    "hero": "none",
+    "title": "ПОДПИШИСЬ"
+   },
+   "end": 47.588
+  }
+ ],
+ "lines": [
+  {
+   "shot": "g0",
+   "text": "Под утро на пульте включилась запись.",
+   "start": 0.4,
+   "end": 2.63,
+   "words": [
+    {
+     "w": "Под",
+     "hl": false,
+     "start": 0.4,
+     "end": 0.58
+    },
+    {
+     "w": "утро",
+     "hl": false,
+     "start": 0.58,
+     "end": 0.9
+    },
+    {
+     "w": "на",
+     "hl": false,
+     "start": 0.9,
+     "end": 1.0
+    },
+    {
+     "w": "пульте",
+     "hl": false,
+     "start": 1.0,
+     "end": 1.4
+    },
+    {
+     "w": "включилась",
+     "hl": true,
+     "start": 1.4,
+     "end": 2.02
+    },
+    {
+     "w": "запись.",
+     "hl": true,
+     "start": 2.02,
+     "end": 2.52
+    }
+   ],
+   "asr": "Под утро на пульте включилась запись.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "sit",
+    "mood": "worried",
+    "camera": "push",
+    "fx": "flash"
+   }
+  },
+  {
+   "shot": "g1",
+   "text": "Дата на экране: завтра.",
+   "start": 2.98,
+   "end": 4.921,
+   "words": [
+    {
+     "w": "Дата",
+     "hl": false,
+     "start": 2.98,
+     "end": 3.3
+    },
+    {
+     "w": "на",
+     "hl": false,
+     "start": 3.3,
+     "end": 3.46
+    },
+    {
+     "w": "экране:",
+     "hl": false,
+     "start": 3.46,
+     "end": 4.04
+    },
+    {
+     "w": "завтра.",
+     "hl": true,
+     "start": 4.26,
+     "end": 4.78
+    }
+   ],
+   "asr": "Дата на экране. Завтра.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "cctv",
+    "hero": "none",
+    "mood": "calm",
+    "camera": "push",
+    "fx": "glitch"
+   }
+  },
+  {
+   "shot": "g2",
+   "text": "На записи я шёл по красному коридору.",
+   "start": 5.321,
+   "end": 7.812,
+   "words": [
+    {
+     "w": "На",
+     "hl": false,
+     "start": 5.321,
+     "end": 5.481
+    },
+    {
+     "w": "записи",
+     "hl": false,
+     "start": 5.481,
+     "end": 6.061
+    },
+    {
+     "w": "я",
+     "hl": false,
+     "start": 6.061,
+     "end": 6.221
+    },
+    {
+     "w": "шёл",
+     "hl": false,
+     "start": 6.221,
+     "end": 6.521
+    },
+    {
+     "w": "по",
+     "hl": false,
+     "start": 6.521,
+     "end": 6.681
+    },
+    {
+     "w": "красному",
+     "hl": false,
+     "start": 6.681,
+     "end": 7.201
+    },
+    {
+     "w": "коридору.",
+     "hl": false,
+     "start": 7.201,
+     "end": 7.781
+    }
+   ],
+   "asr": "На записи я шёл по красному коридору.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "corridor",
+    "hero": "walk",
+    "mood": "worried",
+    "camera": "pan"
+   }
+  },
+  {
+   "shot": "g2",
+   "text": "Я там никогда не был.",
+   "start": 8.162,
+   "end": 9.738,
+   "words": [
+    {
+     "w": "Я",
+     "hl": false,
+     "start": 8.162,
+     "end": 8.422
+    },
+    {
+     "w": "там",
+     "hl": false,
+     "start": 8.422,
+     "end": 8.622
+    },
+    {
+     "w": "никогда",
+     "hl": true,
+     "start": 8.622,
+     "end": 8.982
+    },
+    {
+     "w": "не",
+     "hl": false,
+     "start": 8.982,
+     "end": 9.382
+    },
+    {
+     "w": "был.",
+     "hl": false,
+     "start": 9.382,
+     "end": 9.602
+    }
+   ],
+   "asr": "Я там никогда не был.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "corridor",
+    "hero": "stand",
+    "mood": "scared",
+    "camera": "push"
+   }
+  },
+  {
+   "shot": "g3",
+   "text": "Коридор вёл к лифту, которого нет на плане.",
+   "start": 10.138,
+   "end": 12.781,
+   "words": [
+    {
+     "w": "Коридор",
+     "hl": false,
+     "start": 10.138,
+     "end": 10.538
+    },
+    {
+     "w": "вёл",
+     "hl": false,
+     "start": 10.538,
+     "end": 10.778
+    },
+    {
+     "w": "к",
+     "hl": false,
+     "start": 10.778,
+     "end": 10.938
+    },
+    {
+     "w": "лифту,",
+     "hl": false,
+     "start": 10.938,
+     "end": 11.298
+    },
+    {
+     "w": "которого",
+     "hl": false,
+     "start": 11.298,
+     "end": 11.618
+    },
+    {
+     "w": "нет",
+     "hl": true,
+     "start": 11.618,
+     "end": 11.998
+    },
+    {
+     "w": "на",
+     "hl": true,
+     "start": 11.998,
+     "end": 12.278
+    },
+    {
+     "w": "плане.",
+     "hl": true,
+     "start": 12.278,
+     "end": 12.758
+    }
+   ],
+   "asr": "Коридор вёл к лифту, которого нет на плане.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "lift",
+    "hero": "stand",
+    "mood": "worried",
+    "camera": "push"
+   }
+  },
+  {
+   "shot": "g4",
+   "text": "Двери открылись. В кабине стоял я.",
+   "start": 13.181,
+   "end": 17.034,
+   "words": [
+    {
+     "w": "Двери",
+     "hl": false,
+     "start": 13.181,
+     "end": 13.741
+    },
+    {
+     "w": "открылись.",
+     "hl": false,
+     "start": 13.741,
+     "end": 14.481
+    },
+    {
+     "w": "В",
+     "hl": false,
+     "start": 14.961,
+     "end": 15.221
+    },
+    {
+     "w": "кабине",
+     "hl": false,
+     "start": 15.221,
+     "end": 15.721
+    },
+    {
+     "w": "стоял",
+     "hl": false,
+     "start": 15.721,
+     "end": 16.401
+    },
+    {
+     "w": "я.",
+     "hl": true,
+     "start": 16.401,
+     "end": 16.601
+    }
+   ],
+   "asr": "Двери открылись. В кабине стоял я.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "cabin",
+    "hero": "stand",
+    "mood": "shocked",
+    "camera": "push",
+    "fx": "redalert",
+    "extra": "double"
+   }
+  },
+  {
+   "shot": "g5",
+   "text": "Он смотрел в камеру и считал на пальцах.",
+   "start": 17.484,
+   "end": 20.487,
+   "words": [
+    {
+     "w": "Он",
+     "hl": false,
+     "start": 17.484,
+     "end": 17.664
+    },
+    {
+     "w": "смотрел",
+     "hl": false,
+     "start": 17.664,
+     "end": 18.164
+    },
+    {
+     "w": "в",
+     "hl": false,
+     "start": 18.164,
+     "end": 18.264
+    },
+    {
+     "w": "камеру",
+     "hl": false,
+     "start": 18.264,
+     "end": 18.724
+    },
+    {
+     "w": "и",
+     "hl": false,
+     "start": 18.724,
+     "end": 19.104
+    },
+    {
+     "w": "считал",
+     "hl": true,
+     "start": 19.104,
+     "end": 19.624
+    },
+    {
+     "w": "на",
+     "hl": true,
+     "start": 19.624,
+     "end": 19.784
+    },
+    {
+     "w": "пальцах.",
+     "hl": true,
+     "start": 19.784,
+     "end": 20.384
+    }
+   ],
+   "asr": "Он смотрел в камеру и считал на пальцах.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "cabin",
+    "hero": "closeup",
+    "mood": "creepy",
+    "camera": "push"
+   }
+  },
+  {
+   "shot": "g5",
+   "text": "Три. Два. Один.",
+   "start": 20.887,
+   "end": 23.749,
+   "words": [
+    {
+     "w": "Три.",
+     "hl": false,
+     "start": 20.887,
+     "end": 21.187
+    },
+    {
+     "w": "Два.",
+     "hl": false,
+     "start": 21.467,
+     "end": 22.267
+    },
+    {
+     "w": "Один.",
+     "hl": true,
+     "start": 22.887,
+     "end": 23.387
+    }
+   ],
+   "asr": "Три. Два. Один.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "cabin",
+    "hero": "closeup",
+    "mood": "shocked",
+    "camera": "shake",
+    "fx": "flash"
+   }
+  },
+  {
+   "shot": "g6",
+   "text": "Запись оборвалась. И свет в будке погас.",
+   "start": 24.249,
+   "end": 28.138,
+   "words": [
+    {
+     "w": "Запись",
+     "hl": false,
+     "start": 24.249,
+     "end": 24.769
+    },
+    {
+     "w": "оборвалась.",
+     "hl": false,
+     "start": 24.769,
+     "end": 25.509
+    },
+    {
+     "w": "И",
+     "hl": false,
+     "start": 25.909,
+     "end": 26.309
+    },
+    {
+     "w": "свет",
+     "hl": false,
+     "start": 26.309,
+     "end": 26.629
+    },
+    {
+     "w": "в",
+     "hl": false,
+     "start": 26.629,
+     "end": 26.869
+    },
+    {
+     "w": "будке",
+     "hl": false,
+     "start": 26.869,
+     "end": 27.229
+    },
+    {
+     "w": "погас.",
+     "hl": true,
+     "start": 27.229,
+     "end": 27.749
+    }
+   ],
+   "asr": "Запись оборвалась. И свет в будке погас.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "stand",
+    "mood": "scared",
+    "camera": "push",
+    "fx": "blackout"
+   }
+  },
+  {
+   "shot": "g7",
+   "text": "Кто-то тихо позвал меня по имени.",
+   "start": 28.638,
+   "end": 30.874,
+   "words": [
+    {
+     "w": "Кто-то",
+     "hl": false,
+     "start": 28.638,
+     "end": 29.158
+    },
+    {
+     "w": "тихо",
+     "hl": true,
+     "start": 29.158,
+     "end": 29.598
+    },
+    {
+     "w": "позвал",
+     "hl": false,
+     "start": 29.598,
+     "end": 29.978
+    },
+    {
+     "w": "меня",
+     "hl": false,
+     "start": 29.978,
+     "end": 30.218
+    },
+    {
+     "w": "по",
+     "hl": false,
+     "start": 30.218,
+     "end": 30.418
+    },
+    {
+     "w": "имени.",
+     "hl": false,
+     "start": 30.418,
+     "end": 30.798
+    }
+   ],
+   "asr": "Кто -то тихо позвал меня по имени.",
+   "asr_match": 0.769,
+   "spec": {
+    "scene": "corridor",
+    "hero": "back",
+    "mood": "scared",
+    "camera": "push",
+    "fx": "glitch"
+   }
+  },
+  {
+   "shot": "g8",
+   "text": "Я не ответил. Я нажал стоп.",
+   "start": 31.274,
+   "end": 34.429,
+   "words": [
+    {
+     "w": "Я",
+     "hl": false,
+     "start": 31.274,
+     "end": 31.554
+    },
+    {
+     "w": "не",
+     "hl": false,
+     "start": 31.554,
+     "end": 31.714
+    },
+    {
+     "w": "ответил.",
+     "hl": false,
+     "start": 31.714,
+     "end": 32.394
+    },
+    {
+     "w": "Я",
+     "hl": false,
+     "start": 32.914,
+     "end": 33.314
+    },
+    {
+     "w": "нажал",
+     "hl": false,
+     "start": 33.314,
+     "end": 33.834
+    },
+    {
+     "w": "стоп.",
+     "hl": true,
+     "start": 33.834,
+     "end": 34.294
+    }
+   ],
+   "asr": "Я не ответил. Я нажал стоп.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "closeup",
+    "mood": "shocked",
+    "camera": "shake"
+   }
+  },
+  {
+   "shot": "g9",
+   "text": "Но лифт уже гудел за стеной.",
+   "start": 34.829,
+   "end": 37.043,
+   "words": [
+    {
+     "w": "Но",
+     "hl": false,
+     "start": 34.829,
+     "end": 35.109
+    },
+    {
+     "w": "лифт",
+     "hl": false,
+     "start": 35.109,
+     "end": 35.709
+    },
+    {
+     "w": "уже",
+     "hl": false,
+     "start": 35.709,
+     "end": 35.849
+    },
+    {
+     "w": "гудел",
+     "hl": true,
+     "start": 35.849,
+     "end": 36.329
+    },
+    {
+     "w": "за",
+     "hl": false,
+     "start": 36.329,
+     "end": 36.469
+    },
+    {
+     "w": "стеной.",
+     "hl": false,
+     "start": 36.469,
+     "end": 37.009
+    }
+   ],
+   "asr": "Но лифт уже гудел за стеной.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "lift",
+    "hero": "stand",
+    "mood": "scared",
+    "camera": "shake",
+    "fx": "redalert"
+   }
+  },
+  {
+   "shot": "g10",
+   "text": "Теперь я знаю: завтра начинается сегодня.",
+   "start": 37.543,
+   "end": 41.153,
+   "words": [
+    {
+     "w": "Теперь",
+     "hl": false,
+     "start": 37.543,
+     "end": 37.823
+    },
+    {
+     "w": "я",
+     "hl": false,
+     "start": 37.823,
+     "end": 38.083
+    },
+    {
+     "w": "знаю:",
+     "hl": false,
+     "start": 38.083,
+     "end": 38.483
+    },
+    {
+     "w": "завтра",
+     "hl": false,
+     "start": 39.263,
+     "end": 39.803
+    },
+    {
+     "w": "начинается",
+     "hl": false,
+     "start": 39.803,
+     "end": 40.463
+    },
+    {
+     "w": "сегодня.",
+     "hl": true,
+     "start": 40.463,
+     "end": 40.863
+    }
+   ],
+   "asr": "Теперь я знаю, завтра начинается сегодня.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "sit",
+    "mood": "calm",
+    "camera": "pull",
+    "fx": "blackout"
+   }
+  },
+  {
+   "shot": "g11",
+   "text": "Подпишись, чтобы узнать, что за дверью лифта.",
+   "start": 41.753,
+   "end": 44.688,
+   "words": [
+    {
+     "w": "Подпишись,",
+     "hl": false,
+     "start": 41.753,
+     "end": 42.393
+    },
+    {
+     "w": "чтобы",
+     "hl": false,
+     "start": 42.493,
+     "end": 42.673
+    },
+    {
+     "w": "узнать,",
+     "hl": false,
+     "start": 42.673,
+     "end": 43.293
+    },
+    {
+     "w": "что",
+     "hl": true,
+     "start": 43.313,
+     "end": 43.473
+    },
+    {
+     "w": "за",
+     "hl": true,
+     "start": 43.473,
+     "end": 43.733
+    },
+    {
+     "w": "дверью",
+     "hl": true,
+     "start": 43.733,
+     "end": 44.173
+    },
+    {
+     "w": "лифта.",
+     "hl": true,
+     "start": 44.173,
+     "end": 44.573
+    }
+   ],
+   "asr": "Подпишись, чтобы узнать, что за дверью лифта.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "black",
+    "hero": "none",
+    "title": "ПОДПИШИСЬ"
+   }
+  }
+ ]
+}
