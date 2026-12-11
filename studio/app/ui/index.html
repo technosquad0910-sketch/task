@@ -223,6 +223,7 @@ async function genStory(){
   } catch (e) { toast('Ошибка: ' + e.message); }
   $('#ideaBtn').disabled = false; $('#ideaBtn').textContent = 'Написать';
 }
+setInterval(() => fetch('/api/ping').catch(() => {}), 5000);
 window.onbeforeunload = () => changed ? true : undefined;
 (async () => {
   OPT = await api('/api/options'); await loadEps(); poll();

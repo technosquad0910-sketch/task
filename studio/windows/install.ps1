@@ -66,11 +66,16 @@ if ($LASTEXITCODE) { Fail "не скачалась модель Whisper" }
 Step 6 "Ярлык «Моя студия» на рабочем столе"
 $ws = New-Object -ComObject WScript.Shell
 $lnk = $ws.CreateShortcut((Join-Path ([Environment]::GetFolderPath("Desktop")) "Моя студия.lnk"))
-$lnk.TargetPath = Join-Path $Root "START.bat"
+$lnk.TargetPath = "$env:SystemRoot\System32\wscript.exe"
+$lnk.Arguments = '"' + (Join-Path $Root "Studio.vbs") + '"'
 $lnk.WorkingDirectory = $Root
-$lnk.IconLocation = "$env:SystemRoot\System32\imageres.dll,18"
+$lnk.IconLocation = (Join-Path $Root "assets\icon.ico")
 $lnk.Save()
+# то же в меню «Пуск»
+$sm = Join-Path ([Environment]::GetFolderPath("Programs")) "Моя студия.lnk"
+$l2 = $ws.CreateShortcut($sm); $l2.TargetPath = $lnk.TargetPath; $l2.Arguments = $lnk.Arguments
+$l2.WorkingDirectory = $Root; $l2.IconLocation = $lnk.IconLocation; $l2.Save()
 
 Write-Host ""
-Write-Host "Готово! Запускайте «Моя студия» с рабочего стола (или START.bat)." -ForegroundColor Green
+Write-Host "Готово! Запускайте «Моя студия» с рабочего стола (или «Пуск» → Моя студия)." -ForegroundColor Green
 Read-Host "Нажмите Enter, чтобы закрыть"

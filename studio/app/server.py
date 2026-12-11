@@ -36,11 +36,13 @@ def run_build(fname, retts):
     n_lines = max(1, len(ep.get("lines", [])))
     env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
     if ep.get("qwen_model") in QWEN_MODELS: env["QWEN_TTS_MODEL"] = QWEN_MODELS[ep["qwen_model"]]
-    cmd = [sys.executable, "-u", os.path.join(ROOT, "pipeline", "build.py"), os.path.join(EPS, fname)] + (["--retts"] if retts else [])
+    py = sys.executable.replace("pythonw.exe", "python.exe")
+    cmd = [py, "-u", os.path.join(ROOT, "pipeline", "build.py"), os.path.join(EPS, fname)] + (["--retts"] if retts else [])
     JOB.update(running=True, file=fname, stage="tts", pct=0, log=[], result=None, error=None, started=time.time())
     done_lines = 0
     try:
-        p = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+        p = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
+                             creationflags=0x08000000 if os.name == "nt" else 0)
         for line in p.stdout:
             line = line.rstrip()
             if not line: continue
@@ -152,6 +154,7 @@ class H(BaseHTTPRequestHandler):
                                 "custom": all(not l.get("shot") for l in ep.get("lines", [])), "video": os.path.exists(mp4)})
                 return self.send(200, res)
             if u.path == "/api/episode": return self.send(200, json.load(open(os.path.join(EPS, safe_name(q.get("f"))), encoding="utf-8")))
+            if u.path == "/api/ping": LAST_PING[0] = time.time(); return self.send(200, {"ok": True})
             if u.path == "/api/options": return self.send(200, options())
             if u.path == "/api/job": return self.send(200, {k: (v[-60:] if k == "log" else v) for k, v in JOB.items()})
             if u.path == "/api/outputs":
@@ -198,13 +201,43 @@ class H(BaseHTTPRequestHandler):
         except Exception as e:
             traceback.print_exc(); return self.send(500, {"error": str(e)})
 
+LAST_PING = [0.0]
+
+def open_window(url):
+    """Открывает студию как отдельное окно-приложение (Edge/Chrome --app), иначе обычный браузер."""
+    cands = []
+    if os.name == "nt":
+        for env in ("ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"):
+            base = os.environ.get(env)
+            if base:
+                cands += [os.path.join(base, "Microsoft", "Edge", "Application", "msedge.exe"),
+                          os.path.join(base, "Google", "Chrome", "Application", "chrome.exe")]
+    for exe in cands:
+        if os.path.exists(exe):
+            try:
+                subprocess.Popen([exe, f"--app={url}", "--window-size=1500,950", "--no-first-run"]); return True
+            except Exception: pass
+    webbrowser.open(url); return False
+
 def main():
+    if sys.stdout is None or sys.stderr is None:  # запуск без консоли (pythonw): пишем журнал в файл
+        os.makedirs(os.path.join(ROOT, "logs"), exist_ok=True)
+        lf = open(os.path.join(ROOT, "logs", "studio.log"), "a", encoding="utf-8", buffering=1)
+        sys.stdout = sys.stderr = lf
     url = f"http://127.0.0.1:{PORT}/"
     try: srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
-    except OSError:  # студия уже запущена — просто открываем её
-        print("Студия уже запущена, открываю браузер:", url); webbrowser.open(url); return
-    print(f"Студия запущена: {url}\nНе закрывайте это окно, пока работаете. Остановить: Ctrl+C", flush=True)
-    if "--no-browser" not in sys.argv: threading.Timer(1.0, lambda: webbrowser.open(url)).start()
+    except OSError:  # студия уже запущена — просто открываем окно
+        print("Студия уже запущена:", url, flush=True); open_window(url); return
+    print(f"Студия запущена: {url}\nОкно студии закроется — студия выключится сама.", flush=True)
+    LAST_PING[0] = time.time() + (40 if "STUDIO_IDLE" not in os.environ else 0)  # запас на запуск окна
+    def watchdog():  # нет окна студии (пингов) и нет сборки — выключаемся
+        while True:
+            time.sleep(3)
+            if not JOB["running"] and time.time() - LAST_PING[0] > float(os.environ.get("STUDIO_IDLE", "150")):
+                print("Окно закрыто — выключаюсь", flush=True); os._exit(0)
+    if "--no-browser" not in sys.argv:
+        threading.Thread(target=watchdog, daemon=True).start()
+        threading.Timer(0.8, lambda: open_window(url)).start()
     try: srv.serve_forever()
     except KeyboardInterrupt: pass
 
