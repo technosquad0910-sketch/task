@@ -10,10 +10,10 @@ html,body{margin:0;background:#000}
 #hook b{color:#ffd23f;font-weight:900}
 #series{position:absolute;left:0;right:0;top:92px;text-align:center}
 #series span{display:inline-block;background:#ffd23f;color:#1a1a2e;font-size:30px;padding:8px 26px;border-radius:40px;letter-spacing:2px}
-#cap{position:absolute;left:70px;right:70px;top:1240px;text-align:center;font-size:74px;line-height:1.14;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.6),0 0 18px rgba(0,0,0,.5)}
+#cap{position:absolute;left:70px;right:70px;top:1290px;text-align:center;font-size:74px;line-height:1.14;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.6),0 0 18px rgba(0,0,0,.5)}
 #cap .w{display:inline-block;margin:0 9px;transition:none}
 #cap .on{color:#ffd23f;transform:scale(1.12)}
-#chip{position:absolute;left:0;right:0;top:1170px;text-align:center}
+#chip{position:absolute;left:0;right:0;top:1215px;text-align:center}
 #chip span{display:inline-block;padding:8px 28px;border-radius:30px;font-size:34px;color:#fff;letter-spacing:2px;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 #endc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:100px;line-height:1.15;background:rgba(10,10,25,.72)}
 #endc b{color:#ffd23f}
@@ -134,7 +134,7 @@ window.renderAt=function(t){
     const cx=step*(i+.5);
     html+=`<div class="ch" style="left:${cx-w/2}px;top:${FLOOR-h+6}px;width:${w}px;height:${h+50}px;transform:translateY(${bob}px) scale(${sc});transform-origin:50% 100%;opacity:${isSp?1:0.82}">
       <svg viewBox="0 0 300 420" width="${w}" height="${h}">${body(c,t,isSp,open,blink,i)}</svg>
-      <div class="plate" style="top:${h+8}px;font-size:${Math.max(20,w*0.085)}px">${c.name}</div></div>`;
+      <div class="plate" style="top:${h+8}px;font-size:${Math.max(22,w*0.095)}px">${c.name}</div></div>`;
   });
   $('chars').innerHTML=html;
   const D=T.duration;
