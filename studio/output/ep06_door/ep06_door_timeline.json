@@ -1,0 +1,706 @@
+{
+ "id": "ep06_door",
+ "title": "Что за дверью лифта",
+ "duration": 42.054,
+ "hard_cuts": [
+  "walk",
+  "double",
+  "cta"
+ ],
+ "shots": [
+  {
+   "id": "g0",
+   "start": 0.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "closeup",
+    "mood": "shocked",
+    "camera": "push",
+    "fx": "flash"
+   },
+   "end": 3.196
+  },
+  {
+   "id": "g1",
+   "start": 3.196,
+   "spec": {
+    "scene": "booth",
+    "hero": "sit",
+    "mood": "creepy",
+    "camera": "push",
+    "extra": "double"
+   },
+   "end": 6.36
+  },
+  {
+   "id": "g2",
+   "start": 6.36,
+   "spec": {
+    "scene": "booth",
+    "hero": "closeup",
+    "mood": "creepy",
+    "camera": "push",
+    "fx": "glitch"
+   },
+   "end": 10.341
+  },
+  {
+   "id": "g3",
+   "start": 10.341,
+   "spec": {
+    "scene": "cctv",
+    "hero": "none",
+    "mood": "calm",
+    "camera": "push",
+    "fx": "glitch"
+   },
+   "end": 14.267
+  },
+  {
+   "id": "g4",
+   "start": 14.267,
+   "spec": {
+    "scene": "corridor",
+    "hero": "walk",
+    "mood": "scared",
+    "camera": "pan"
+   },
+   "end": 18.013
+  },
+  {
+   "id": "g5",
+   "start": 18.013,
+   "spec": {
+    "scene": "cabin",
+    "hero": "stand",
+    "mood": "shocked",
+    "camera": "push",
+    "fx": "redalert",
+    "extra": "crowd"
+   },
+   "end": 22.464
+  },
+  {
+   "id": "g6",
+   "start": 22.464,
+   "spec": {
+    "scene": "cabin",
+    "hero": "closeup",
+    "mood": "scared",
+    "camera": "shake",
+    "fx": "flash"
+   },
+   "end": 25.829
+  },
+  {
+   "id": "g7",
+   "start": 25.829,
+   "spec": {
+    "scene": "lift",
+    "hero": "stand",
+    "mood": "worried",
+    "camera": "push"
+   },
+   "end": 30.006
+  },
+  {
+   "id": "g8",
+   "start": 30.006,
+   "spec": {
+    "scene": "booth",
+    "hero": "back",
+    "mood": "scared",
+    "camera": "pull",
+    "fx": "blackout"
+   },
+   "end": 34.191
+  },
+  {
+   "id": "g9",
+   "start": 34.191,
+   "spec": {
+    "scene": "black",
+    "hero": "none",
+    "title": "ПОДПИШИСЬ"
+   },
+   "end": 42.054
+  }
+ ],
+ "lines": [
+  {
+   "shot": "g0",
+   "text": "За дверью лифта была моя будка.",
+   "start": 0.4,
+   "end": 3.046,
+   "words": [
+    {
+     "w": "За",
+     "hl": false,
+     "start": 0.4,
+     "end": 0.66
+    },
+    {
+     "w": "дверью",
+     "hl": false,
+     "start": 0.66,
+     "end": 1.26
+    },
+    {
+     "w": "лифта",
+     "hl": false,
+     "start": 1.26,
+     "end": 1.76
+    },
+    {
+     "w": "была",
+     "hl": false,
+     "start": 1.76,
+     "end": 2.02
+    },
+    {
+     "w": "моя",
+     "hl": true,
+     "start": 2.02,
+     "end": 2.36
+    },
+    {
+     "w": "будка.",
+     "hl": true,
+     "start": 2.36,
+     "end": 2.9
+    }
+   ],
+   "asr": "За дверью лифта была моя будка.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "closeup",
+    "mood": "shocked",
+    "camera": "push",
+    "fx": "flash"
+   }
+  },
+  {
+   "shot": "g1",
+   "text": "Там сидел я. И ждал меня.",
+   "start": 3.346,
+   "end": 6.16,
+   "words": [
+    {
+     "w": "Там",
+     "hl": false,
+     "start": 3.346,
+     "end": 3.546
+    },
+    {
+     "w": "сидел",
+     "hl": false,
+     "start": 3.546,
+     "end": 4.146
+    },
+    {
+     "w": "я.",
+     "hl": true,
+     "start": 4.146,
+     "end": 4.366
+    },
+    {
+     "w": "И",
+     "hl": false,
+     "start": 4.366,
+     "end": 5.246
+    },
+    {
+     "w": "ждал",
+     "hl": false,
+     "start": 5.246,
+     "end": 5.686
+    },
+    {
+     "w": "меня.",
+     "hl": false,
+     "start": 5.686,
+     "end": 5.946
+    }
+   ],
+   "asr": "Там сидел я и ждал меня.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "sit",
+    "mood": "creepy",
+    "camera": "push",
+    "extra": "double"
+   }
+  },
+  {
+   "shot": "g2",
+   "text": "Он сказал: «Ты опоздал на три минуты».",
+   "start": 6.51,
+   "end": 10.141,
+   "words": [
+    {
+     "w": "Он",
+     "hl": false,
+     "start": 6.51,
+     "end": 6.75
+    },
+    {
+     "w": "сказал:",
+     "hl": false,
+     "start": 6.75,
+     "end": 7.13
+    },
+    {
+     "w": "«Ты",
+     "hl": false,
+     "start": 7.79,
+     "end": 8.17
+    },
+    {
+     "w": "опоздал",
+     "hl": false,
+     "start": 8.17,
+     "end": 9.07
+    },
+    {
+     "w": "на",
+     "hl": false,
+     "start": 9.07,
+     "end": 9.25
+    },
+    {
+     "w": "три",
+     "hl": true,
+     "start": 9.25,
+     "end": 9.53
+    },
+    {
+     "w": "минуты",
+     "hl": true,
+     "start": 9.53,
+     "end": 10.11
+    },
+    {
+     "w": "».",
+     "hl": false,
+     "start": 10.11,
+     "end": 10.141
+    }
+   ],
+   "asr": "Он сказал, «Ты опоздал на три минуты».",
+   "asr_match": 0.933,
+   "spec": {
+    "scene": "booth",
+    "hero": "closeup",
+    "mood": "creepy",
+    "camera": "push",
+    "fx": "glitch"
+   }
+  },
+  {
+   "shot": "g3",
+   "text": "На экране горела дата: завтра.",
+   "start": 10.491,
+   "end": 14.067,
+   "words": [
+    {
+     "w": "На",
+     "hl": false,
+     "start": 10.491,
+     "end": 10.671
+    },
+    {
+     "w": "экране",
+     "hl": false,
+     "start": 10.671,
+     "end": 11.311
+    },
+    {
+     "w": "горела",
+     "hl": false,
+     "start": 11.311,
+     "end": 12.151
+    },
+    {
+     "w": "дата:",
+     "hl": false,
+     "start": 12.151,
+     "end": 12.591
+    },
+    {
+     "w": "завтра.",
+     "hl": true,
+     "start": 13.111,
+     "end": 13.671
+    }
+   ],
+   "asr": "На экране горела дата. Завтра.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "cctv",
+    "hero": "none",
+    "mood": "calm",
+    "camera": "push",
+    "fx": "glitch"
+   }
+  },
+  {
+   "shot": "g4",
+   "text": "Я бросился бежать. Коридор вёл обратно к лифту.",
+   "start": 14.417,
+   "end": 17.863,
+   "words": [
+    {
+     "w": "Я",
+     "hl": false,
+     "start": 14.417,
+     "end": 14.677
+    },
+    {
+     "w": "бросился",
+     "hl": false,
+     "start": 14.677,
+     "end": 15.257
+    },
+    {
+     "w": "бежать.",
+     "hl": false,
+     "start": 15.257,
+     "end": 15.837
+    },
+    {
+     "w": "Коридор",
+     "hl": false,
+     "start": 16.057,
+     "end": 16.557
+    },
+    {
+     "w": "вёл",
+     "hl": false,
+     "start": 16.557,
+     "end": 16.757
+    },
+    {
+     "w": "обратно",
+     "hl": true,
+     "start": 16.757,
+     "end": 17.277
+    },
+    {
+     "w": "к",
+     "hl": true,
+     "start": 17.277,
+     "end": 17.377
+    },
+    {
+     "w": "лифту.",
+     "hl": true,
+     "start": 17.377,
+     "end": 17.757
+    }
+   ],
+   "asr": "Я бросился бежать. Коридор вёл обратно к лифту.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "corridor",
+    "hero": "walk",
+    "mood": "scared",
+    "camera": "pan"
+   }
+  },
+  {
+   "shot": "g5",
+   "text": "Двери открылись сами. Внутри стояли все мои двойники.",
+   "start": 18.163,
+   "end": 22.214,
+   "words": [
+    {
+     "w": "Двери",
+     "hl": false,
+     "start": 18.163,
+     "end": 18.563
+    },
+    {
+     "w": "открылись",
+     "hl": false,
+     "start": 18.563,
+     "end": 19.083
+    },
+    {
+     "w": "сами.",
+     "hl": false,
+     "start": 19.083,
+     "end": 19.483
+    },
+    {
+     "w": "Внутри",
+     "hl": false,
+     "start": 20.083,
+     "end": 20.483
+    },
+    {
+     "w": "стояли",
+     "hl": false,
+     "start": 20.483,
+     "end": 20.903
+    },
+    {
+     "w": "все",
+     "hl": true,
+     "start": 20.903,
+     "end": 21.183
+    },
+    {
+     "w": "мои",
+     "hl": true,
+     "start": 21.183,
+     "end": 21.443
+    },
+    {
+     "w": "двойники.",
+     "hl": true,
+     "start": 21.443,
+     "end": 21.923
+    }
+   ],
+   "asr": "Двери открылись сами. Внутри стояли все мои двойники.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "cabin",
+    "hero": "stand",
+    "mood": "shocked",
+    "camera": "push",
+    "fx": "redalert",
+    "extra": "crowd"
+   }
+  },
+  {
+   "shot": "g6",
+   "text": "Они шепнули хором: «Не уходи».",
+   "start": 22.614,
+   "end": 25.629,
+   "words": [
+    {
+     "w": "Они",
+     "hl": false,
+     "start": 22.614,
+     "end": 22.974
+    },
+    {
+     "w": "шепнули",
+     "hl": false,
+     "start": 22.974,
+     "end": 23.654
+    },
+    {
+     "w": "хором:",
+     "hl": false,
+     "start": 23.654,
+     "end": 24.114
+    },
+    {
+     "w": "«",
+     "hl": false,
+     "start": 24.114,
+     "end": 24.114
+    },
+    {
+     "w": "Не",
+     "hl": true,
+     "start": 24.114,
+     "end": 24.974
+    },
+    {
+     "w": "уходи",
+     "hl": true,
+     "start": 24.974,
+     "end": 25.594
+    },
+    {
+     "w": "».",
+     "hl": false,
+     "start": 25.594,
+     "end": 25.629
+    }
+   ],
+   "asr": "Они шепнули хором «Не уходи».",
+   "asr_match": 0.833,
+   "spec": {
+    "scene": "cabin",
+    "hero": "closeup",
+    "mood": "scared",
+    "camera": "shake",
+    "fx": "flash"
+   }
+  },
+  {
+   "shot": "g7",
+   "text": "Я нажал кнопку. Лифт поехал вверх.",
+   "start": 25.979,
+   "end": 29.806,
+   "words": [
+    {
+     "w": "Я",
+     "hl": false,
+     "start": 25.979,
+     "end": 26.339
+    },
+    {
+     "w": "нажал",
+     "hl": false,
+     "start": 26.339,
+     "end": 27.119
+    },
+    {
+     "w": "кнопку.",
+     "hl": false,
+     "start": 27.119,
+     "end": 27.799
+    },
+    {
+     "w": "Лифт",
+     "hl": false,
+     "start": 28.219,
+     "end": 28.779
+    },
+    {
+     "w": "поехал",
+     "hl": false,
+     "start": 28.779,
+     "end": 29.359
+    },
+    {
+     "w": "вверх.",
+     "hl": true,
+     "start": 29.359,
+     "end": 29.779
+    }
+   ],
+   "asr": "Я нажал кнопку. Лифт поехал вверх.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "lift",
+    "hero": "stand",
+    "mood": "worried",
+    "camera": "push"
+   }
+  },
+  {
+   "shot": "g8",
+   "text": "Двери открылись. И за ними была моя будка.",
+   "start": 30.156,
+   "end": 33.841,
+   "words": [
+    {
+     "w": "Двери",
+     "hl": false,
+     "start": 30.156,
+     "end": 30.556
+    },
+    {
+     "w": "открылись.",
+     "hl": false,
+     "start": 30.556,
+     "end": 31.296
+    },
+    {
+     "w": "И",
+     "hl": false,
+     "start": 31.756,
+     "end": 32.036
+    },
+    {
+     "w": "за",
+     "hl": false,
+     "start": 32.036,
+     "end": 32.216
+    },
+    {
+     "w": "ними",
+     "hl": false,
+     "start": 32.216,
+     "end": 32.436
+    },
+    {
+     "w": "была",
+     "hl": false,
+     "start": 32.436,
+     "end": 32.796
+    },
+    {
+     "w": "моя",
+     "hl": true,
+     "start": 32.796,
+     "end": 33.156
+    },
+    {
+     "w": "будка.",
+     "hl": true,
+     "start": 33.156,
+     "end": 33.716
+    }
+   ],
+   "asr": "Двери открылись. И за ними была моя будка.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "back",
+    "mood": "scared",
+    "camera": "pull",
+    "fx": "blackout"
+   }
+  },
+  {
+   "shot": "g9",
+   "text": "Какой этаж выберешь ты? Подпишись, узнаешь.",
+   "start": 34.341,
+   "end": 39.154,
+   "words": [
+    {
+     "w": "Какой",
+     "hl": false,
+     "start": 34.341,
+     "end": 34.821
+    },
+    {
+     "w": "этаж",
+     "hl": false,
+     "start": 34.821,
+     "end": 35.221
+    },
+    {
+     "w": "выберешь",
+     "hl": false,
+     "start": 35.221,
+     "end": 35.741
+    },
+    {
+     "w": "ты?",
+     "hl": false,
+     "start": 35.741,
+     "end": 35.961
+    },
+    {
+     "w": "Подпишись,",
+     "hl": false,
+     "start": 36.641,
+     "end": 37.541
+    },
+    {
+     "w": "узнаешь.",
+     "hl": true,
+     "start": 38.121,
+     "end": 38.821
+    }
+   ],
+   "asr": "Какой этаж выберешь ты? Подпишись, узнаешь.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "black",
+    "hero": "none",
+    "title": "ПОДПИШИСЬ"
+   }
+  }
+ ]
+}
