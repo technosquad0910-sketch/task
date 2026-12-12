@@ -1,0 +1,8 @@
+video/models/
+video/node_modules/
+video/node_modules_pw
+video/work/
+video/out/
+video/*.mp3
+video/*.wav
+video/perf.*
