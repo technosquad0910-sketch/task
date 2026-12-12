@@ -71,3 +71,67 @@
 2. Залить MP4 серии 5 в репозиторий для ссылки.
 3. Получить скриншоты Аналитики и переделать серии 4 и 5 в короткие версии с хуком.
 4. Сделать серию 6 («Что за дверью лифта»), каждую серию готовить сразу с заголовком, описанием, тегами и комментарием.
+
+## КАК МЫ СОЗДАЁМ РОЛИКИ (пошагово, делай так же)
+
+### 0. Подготовка окружения (в новом облачном чате ничего не установлено заранее)
+Рабочая папка: `/home/user/task/studio`. Сделай один раз за чат:
+```bash
+cd /home/user/task/studio
+python3 -m venv /tmp/appenv && /tmp/appenv/bin/pip install -q -r requirements.txt
+```
+(в requirements: playwright, faster-whisper, piper-tts, qwen-tts, torch, scipy, imageio-ffmpeg, soundfile, numpy и др.). Модели скачиваются сами с huggingface.co при первом запуске (Qwen3-TTS 1.7B Base ~4 ГБ, Whisper small): host разрешён в сети окружения. Chromium для Playwright уже стоит: `/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` (или найди `ls /opt/pw-browsers`). Не запускай `playwright install`. Если упала загрузка модели, повтори. Предупреждение `sox: not found` безвредно.
+
+Общие переменные для запуска:
+```bash
+export STUDIO_CHROMIUM=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome PYTHONUTF8=1
+```
+
+### 1. Пишем серию — JSON в `episodes/<id>.json`
+Образец: `episodes/ep04_call.json` / `ep05_tomorrow.json`. Формат:
+```json
+{"id":"ep06_door","title":"...","engine":"qwen","narrator":"narrator_ref","lines":[
+ {"text":"Фраза с *жёлтым* словом.","scene":"booth","hero":"sit","mood":"worried","camera":"push","fx":"flash","gap":0.35},
+ {"text":"...","scene":"black","hero":"none","title":"ПОДПИШИСЬ","gap":0.4}]}
+```
+Поля сцены (значения): scene: lift, cabin, corridor, booth, cctv, street, busstop, busfront, bus, mirror, kitchen, stairwell, darkdoor, black. hero: stand, closeup, sit, walk, back, none. mood: calm, worried, scared, shocked, happy, talk, creepy. camera: push, pull, pan, shake, static. fx: none, flash, redalert, glitch, blackout. extra: none, crowd, double, granny, driver, guards. variant: old, grey, tired, young, bruise. `cont:true` — фраза продолжает прошлую сцену без склейки. `*слово*` — жёлтое слово в субтитрах и акцент камеры. `gap` — пауза после фразы (сек).
+Правила сценария: 12–14 коротких фраз, 30–50 секунд, хук в первой фразе, последняя фраза — призыв подписаться (сцена `black`, `title`). Герой всегда Гоша (оригинальный персонаж), в стиле тёмного красно-синего мультфильма.
+
+### 2. Контрольные кадры ДО полной сборки (быстро, ~30 секунд)
+```bash
+cd /home/user/task/studio
+/tmp/appenv/bin/python - <<'PY'
+import sys,json; sys.path.insert(0,'pipeline'); sys.path.insert(0,'pipeline/render')
+import tts, render
+ep=json.load(open('episodes/EPID.json',encoding='utf-8')); tl=tts.draft_timeline(ep)
+json.dump(tl,open('/tmp/prev.json','w',encoding='utf-8'),ensure_ascii=False)
+ts=[round(l['start']+0.75*(l['end']-l['start']),2) for l in tl['lines']]
+render.render_stills('/tmp/prev.json','/tmp/prev',ts)
+PY
+```
+Склей кадры в одну картинку (PIL) и посмотри Read-ом: нет ли ошибок композиции.
+
+### 3. Полная сборка (озвучка → анимация → звук → монтаж), ~12–15 минут, запускай в фоне
+```bash
+cd /home/user/task/studio
+nohup /tmp/appenv/bin/python -u pipeline/build.py episodes/EPID.json > /tmp/build.log 2>&1 &
+```
+Следи за логом: `grep -E "match=|STAGE|DONE|Traceback" /tmp/build.log`. Этапы: `STAGE tts` (самый долгий, ~6–10 мин на CPU, каждая фраза проверяется Whisper, `match=` близко к 1.00 — хорошо; 0.75–0.8 из-за «кто -то» нормально), `render` (3–5 мин), `audio`, `mux`. Итог: `DONE .../output/<id>/<id>.mp4`. Флаги: `--retts` переозвучить, `--skip-tts` не озвучивать заново. Если поменял только сцены (не текст), озвучка берётся из кэша.
+
+### 4. Проверка перед отправкой (обязательна, видео не «считается», пока не проверено)
+Через ffmpeg из `imageio_ffmpeg.get_ffmpeg_exe()`: размер 1080×1920, 30 к/с, длительность 30–50 с, громкость ≈ −14 LUFS (`-af ebur128`), кадры из начала, середины и конца (Read). На слух ты не слышишь — опирайся на Whisper `match=`.
+
+### 5. Отправка пользователю и фиксация
+- Видео отправь **в чат** через `SendUserFile` (display: render), пользователь ссылки на GitHub не любит.
+- Файлы лежат в `output/<id>/`: `.mp4`, `.srt`, `_voice.wav`, `_music.wav`, `_sfx.wav`, `_timeline.json`. Ссылаться на пути вне `/home/user/task/studio` пользователь не может открыть.
+- Коммить и пуш в ветку `claude/stoic-babbage-c2t90e` (stop-hook требует закоммитить всё неотслеживаемое): `git add -A . && git commit -m "..." && git push origin claude/stoic-babbage-c2t90e`. MP4 в git не кладём (>100 МБ нельзя; `.gitignore` их исключает), кроме явной причины (`git add -f`).
+
+### 6. После сборки сразу пиши к ролику
+Заголовок (с эмодзи, цепляющий), описание (3–4 строки + 8–10 хэштегов, обязательно #shorts), теги, закреплённый комментарий с вопросом к зрителям, 3–4 ответа на типичные комментарии (образец — для серий 4–5 выше).
+
+### Что нельзя / важно
+- Не заявляй, что видео готово, пока MP4 реально не собран и не проверен.
+- Не создавай PR, пока пользователь не попросил. В сообщениях коммитов не пиши имя модели.
+- Пользователь пишет по-русски, неформально, ждёт быстрых результатов («газуй»). Отвечай коротко и по делу, без лишних вопросов, если решение очевидно.
+- Все персонажи оригинальные. Не копируй чужие игры, мультфильмы и стили.
+- Если окружение новое и `/tmp/appenv` пропал, повтори шаг 0.
