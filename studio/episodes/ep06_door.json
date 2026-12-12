@@ -1,0 +1,18 @@
+{
+ "id": "ep06_door",
+ "title": "Что за дверью лифта",
+ "engine": "qwen",
+ "narrator": "narrator_ref",
+ "lines": [
+  {"text": "За дверью лифта была *моя будка*.", "scene": "booth", "hero": "closeup", "mood": "shocked", "camera": "push", "fx": "flash", "gap": 0.3},
+  {"text": "Там сидел *я*. И ждал меня.", "scene": "booth", "hero": "sit", "mood": "creepy", "camera": "push", "extra": "double", "gap": 0.35},
+  {"text": "Он сказал: «Ты опоздал на *три минуты*».", "scene": "booth", "hero": "closeup", "mood": "creepy", "camera": "push", "fx": "glitch", "gap": 0.35},
+  {"text": "На экране горела дата: *завтра*.", "scene": "cctv", "hero": "none", "mood": "calm", "camera": "push", "fx": "glitch", "gap": 0.35},
+  {"text": "Я бросился бежать. Коридор вёл *обратно к лифту*.", "scene": "corridor", "hero": "walk", "mood": "scared", "camera": "pan", "gap": 0.3},
+  {"text": "Двери открылись сами. Внутри стояли *все мои двойники*.", "scene": "cabin", "hero": "stand", "mood": "shocked", "camera": "push", "extra": "crowd", "fx": "redalert", "gap": 0.4},
+  {"text": "Они шепнули хором: «*Не уходи*».", "scene": "cabin", "hero": "closeup", "mood": "scared", "camera": "shake", "fx": "flash", "gap": 0.35},
+  {"text": "Я нажал кнопку. Лифт поехал *вверх*.", "scene": "lift", "hero": "stand", "mood": "worried", "camera": "push", "gap": 0.35},
+  {"text": "Двери открылись. И за ними была *моя будка*.", "scene": "booth", "hero": "back", "mood": "scared", "camera": "pull", "fx": "blackout", "gap": 0.5},
+  {"text": "Какой этаж выберешь ты? Подпишись, *узнаешь*.", "scene": "black", "hero": "none", "title": "ПОДПИШИСЬ", "gap": 0.4}
+ ]
+}
