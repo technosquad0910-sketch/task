@@ -1,0 +1,19 @@
+{
+ "id": "ep05_short",
+ "title": "Запись из завтрашнего дня (короткая версия)",
+ "engine": "qwen",
+ "narrator": "narrator_ref",
+ "lines": [
+  {"text": "В кабине стоял *я*. И считал на пальцах.", "scene": "cabin", "hero": "closeup", "mood": "creepy", "camera": "push", "extra": "double", "fx": "flash", "gap": 0.3},
+  {"text": "Всё началось с *записи камер*.", "scene": "booth", "hero": "sit", "mood": "worried", "camera": "push", "gap": 0.35},
+  {"text": "Дата на экране: *завтра*.", "scene": "cctv", "hero": "none", "mood": "calm", "camera": "push", "fx": "glitch", "gap": 0.35},
+  {"text": "На записи я шёл по красному коридору.", "scene": "corridor", "hero": "walk", "mood": "worried", "camera": "pan", "gap": 0.3},
+  {"text": "Я там *никогда* не был.", "scene": "corridor", "hero": "stand", "mood": "scared", "camera": "push", "gap": 0.35, "cont": true},
+  {"text": "Коридор вёл к лифту, которого *нет на плане*.", "scene": "lift", "hero": "stand", "mood": "worried", "camera": "push", "gap": 0.35},
+  {"text": "Двери открылись. Там стоял *двойник*.", "scene": "cabin", "hero": "stand", "mood": "shocked", "camera": "push", "extra": "double", "fx": "redalert", "gap": 0.4},
+  {"text": "Он смотрел в камеру. Три. Два. *Один*.", "scene": "cabin", "hero": "closeup", "mood": "shocked", "camera": "shake", "fx": "flash", "gap": 0.45},
+  {"text": "Запись оборвалась. Свет в будке *погас*.", "scene": "booth", "hero": "stand", "mood": "scared", "camera": "push", "fx": "blackout", "gap": 0.45},
+  {"text": "Лифт уже *гудел* за стеной.", "scene": "lift", "hero": "stand", "mood": "scared", "camera": "shake", "fx": "redalert", "gap": 0.45},
+  {"text": "Завтра начинается *сегодня*. Подпишись, узнаешь *что за дверью*.", "scene": "black", "hero": "none", "title": "ПОДПИШИСЬ", "gap": 0.4}
+ ]
+}
