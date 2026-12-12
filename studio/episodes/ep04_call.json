@@ -1,0 +1,22 @@
+{
+ "id": "ep04_call",
+ "title": "Звонок на сорок седьмой",
+ "engine": "qwen",
+ "narrator": "narrator_ref",
+ "lines": [
+  {"text": "В ту ночь в будке *зазвонил телефон*.", "scene": "booth", "hero": "sit", "mood": "worried", "camera": "push", "fx": "flash", "gap": 0.35},
+  {"text": "Я поднял трубку. На том конце *молчали*.", "scene": "booth", "hero": "closeup", "mood": "worried", "camera": "push", "gap": 0.35, "cont": true},
+  {"text": "Потом кто-то прошептал: *не открывай* сорок седьмую.", "scene": "booth", "hero": "closeup", "mood": "scared", "camera": "push", "fx": "glitch", "gap": 0.4},
+  {"text": "Голос был *мой*.", "scene": "booth", "hero": "closeup", "mood": "shocked", "camera": "shake", "fx": "redalert", "gap": 0.5},
+  {"text": "Я посмотрел на экран камеры.", "scene": "cctv", "hero": "none", "mood": "calm", "camera": "push", "gap": 0.3},
+  {"text": "На этаже кто-то *стучал* в дверь изнутри.", "scene": "cctv", "hero": "none", "mood": "calm", "camera": "push", "fx": "glitch", "gap": 0.4, "cont": true},
+  {"text": "Я пошёл *проверить*.", "scene": "stairwell", "hero": "walk", "mood": "worried", "camera": "pan", "gap": 0.35},
+  {"text": "Стук прекратился, когда я *подошёл*.", "scene": "stairwell", "hero": "stand", "mood": "scared", "camera": "push", "gap": 0.4},
+  {"text": "Дверь была *приоткрыта*.", "scene": "darkdoor", "hero": "none", "mood": "calm", "camera": "push", "gap": 0.4},
+  {"text": "Из щели смотрели *мои глаза*.", "scene": "darkdoor", "hero": "none", "mood": "creepy", "camera": "push", "fx": "flash", "gap": 0.5, "cont": true},
+  {"text": "Телефон снова зазвонил. Теперь *в моём кармане*.", "scene": "stairwell", "hero": "closeup", "mood": "shocked", "camera": "shake", "fx": "glitch", "gap": 0.4},
+  {"text": "Я ответил и услышал *себя*: не оборачивайся.", "scene": "stairwell", "hero": "back", "mood": "scared", "camera": "push", "extra": "double", "fx": "redalert", "gap": 0.5},
+  {"text": "Утром меня нашли в будке. Целого. Только я *не помню*, кто из нас вернулся.", "scene": "booth", "hero": "sit", "mood": "calm", "camera": "pull", "fx": "blackout", "gap": 0.6},
+  {"text": "Подпишись, чтобы узнать, *кто вернулся*.", "scene": "black", "hero": "none", "title": "ПОДПИШИСЬ", "gap": 0.4}
+ ]
+}

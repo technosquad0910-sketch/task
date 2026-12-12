@@ -1,0 +1,883 @@
+{
+ "id": "ep04_call",
+ "title": "Звонок на сорок седьмой",
+ "duration": 49.126,
+ "hard_cuts": [
+  "walk",
+  "double",
+  "cta"
+ ],
+ "shots": [
+  {
+   "id": "g0",
+   "start": 0.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "sit",
+    "mood": "worried",
+    "camera": "push",
+    "fx": "flash"
+   },
+   "end": 6.446
+  },
+  {
+   "id": "g1",
+   "start": 6.446,
+   "spec": {
+    "scene": "booth",
+    "hero": "closeup",
+    "mood": "scared",
+    "camera": "push",
+    "fx": "glitch"
+   },
+   "end": 11.131
+  },
+  {
+   "id": "g2",
+   "start": 11.131,
+   "spec": {
+    "scene": "booth",
+    "hero": "closeup",
+    "mood": "shocked",
+    "camera": "shake",
+    "fx": "redalert"
+   },
+   "end": 12.868
+  },
+  {
+   "id": "g3",
+   "start": 12.868,
+   "spec": {
+    "scene": "cctv",
+    "hero": "none",
+    "mood": "calm",
+    "camera": "push"
+   },
+   "end": 19.527
+  },
+  {
+   "id": "g4",
+   "start": 19.527,
+   "spec": {
+    "scene": "stairwell",
+    "hero": "walk",
+    "mood": "worried",
+    "camera": "pan"
+   },
+   "end": 21.697
+  },
+  {
+   "id": "g5",
+   "start": 21.697,
+   "spec": {
+    "scene": "stairwell",
+    "hero": "stand",
+    "mood": "scared",
+    "camera": "push"
+   },
+   "end": 24.206
+  },
+  {
+   "id": "g6",
+   "start": 24.206,
+   "spec": {
+    "scene": "darkdoor",
+    "hero": "none",
+    "mood": "calm",
+    "camera": "push"
+   },
+   "end": 28.786
+  },
+  {
+   "id": "g7",
+   "start": 28.786,
+   "spec": {
+    "scene": "stairwell",
+    "hero": "closeup",
+    "mood": "shocked",
+    "camera": "shake",
+    "fx": "glitch"
+   },
+   "end": 32.264
+  },
+  {
+   "id": "g8",
+   "start": 32.264,
+   "spec": {
+    "scene": "stairwell",
+    "hero": "back",
+    "mood": "scared",
+    "camera": "push",
+    "fx": "redalert",
+    "extra": "double"
+   },
+   "end": 36.523
+  },
+  {
+   "id": "g9",
+   "start": 36.523,
+   "spec": {
+    "scene": "booth",
+    "hero": "sit",
+    "mood": "calm",
+    "camera": "pull",
+    "fx": "blackout"
+   },
+   "end": 43.555
+  },
+  {
+   "id": "g10",
+   "start": 43.555,
+   "spec": {
+    "scene": "black",
+    "hero": "none",
+    "title": "ПОДПИШИСЬ"
+   },
+   "end": 49.126
+  }
+ ],
+ "lines": [
+  {
+   "shot": "g0",
+   "text": "В ту ночь в будке зазвонил телефон.",
+   "start": 0.4,
+   "end": 2.621,
+   "words": [
+    {
+     "w": "В",
+     "hl": false,
+     "start": 0.4,
+     "end": 0.52
+    },
+    {
+     "w": "ту",
+     "hl": false,
+     "start": 0.52,
+     "end": 0.64
+    },
+    {
+     "w": "ночь",
+     "hl": false,
+     "start": 0.64,
+     "end": 0.98
+    },
+    {
+     "w": "в",
+     "hl": false,
+     "start": 0.98,
+     "end": 1.1
+    },
+    {
+     "w": "будке",
+     "hl": false,
+     "start": 1.1,
+     "end": 1.5
+    },
+    {
+     "w": "зазвонил",
+     "hl": true,
+     "start": 1.5,
+     "end": 2.04
+    },
+    {
+     "w": "телефон.",
+     "hl": true,
+     "start": 2.04,
+     "end": 2.34
+    }
+   ],
+   "asr": "В ту ночь в будке зазвонил телефон.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "sit",
+    "mood": "worried",
+    "camera": "push",
+    "fx": "flash"
+   }
+  },
+  {
+   "shot": "g0",
+   "text": "Я поднял трубку. На том конце молчали.",
+   "start": 2.971,
+   "end": 6.246,
+   "words": [
+    {
+     "w": "Я",
+     "hl": false,
+     "start": 2.971,
+     "end": 3.151
+    },
+    {
+     "w": "поднял",
+     "hl": false,
+     "start": 3.151,
+     "end": 3.631
+    },
+    {
+     "w": "трубку.",
+     "hl": false,
+     "start": 3.631,
+     "end": 4.171
+    },
+    {
+     "w": "На",
+     "hl": false,
+     "start": 4.731,
+     "end": 4.931
+    },
+    {
+     "w": "том",
+     "hl": false,
+     "start": 4.931,
+     "end": 5.151
+    },
+    {
+     "w": "конце",
+     "hl": false,
+     "start": 5.151,
+     "end": 5.511
+    },
+    {
+     "w": "молчали.",
+     "hl": true,
+     "start": 5.511,
+     "end": 6.111
+    }
+   ],
+   "asr": "Я поднял трубку. На том конце молчали.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "closeup",
+    "mood": "worried",
+    "camera": "push"
+   }
+  },
+  {
+   "shot": "g1",
+   "text": "Потом кто-то прошептал: не открывай сорок седьмую.",
+   "start": 6.596,
+   "end": 10.881,
+   "words": [
+    {
+     "w": "Потом",
+     "hl": false,
+     "start": 6.596,
+     "end": 6.876
+    },
+    {
+     "w": "кто-то",
+     "hl": false,
+     "start": 6.876,
+     "end": 7.836
+    },
+    {
+     "w": "прошептал:",
+     "hl": false,
+     "start": 7.836,
+     "end": 8.576
+    },
+    {
+     "w": "не",
+     "hl": true,
+     "start": 8.996,
+     "end": 9.216
+    },
+    {
+     "w": "открывай",
+     "hl": true,
+     "start": 9.216,
+     "end": 9.796
+    },
+    {
+     "w": "сорок",
+     "hl": false,
+     "start": 9.796,
+     "end": 10.216
+    },
+    {
+     "w": "седьмую.",
+     "hl": false,
+     "start": 10.216,
+     "end": 10.756
+    }
+   ],
+   "asr": "Потом кто -то прошептал — не открывай сорок седьмую.",
+   "asr_match": 0.75,
+   "spec": {
+    "scene": "booth",
+    "hero": "closeup",
+    "mood": "scared",
+    "camera": "push",
+    "fx": "glitch"
+   }
+  },
+  {
+   "shot": "g2",
+   "text": "Голос был мой.",
+   "start": 11.281,
+   "end": 12.518,
+   "words": [
+    {
+     "w": "Голос",
+     "hl": false,
+     "start": 11.281,
+     "end": 11.761
+    },
+    {
+     "w": "был",
+     "hl": false,
+     "start": 11.761,
+     "end": 12.001
+    },
+    {
+     "w": "мой.",
+     "hl": true,
+     "start": 12.001,
+     "end": 12.281
+    }
+   ],
+   "asr": "Голос был мой.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "closeup",
+    "mood": "shocked",
+    "camera": "shake",
+    "fx": "redalert"
+   }
+  },
+  {
+   "shot": "g3",
+   "text": "Я посмотрел на экран камеры.",
+   "start": 13.018,
+   "end": 15.383,
+   "words": [
+    {
+     "w": "Я",
+     "hl": false,
+     "start": 13.018,
+     "end": 13.298
+    },
+    {
+     "w": "посмотрел",
+     "hl": false,
+     "start": 13.298,
+     "end": 14.158
+    },
+    {
+     "w": "на",
+     "hl": false,
+     "start": 14.158,
+     "end": 14.298
+    },
+    {
+     "w": "экран",
+     "hl": false,
+     "start": 14.298,
+     "end": 14.578
+    },
+    {
+     "w": "камеры.",
+     "hl": false,
+     "start": 14.578,
+     "end": 15.298
+    }
+   ],
+   "asr": "Я посмотрел на экран камеры.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "cctv",
+    "hero": "none",
+    "mood": "calm",
+    "camera": "push"
+   }
+  },
+  {
+   "shot": "g3",
+   "text": "На этаже кто-то стучал в дверь изнутри.",
+   "start": 15.683,
+   "end": 19.277,
+   "words": [
+    {
+     "w": "На",
+     "hl": false,
+     "start": 15.683,
+     "end": 15.863
+    },
+    {
+     "w": "этаже",
+     "hl": false,
+     "start": 15.863,
+     "end": 16.303
+    },
+    {
+     "w": "кто-то",
+     "hl": false,
+     "start": 16.303,
+     "end": 17.303
+    },
+    {
+     "w": "стучал",
+     "hl": true,
+     "start": 17.303,
+     "end": 17.943
+    },
+    {
+     "w": "в",
+     "hl": false,
+     "start": 17.943,
+     "end": 18.043
+    },
+    {
+     "w": "дверь",
+     "hl": false,
+     "start": 18.043,
+     "end": 18.503
+    },
+    {
+     "w": "изнутри.",
+     "hl": false,
+     "start": 18.503,
+     "end": 19.183
+    }
+   ],
+   "asr": "На этаже кто -то стучал в дверь изнутри.",
+   "asr_match": 0.8,
+   "spec": {
+    "scene": "cctv",
+    "hero": "none",
+    "mood": "calm",
+    "camera": "push",
+    "fx": "glitch"
+   }
+  },
+  {
+   "shot": "g4",
+   "text": "Я пошёл проверить.",
+   "start": 19.677,
+   "end": 21.497,
+   "words": [
+    {
+     "w": "Я",
+     "hl": false,
+     "start": 19.677,
+     "end": 19.977
+    },
+    {
+     "w": "пошёл",
+     "hl": false,
+     "start": 19.977,
+     "end": 20.777
+    },
+    {
+     "w": "проверить.",
+     "hl": true,
+     "start": 20.777,
+     "end": 21.417
+    }
+   ],
+   "asr": "Я пошёл проверить.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "stairwell",
+    "hero": "walk",
+    "mood": "worried",
+    "camera": "pan"
+   }
+  },
+  {
+   "shot": "g5",
+   "text": "Стук прекратился, когда я подошёл.",
+   "start": 21.847,
+   "end": 23.956,
+   "words": [
+    {
+     "w": "Стук",
+     "hl": false,
+     "start": 21.847,
+     "end": 22.147
+    },
+    {
+     "w": "прекратился,",
+     "hl": false,
+     "start": 22.147,
+     "end": 22.847
+    },
+    {
+     "w": "когда",
+     "hl": false,
+     "start": 22.907,
+     "end": 23.127
+    },
+    {
+     "w": "я",
+     "hl": false,
+     "start": 23.127,
+     "end": 23.327
+    },
+    {
+     "w": "подошёл.",
+     "hl": true,
+     "start": 23.327,
+     "end": 23.927
+    }
+   ],
+   "asr": "Стук прекратился, когда я подошёл.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "stairwell",
+    "hero": "stand",
+    "mood": "scared",
+    "camera": "push"
+   }
+  },
+  {
+   "shot": "g6",
+   "text": "Дверь была приоткрыта.",
+   "start": 24.356,
+   "end": 25.951,
+   "words": [
+    {
+     "w": "Дверь",
+     "hl": false,
+     "start": 24.356,
+     "end": 24.776
+    },
+    {
+     "w": "была",
+     "hl": false,
+     "start": 24.776,
+     "end": 25.036
+    },
+    {
+     "w": "приоткрыта.",
+     "hl": true,
+     "start": 25.036,
+     "end": 25.776
+    }
+   ],
+   "asr": "Дверь была приоткрыта.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "darkdoor",
+    "hero": "none",
+    "mood": "calm",
+    "camera": "push"
+   }
+  },
+  {
+   "shot": "g6",
+   "text": "Из щели смотрели мои глаза.",
+   "start": 26.351,
+   "end": 28.436,
+   "words": [
+    {
+     "w": "Из",
+     "hl": false,
+     "start": 26.351,
+     "end": 26.571
+    },
+    {
+     "w": "щели",
+     "hl": false,
+     "start": 26.571,
+     "end": 27.031
+    },
+    {
+     "w": "смотрели",
+     "hl": false,
+     "start": 27.031,
+     "end": 27.591
+    },
+    {
+     "w": "мои",
+     "hl": true,
+     "start": 27.591,
+     "end": 27.771
+    },
+    {
+     "w": "глаза.",
+     "hl": true,
+     "start": 27.771,
+     "end": 28.051
+    }
+   ],
+   "asr": "Из щели смотрели мои глаза.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "darkdoor",
+    "hero": "none",
+    "mood": "creepy",
+    "camera": "push",
+    "fx": "flash"
+   }
+  },
+  {
+   "shot": "g7",
+   "text": "Телефон снова зазвонил. Теперь в моём кармане.",
+   "start": 28.936,
+   "end": 32.014,
+   "words": [
+    {
+     "w": "Телефон",
+     "hl": false,
+     "start": 28.936,
+     "end": 29.416
+    },
+    {
+     "w": "снова",
+     "hl": false,
+     "start": 29.416,
+     "end": 29.716
+    },
+    {
+     "w": "зазвонил.",
+     "hl": false,
+     "start": 29.716,
+     "end": 30.376
+    },
+    {
+     "w": "Теперь",
+     "hl": false,
+     "start": 30.576,
+     "end": 30.936
+    },
+    {
+     "w": "в",
+     "hl": true,
+     "start": 30.936,
+     "end": 31.156
+    },
+    {
+     "w": "моём",
+     "hl": true,
+     "start": 31.156,
+     "end": 31.436
+    },
+    {
+     "w": "кармане.",
+     "hl": true,
+     "start": 31.436,
+     "end": 31.916
+    }
+   ],
+   "asr": "Телефон снова зазвонил. Теперь в моём кармане.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "stairwell",
+    "hero": "closeup",
+    "mood": "shocked",
+    "camera": "shake",
+    "fx": "glitch"
+   }
+  },
+  {
+   "shot": "g8",
+   "text": "Я ответил и услышал себя: не оборачивайся.",
+   "start": 32.414,
+   "end": 36.173,
+   "words": [
+    {
+     "w": "Я",
+     "hl": false,
+     "start": 32.414,
+     "end": 32.594
+    },
+    {
+     "w": "ответил",
+     "hl": false,
+     "start": 32.594,
+     "end": 33.194
+    },
+    {
+     "w": "и",
+     "hl": false,
+     "start": 33.194,
+     "end": 33.354
+    },
+    {
+     "w": "услышал",
+     "hl": false,
+     "start": 33.354,
+     "end": 33.894
+    },
+    {
+     "w": "себя:",
+     "hl": true,
+     "start": 33.894,
+     "end": 34.174
+    },
+    {
+     "w": "не",
+     "hl": false,
+     "start": 34.814,
+     "end": 35.114
+    },
+    {
+     "w": "оборачивайся.",
+     "hl": false,
+     "start": 35.114,
+     "end": 36.054
+    }
+   ],
+   "asr": "Я ответил и услышал себя. Не оборачивайся.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "stairwell",
+    "hero": "back",
+    "mood": "scared",
+    "camera": "push",
+    "fx": "redalert",
+    "extra": "double"
+   }
+  },
+  {
+   "shot": "g9",
+   "text": "Утром меня нашли в будке. Целого. Только я не помню, кто из нас вернулся.",
+   "start": 36.673,
+   "end": 43.105,
+   "words": [
+    {
+     "w": "Утром",
+     "hl": false,
+     "start": 36.673,
+     "end": 37.093
+    },
+    {
+     "w": "меня",
+     "hl": false,
+     "start": 37.093,
+     "end": 37.313
+    },
+    {
+     "w": "нашли",
+     "hl": false,
+     "start": 37.313,
+     "end": 37.753
+    },
+    {
+     "w": "в",
+     "hl": false,
+     "start": 37.753,
+     "end": 37.833
+    },
+    {
+     "w": "будке.",
+     "hl": false,
+     "start": 37.833,
+     "end": 38.293
+    },
+    {
+     "w": "Целого.",
+     "hl": false,
+     "start": 38.953,
+     "end": 39.673
+    },
+    {
+     "w": "Только",
+     "hl": false,
+     "start": 40.333,
+     "end": 40.733
+    },
+    {
+     "w": "я",
+     "hl": false,
+     "start": 40.733,
+     "end": 41.053
+    },
+    {
+     "w": "не",
+     "hl": true,
+     "start": 41.053,
+     "end": 41.253
+    },
+    {
+     "w": "помню,",
+     "hl": true,
+     "start": 41.253,
+     "end": 41.653
+    },
+    {
+     "w": "кто",
+     "hl": false,
+     "start": 41.653,
+     "end": 41.873
+    },
+    {
+     "w": "из",
+     "hl": false,
+     "start": 41.873,
+     "end": 42.073
+    },
+    {
+     "w": "нас",
+     "hl": false,
+     "start": 42.073,
+     "end": 42.253
+    },
+    {
+     "w": "вернулся.",
+     "hl": false,
+     "start": 42.253,
+     "end": 42.933
+    }
+   ],
+   "asr": "Утром меня нашли в будке. Целого. Только я не помню, кто из нас вернулся.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "booth",
+    "hero": "sit",
+    "mood": "calm",
+    "camera": "pull",
+    "fx": "blackout"
+   }
+  },
+  {
+   "shot": "g10",
+   "text": "Подпишись, чтобы узнать, кто вернулся.",
+   "start": 43.705,
+   "end": 46.226,
+   "words": [
+    {
+     "w": "Подпишись,",
+     "hl": false,
+     "start": 43.705,
+     "end": 44.325
+    },
+    {
+     "w": "чтобы",
+     "hl": false,
+     "start": 44.445,
+     "end": 44.685
+    },
+    {
+     "w": "узнать,",
+     "hl": false,
+     "start": 44.685,
+     "end": 45.305
+    },
+    {
+     "w": "кто",
+     "hl": true,
+     "start": 45.305,
+     "end": 45.425
+    },
+    {
+     "w": "вернулся.",
+     "hl": true,
+     "start": 45.425,
+     "end": 46.085
+    }
+   ],
+   "asr": "Подпишись, чтобы узнать, кто вернулся.",
+   "asr_match": 1.0,
+   "spec": {
+    "scene": "black",
+    "hero": "none",
+    "title": "ПОДПИШИСЬ"
+   }
+  }
+ ]
+}
