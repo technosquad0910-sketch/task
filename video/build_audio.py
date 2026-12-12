@@ -36,7 +36,7 @@ S = [
 ]
 
 MODELS = {
- ('en','max'): ('en_US-ryan-medium', 1.0), ('en','seller'): ('en_US-ryan-medium', 0.8), ('en','alien'): ('en_US-lessac-medium', 1.3),
+ ('en','max'): ('en_US-ryan-high', 1.0), ('en','seller'): ('en_US-ryan-high', 0.8), ('en','alien'): ('en_US-lessac-high', 1.25),
  ('ru','max'): ('ru_RU-denis-medium', 1.0), ('ru','seller'): ('ru_RU-dmitri-medium', 0.82), ('ru','alien'): ('ru_RU-denis-medium', 1.35),
 }
 
@@ -61,15 +61,18 @@ def load(path, factor=1.0):
 
 shots = []; t0 = 0.0
 for (i, od, who, en, ru, sfx) in S:
-    dens = {}
+    dens = {}; envs = {}
     for lang in ('en', 'ru'):
         if who:
             a = load(f'{D}/work/vo/{lang}_{i}.wav', MODELS[(lang, who)][1])
             dens[lang] = len(a) / SR
-        else: dens[lang] = 0
+            w_ = int(SR / 25); n_ = len(a) // w_
+            r_ = np.sqrt((a[:n_ * w_].reshape(n_, w_) ** 2).mean(1)) if n_ else np.zeros(1)
+            r_ = r_ / (np.percentile(r_, 95) + 1e-9); envs[lang] = [round(float(v), 2) for v in r_]
+        else: dens[lang] = 0; envs[lang] = []
     vo = max(dens.values())
     dur = max(float(od), vo + 0.9)
-    shots.append(dict(id=i, start=round(t0, 3), dur=round(dur, 3), who=who, vo=round(vo, 3), vo_en=round(dens['en'], 3), vo_ru=round(dens['ru'], 3), en=en, ru=ru, sfx=sfx))
+    shots.append(dict(id=i, start=round(t0, 3), dur=round(dur, 3), who=who, vo=round(vo, 3), vo_en=round(dens['en'], 3), vo_ru=round(dens['ru'], 3), en=en, ru=ru, sfx=sfx, env_en=envs['en'], env_ru=envs['ru']))
     t0 += dur
 json.dump(dict(total=round(t0, 3), shots=shots), open(f'{D}/work/shots.json', 'w'), ensure_ascii=False, indent=1)
 print('total', t0)

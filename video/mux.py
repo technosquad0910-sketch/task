@@ -32,8 +32,11 @@ def ass(lang,fmt):
             ev+=f"Dialogue: 1,{ts(sh['start']+2.0)},{ts(sh['start']+sh['dur'])},card,,0,0,0,,{{\\fad(400,300)}}{card}\n"
     p=f'{D}/work/sub_{lang}_{fmt}.ass'; open(p,'w').write(hdr+ev); return p
 names={('en','land'):'EN_16x9',('en','port'):'EN_9x16',('ru','land'):'RU_16x9',('ru','port'):'RU_9x16'}
+import sys
+only=sys.argv[1:] 
 for (lang,fmt),nm in names.items():
-    sub=ass(lang,fmt); out=f'{D}/out/Max_to_Mars_Ep1_{nm}.mp4'
+    if only and f'{lang}_{fmt}' not in only: continue
+    sub=ass(lang,fmt); out=f'{D}/out/Max_to_Mars_Ep1_{nm}_v2.mp4'
     vf=f"ass={sub}:fontsdir=/usr/share/fonts/truetype/dejavu"
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{D}/work/video_{fmt}.mp4','-i',f'{D}/work/audio_{lang}.wav','-vf',vf,'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',out],check=True)
     print('ok',out)
