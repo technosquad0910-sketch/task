@@ -15,6 +15,11 @@ const cam = new THREE.PerspectiveCamera(H > W ? 54 : 40, W / H, 0.1, 500);
 const fadeEl = document.getElementById('fade');
 const pm = new THREE.PMREMGenerator(renderer); const ENV = pm.fromScene(new RoomEnvironment(), 0.04).texture;
 let MOUTH = false;
+const EP = +Q.get('ep') || 1, LANG = Q.get('lang') || 'en';
+const TRS = {
+  en: { hdr: 'ANONYMOUS_HACKER', who: 'who is this?', slow: 'Too slow, Max.', catch: 'Catch me if you can.', tracing: 'TRACING HACKER...', found: 'LOCATION FOUND:', street: '12 MAPLE STREET', locked: 'GATE LOCKED', pwl: 'PASSWORD:', pw: 'please', granted: 'ACCESS GRANTED', bday: 'HAPPY BIRTHDAY MAX!', bill: 'BILL', order: 'ORDER', pizzas: 'PIZZAS', fw: 'FIREWALL', dadpc: "DAD'S PC", enter: 'ENTER PASSWORD', wrong: 'WRONG PASSWORD', deleted: 'BILL.pdf DELETED', pz2: 'pizza' },
+  ru: { hdr: 'АНОНИМ', who: 'кто это?', slow: 'Слишком медленно, Макс.', catch: 'Попробуй поймай.', tracing: 'ИЩЕМ ХАКЕРА...', found: 'НАЙДЕНО:', street: 'УЛ. КЛЁНОВАЯ, 12', locked: 'ДОСТУП ЗАКРЫТ', pwl: 'ПАРОЛЬ:', pw: 'пожалуйста', granted: 'ДОСТУП ОТКРЫТ', bday: 'С ДНЁМ РОЖДЕНИЯ, МАКС!', bill: 'СЧЁТ', order: 'ЗАКАЗ', pizzas: 'ПИЦЦ', fw: 'ФАЙРВОЛ', dadpc: 'КОМПЬЮТЕР ПАПЫ', enter: 'ВВЕДИТЕ ПАРОЛЬ', wrong: 'НЕВЕРНЫЙ ПАРОЛЬ', deleted: 'СЧЁТ.pdf УДАЛЁН', pz2: 'пицца' } };
+const TR = TRS[LANG];
 
 // ---------- helpers ----------
 const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: o.r ?? .72, metalness: o.m ?? 0, emissive: o.e ?? 0, emissiveIntensity: o.ei ?? 1, map: o.map || null, transparent: !!o.tr, opacity: o.op ?? 1 });
@@ -115,6 +120,7 @@ const CH = {
   leo: () => makeChar({ skin: 0xf6c9a0, shirt: 0x39b86b, pants: 0x4a5a9a, hair: 0x8a5a2a, hairType: 'short', shirtTex: stripeTex('#39b86b', '#ffffff'), party: true, shoe: 0xf2f2f2 }),
   dad: () => makeChar({ skin: 0xe8b890, shirt: 0x5b7bd6, pants: 0x333a4a, hair: 0x9a9a9a, hairType: 'grey', mustache: true, tie: 0xb82a2a }),
   hacker: () => makeChar({ skin: 0x0a0d12, shirt: 0x10151c, pants: 0x0c1016, face: 'hacker', hood: true, hoodCol: 0x10151c, glow: 0x39ff88, shoes: false }),
+  dadHack: () => makeChar({ skin: 0xe8b890, shirt: 0x10151c, pants: 0x0c1016, hair: 0x9a9a9a, mustache: true, hood: true, hoodCol: 0x10151c, headset: true, shoe: 0x111111 }),
   cyberMax: () => makeChar({ skin: 0xaaf0ff, shirt: 0x1ad0ff, pants: 0x1a6aff, hair: 0x22ffe0, hairType: 'spiky', glow: 1, shoe: 0x1ad0ff }),
 };
 function pose(c, t, mode = 'idle', talk = false) {
@@ -168,7 +174,7 @@ SETS.street = (() => {
   for (let i = 0; i < 14; i++) { sc.add(B(.5, 2.6, .3, lam(0xffffff), -22 + i * 1.1, 1.3, -1, .08)); sc.add(B(.5, 2.6, .3, lam(0xffffff), 8 + i * 1.1, 1.3, -1, .08)); } sc.add(B(15.4, .35, .25, lam(0xffffff), -14.5, 1.5, -1, .05)); sc.add(B(15.4, .35, .25, lam(0xffffff), 15.5, 1.5, -1, .05));
   const clouds = [cloud(sc, -30, 34, -60, 1.5), cloud(sc, 20, 40, -70, 1.8), cloud(sc, 55, 30, -50, 1.2), cloud(sc, -60, 42, -30, 1.4)];
   const max = CH.max(); max.g.position.set(0, .5, 3.6); sc.add(max.g);
-  const phone = new THREE.Group(); phone.add(B(.9, 1.5, .12, lam(0x111111), 0, 0, 0, .06)); const ps = screen(.8, 1.35, (x, w, h) => { x.fillStyle = '#c21'; x.fillRect(0, 0, w, h); txt(x, 'ORDER', w / 2, 70, 56, '#fff'); txt(x, '500', w / 2, 150, 90, '#ffe14d'); txt(x, 'PIZZAS', w / 2, 230, 56, '#fff'); }, 256, 300); ps.position.z = .08; phone.add(ps); phone.position.set(.4, -1.2, 1.0); max.armR.add(phone);
+  const phone = new THREE.Group(); phone.add(B(.9, 1.5, .12, lam(0x111111), 0, 0, 0, .06)); const ps = screen(.8, 1.35, (x, w, h) => { x.fillStyle = '#c21'; x.fillRect(0, 0, w, h); txt(x, TR.order, w / 2, 70, 56, '#fff'); txt(x, '500', w / 2, 150, 90, '#ffe14d'); txt(x, TR.pizzas, w / 2, 230, 56, '#fff'); }, 256, 300); ps.position.z = .08; phone.add(ps); phone.position.set(.4, -1.2, 1.0); max.armR.add(phone);
   const pizzaG = new THREE.Group(); sc.add(pizzaG);
   const stacks = [[-3.6, 16, 0], [-2.2, 10, 0], [3.7, 20, 0], [2.4, 12, 0], [-5.8, 8, 0], [5.8, 9, 0], [-1.2, 6, 0], [1.3, 5, 0], [0, 24, 0], [-7, 5, 0], [7.2, 6, 0]];
   stacks.forEach(([x, n, y], i) => { const st = pizzaStack(n, x, 0, [5.4, 6.4, 4.6][i % 3] - (x === 0 ? 3 : 0), .18 + i * .01); sc.add(st); });
@@ -199,25 +205,31 @@ SETS.room = (() => {
   const poster = screen(4, 5.5, (x, w, h) => { x.fillStyle = '#1b1b3a'; x.fillRect(0, 0, w, h); txt(x, 'HACK', w / 2, 90, 90, '#39ff88'); txt(x, 'THE', w / 2, 170, 60, '#fff'); txt(x, 'PLANET', w / 2, 250, 70, '#ff4fb8'); }, 256, 350); poster.position.set(-16.6, 8, 2); poster.rotation.y = Math.PI / 2; sc.add(poster);
   sc.add(cyl(.8, 1.6, lam(0xd87a4a), -5, .8, -9, 16)); sc.add(sph(1.5, lam(0x3fa34d), -5, 2.5, -9, 1, 1.1, 1));
   const max = CH.max(); max.g.position.set(8.7, 0, 0); max.g.rotation.y = Math.PI / 2; sit(max, 2.4); sc.add(max.g);
+  const leo = CH.leo(); leo.g.position.set(6.2, 0, 3.4); leo.g.rotation.y = .7; sc.add(leo.g); leo.g.visible = false;
   shadowify(sc, dl, 28, 0, 0, 0);
-  return { sc, max, mon, chairG };
+  return { sc, max, mon, chairG, leo };
 })();
 function drawMon(S, i, state, k) {
   const m = S.mon[i], key = state + '|' + k; if (m.key === key) return; m.key = key;
   m.tex.redraw((x, w, h) => {
     if (state === 'code') { x.fillStyle = '#04120a'; x.fillRect(0, 0, w, h); x.font = '20px monospace'; for (let r = 0; r < 14; r++) { x.fillStyle = `rgba(57,255,136,${.4 + ((r * 7 + k) % 5) * .12})`; x.fillText('01' + ((r * 37 + k * 11) % 9999).toString(16) + ' ' + (r % 3 ? 'ssh -x target' : 'sudo hack --pizza'), 20, 28 + r * 25); } }
     else if (state === 'chat') {
-      x.fillStyle = '#0d1020'; x.fillRect(0, 0, w, h); x.fillStyle = '#1c2140'; x.fillRect(0, 0, w, 58); txt(x, '◉ ANONYMOUS_HACKER', 20, 30, 28, '#ff5a7a', 'left');
-      if (k >= 1) { x.fillStyle = '#3a3f6a'; x.fillRect(30, 90, 370, 70); txt(x, 'who is this?', 50, 125, 28, '#fff', 'left'); }
-      if (k >= 2) { x.fillStyle = '#c21a3a'; x.beginPath(); x.roundRect(60, 190, 540, 150, 18); x.fill(); txt(x, 'Too slow, Max.', 80, 235, 36, '#fff', 'left'); txt(x, 'Catch me if you can.', 80, 295, 36, '#fff', 'left'); }
+      x.fillStyle = '#0d1020'; x.fillRect(0, 0, w, h); x.fillStyle = '#1c2140'; x.fillRect(0, 0, w, 58); txt(x, '◉ ' + TR.hdr, 20, 30, 28, '#ff5a7a', 'left');
+      if (k >= 1) { x.fillStyle = '#3a3f6a'; x.fillRect(30, 90, 370, 70); txt(x, TR.who, 50, 125, 28, '#fff', 'left'); }
+      if (k >= 2) { x.fillStyle = '#c21a3a'; x.beginPath(); x.roundRect(60, 190, 540, 150, 18); x.fill(); txt(x, TR.slow, 80, 235, LANG === 'ru' ? 31 : 36, '#fff', 'left'); txt(x, TR.catch, 80, 295, LANG === 'ru' ? 31 : 36, '#fff', 'left'); }
       if (k === 1) { txt(x, '. . .', 100, 220, 50, '#ff5a7a', 'left'); }
+    }
+    else if (state === 'dadpc') {
+      const [typed, res] = String(k).split('|'); x.fillStyle = '#0b1428'; x.fillRect(0, 0, w, h); x.fillStyle = '#1c2a55'; x.fillRect(0, 0, w, 58); txt(x, '🔒 ' + TR.dadpc, 20, 30, 28, '#9ec3ff', 'left'); txt(x, TR.enter, w / 2, 110, 34, '#fff');
+      x.fillStyle = '#fff'; x.fillRect(120, 230, w - 240, 5); txt(x, typed, w / 2, 195, 70, res === 'bad' ? '#ff4a6a' : '#39ff88');
+      if (res === 'bad') txt(x, TR.wrong, w / 2, 290, 40, '#ff4a6a'); if (res === 'ok') { txt(x, TR.granted, w / 2, 285, 44, '#39ff88'); txt(x, TR.deleted, w / 2, 335, 30, '#ffe14d'); }
     }
     else if (state === 'trace') {
       x.fillStyle = '#03101c'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(57,200,255,.35)'; x.lineWidth = 2; for (let i2 = 0; i2 < 14; i2++) { x.beginPath(); x.moveTo(i2 * 46, 0); x.lineTo(i2 * 46, h); x.stroke(); x.beginPath(); x.moveTo(0, i2 * 28); x.lineTo(w, i2 * 28); x.stroke(); }
-      txt(x, 'TRACING HACKER...', w / 2, 36, 32, '#39c8ff'); x.fillStyle = '#143'; x.fillRect(50, 330, w - 100, 22); x.fillStyle = '#39ff88'; x.fillRect(50, 330, (w - 100) * Math.min(1, k), 22);
+      txt(x, TR.tracing, w / 2, 36, 32, '#39c8ff'); x.fillStyle = '#143'; x.fillRect(50, 330, w - 100, 22); x.fillStyle = '#39ff88'; x.fillRect(50, 330, (w - 100) * Math.min(1, k), 22);
       const px = lerp(80, 440, ease(Math.min(1, k))), py = lerp(90, 200, ease(Math.min(1, k)));
       x.strokeStyle = '#ff5a7a'; x.lineWidth = 4; x.beginPath(); x.arc(px, py, 18 + (1 - Math.min(1, k)) * 40, 0, 7); x.stroke();
-      if (k >= 1) { x.fillStyle = '#ff2a4a'; x.beginPath(); x.arc(440, 170, 22, 0, 7); x.fill(); x.fillRect(436, 170, 8, 40); x.fillStyle = '#fff'; x.beginPath(); x.arc(440, 170, 8, 0, 7); x.fill(); x.fillStyle = 'rgba(0,0,0,.7)'; x.fillRect(70, 222, 380, 90); txt(x, 'LOCATION FOUND:', 260, 250, 30, '#ffe14d'); txt(x, '12 MAPLE STREET', 260, 288, 34, '#fff'); }
+      if (k >= 1) { x.fillStyle = '#ff2a4a'; x.beginPath(); x.arc(440, 170, 22, 0, 7); x.fill(); x.fillRect(436, 170, 8, 40); x.fillStyle = '#fff'; x.beginPath(); x.arc(440, 170, 8, 0, 7); x.fill(); x.fillStyle = 'rgba(0,0,0,.7)'; x.fillRect(70, 222, 380, 90); txt(x, TR.found, 260, 250, 30, '#ffe14d'); txt(x, TR.street, 260, 288, LANG === 'ru' ? 30 : 34, '#fff'); }
     }
   });
 }
@@ -228,19 +240,20 @@ SETS.cyber = (() => {
   const sc = mkScene(0x04061a, 0x88aaff, 0x112244, 1.0, .35); sc.fog = new THREE.Fog(0x04061a, 30, 110);
   const dl = new THREE.DirectionalLight(0x9ac0ff, 1.2); dl.position.set(10, 30, 20); sc.add(dl);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 240), new THREE.MeshBasicMaterial({ map: gridTex })); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -90); sc.add(floor);
-  const walls = [];
+  const walls = []; const wmesh = [];
   const gaps = [0, -5, 5]; const zs = [-12, -22, -32];
-  zs.forEach((z, i) => { const gx = gaps[i]; for (const [x0, x1] of [[-20, gx - 2.6], [gx + 2.6, 20]]) { const w = x1 - x0; const wm = new THREE.Mesh(new THREE.BoxGeometry(w, 9, .6), new THREE.MeshStandardMaterial({ color: 0xff2a4a, emissive: 0xff2a4a, emissiveIntensity: .9, transparent: true, opacity: .55 })); wm.position.set((x0 + x1) / 2, 4.5, z); sc.add(wm); } const lab = screen(8, 2, (x, w, h) => txt(x, 'FIREWALL', w / 2, h / 2, 72, '#ffeeee'), 512, 128); lab.position.set(gx, 10.5, z); sc.add(lab); walls.push({ z, gx }); });
+  zs.forEach((z, i) => { const gx = gaps[i]; for (const [x0, x1] of [[-20, gx - 2.6], [gx + 2.6, 20]]) { const w = x1 - x0; const wm = new THREE.Mesh(new THREE.BoxGeometry(w, 9, .6), new THREE.MeshStandardMaterial({ color: 0xff2a4a, emissive: 0xff2a4a, emissiveIntensity: .9, transparent: true, opacity: .55 })); wm.position.set((x0 + x1) / 2, 4.5, z); sc.add(wm); wmesh.push(wm); } const lab = screen(8, 2, (x, w, h) => txt(x, TR.fw, w / 2, h / 2, 72, '#ffeeee'), 512, 128); lab.position.set(gx, 10.5, z); sc.add(lab); wmesh.push(lab); walls.push({ z, gx }); });
   const cubes = []; for (let i = 0; i < 50; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x18e0ff, emissive: [0x18e0ff, 0xff4fd8, 0x39ff88][i % 3], emissiveIntensity: .9 })); c.position.set((Math.random() - .5) * 60, 1 + Math.random() * 16, -Math.random() * 120); c.scale.setScalar(.6 + Math.random() * 1.6); sc.add(c); cubes.push(c); }
   const max = CH.cyberMax(); max.g.position.set(0, 0, 4); max.g.rotation.y = Math.PI; sc.add(max.g);
   const hk = CH.hacker(); hk.g.position.set(0, 2, -68); sc.add(hk.g);
   // gate + terminal
   const gate = new THREE.Group(); const gl = B(11, 14, 1, std(0x112244, { e: 0x2255ff, ei: .5 }), -5.8, 7, 0, .2), gr = B(11, 14, 1, std(0x112244, { e: 0x2255ff, ei: .5 }), 5.8, 7, 0, .2); gate.add(gl, gr); gate.position.set(0, 0, -58); sc.add(gate);
   const term = new THREE.Group(); term.add(B(5, 6, .8, std(0x0c1630, { e: 0x2255ff, ei: .3 }), 0, 3, 0, .2)); const tscr = screen(4.4, 3.4, () => { }, 440, 340); tscr.position.set(0, 3.8, .45); tscr.key = ''; term.add(tscr); term.position.set(-5.2, 0, -45); term.rotation.y = .45; sc.add(term);
-  const banner = screen(14, 3.4, (x, w, h) => { x.fillStyle = 'rgba(0,30,10,.85)'; x.fillRect(0, 0, w, h); x.strokeStyle = '#39ff88'; x.lineWidth = 10; x.strokeRect(5, 5, w - 10, h - 10); txt(x, 'ACCESS GRANTED', w / 2, h / 2, 100, '#39ff88'); }, 1024, 248); banner.position.set(0, 13, -48); banner.visible = false; sc.add(banner);
-  return { sc, max, hk, walls, cubes, gate, gl, gr, tscr, banner, dl };
+  const banner = screen(14, 3.4, (x, w, h) => { x.fillStyle = 'rgba(0,30,10,.85)'; x.fillRect(0, 0, w, h); x.strokeStyle = '#39ff88'; x.lineWidth = 10; x.strokeRect(5, 5, w - 10, h - 10); txt(x, TR.granted, w / 2, h / 2, LANG === 'ru' ? 82 : 100, '#39ff88'); }, 1024, 248); banner.position.set(0, 13, -48); banner.visible = false; sc.add(banner);
+  const dadH = CH.dadHack(); dadH.g.position.set(0, 0, -47); sc.add(dadH.g); dadH.g.visible = false;
+  return { sc, max, hk, walls, wmesh, cubes, gate, gl, gr, tscr, banner, dl, term, dadH };
 })();
-function drawTerm(S, k, ok) { const key = k + '|' + ok; if (S.tscr.key === key) return; S.tscr.key = key; S.tscr.tex.redraw((x, w, h) => { x.fillStyle = '#031018'; x.fillRect(0, 0, w, h); txt(x, 'GATE LOCKED', w / 2, 50, 44, ok ? '#39ff88' : '#ff4a6a'); txt(x, 'PASSWORD:', w / 2, 130, 40, '#fff'); x.fillStyle = '#fff'; x.fillRect(40, 200, w - 80, 5); txt(x, 'please'.slice(0, k), w / 2, 175, 66, '#39ff88'); if (ok) txt(x, '✔ OK', w / 2, 270, 50, '#39ff88'); }); }
+function drawTerm(S, k, ok) { const key = k + '|' + ok; if (S.tscr.key === key) return; S.tscr.key = key; S.tscr.tex.redraw((x, w, h) => { x.fillStyle = '#031018'; x.fillRect(0, 0, w, h); txt(x, TR.locked, w / 2, 50, 40, ok ? '#39ff88' : '#ff4a6a'); txt(x, TR.pwl, w / 2, 130, 40, '#fff'); x.fillStyle = '#fff'; x.fillRect(40, 200, w - 80, 5); txt(x, TR.pw.slice(0, k), w / 2, 175, LANG === 'ru' ? 52 : 66, '#39ff88'); if (ok) txt(x, '✔ OK', w / 2, 270, 50, '#39ff88'); }); }
 // PARTY
 SETS.party = (() => {
   const sc = mkScene(0xf6e3b0, 0xfffaf0, 0xd0a070, 1.0, .7); const dl = new THREE.DirectionalLight(0xfff0d8, 1.4); dl.position.set(-8, 20, 16); sc.add(dl);
@@ -252,7 +265,7 @@ SETS.party = (() => {
   // hallway floor outside
   sc.add(B(30, .6, 12, lam(0xc99a6a), 0, -.3, 22, .05)); sc.add(B(30, 14, .6, lam(0xf0d9a8), 0, 7, 28, .05));
   // banner
-  const ban = screen(16, 3.6, (x, w, h) => { x.fillStyle = '#ff4fb8'; x.fillRect(0, 0, w, h); const cols = ['#ffe14d', '#39b8ff', '#fff', '#7dff6a']; const s = 'HAPPY BIRTHDAY MAX!'; let px = 28; x.font = 'bold 86px "DejaVu Sans"'; for (let i = 0; i < s.length; i++) { x.fillStyle = cols[i % 4]; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(s[i], px, h / 2); px += x.measureText(s[i]).width + 2; } }, 1100, 160); ban.position.set(0, 10.5, -11.6); sc.add(ban);
+  const ban = screen(16, 3.6, (x, w, h) => { x.fillStyle = '#ff4fb8'; x.fillRect(0, 0, w, h); const cols = ['#ffe14d', '#39b8ff', '#fff', '#7dff6a']; const s = TR.bday; let fs = 86; x.font = `bold ${fs}px "DejaVu Sans"`; let tw = 0; for (const ch of s) tw += x.measureText(ch).width + 2; fs = Math.min(86, Math.floor(fs * (w - 60) / tw)); x.font = `bold ${fs}px "DejaVu Sans"`; let px = 30; for (let i = 0; i < s.length; i++) { x.fillStyle = cols[i % 4]; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(s[i], px, h / 2); px += x.measureText(s[i]).width + 2; } }, 1100, 160); ban.position.set(0, 10.5, -11.6); sc.add(ban);
   for (let i = 0; i < 18; i++) { const s = B(.25, 4 + (i % 3), .25, lam([0xff4fb8, 0xffe14d, 0x39b8ff, 0x7dff6a][i % 4]), -13 + i * 1.6, 12 - ((i % 3) * .6), -11.4 + (i % 2) * 0.6, .1); sc.add(s); }
   // balloons
   const balloons = []; const bcols = [0xff4fb8, 0xffe14d, 0x39b8ff, 0x7dff6a, 0xb06aff, 0xff7a3a]; for (let i = 0; i < 26; i++) { const g = new THREE.Group(); const m = std(bcols[i % 6], { r: .18, m: .05 }); g.add(sph(.95, m, 0, 0, 0, 1, 1.15, 1)); g.add(cyl(.025, 4, bas(0xeeeeee), 0, -3.2, 0, 4)); g.position.set(-13 + (i * 3.7) % 26, 8.5 + (i % 4) * 1.1, -11 + ((i * 5) % 14)); g.userData.p = i; sc.add(g); balloons.push(g); }
@@ -268,10 +281,11 @@ SETS.party = (() => {
   const max = CH.max(); max.g.position.set(0, 0, 18); max.g.rotation.y = Math.PI; sc.add(max.g);
   const leo = CH.leo(); leo.g.position.set(-5, 0, -5.6); leo.g.rotation.y = Math.PI; sit(leo, 2.2); sc.add(leo.g);
   const dad = CH.dad(); dad.g.scale.setScalar(1.12); dad.g.position.set(3.2, 0, 22); dad.g.rotation.y = Math.PI; sc.add(dad.g);
-  const bill = screen(2.4, 3.4, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#d02a2a'; x.fillRect(0, 0, w, 40); txt(x, 'BILL', w / 2, 22, 28, '#fff'); for (let i = 0; i < 6; i++) { x.fillStyle = '#999'; x.fillRect(16, 60 + i * 28, w - 80, 8); } txt(x, '$$$$$', w / 2, 270, 38, '#d02a2a'); }, 192, 300); bill.position.set(-.2, -1.9, 1.1); bill.rotation.x = -.3; dad.armR.add(bill); bill.visible = true;
+  const bill = screen(2.4, 3.4, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#d02a2a'; x.fillRect(0, 0, w, 40); txt(x, TR.bill, w / 2, 22, 28, '#fff'); for (let i = 0; i < 6; i++) { x.fillStyle = '#999'; x.fillRect(16, 60 + i * 28, w - 80, 8); } txt(x, '$$$$$', w / 2, 270, 38, '#d02a2a'); }, 192, 300); bill.position.set(-.2, -1.9, 1.1); bill.rotation.x = -.3; dad.armR.add(bill); bill.visible = true;
   const conf = []; for (let i = 0; i < 90; i++) { const c = B(.35, .35, .06, bas([0xff2bd6, 0xffe14d, 0x2bd6ff, 0x66ff66][i % 4]), 0, 0, 0, .02); c.visible = false; sc.add(c); conf.push({ m: c, x: (Math.random() - .5) * 18, z: -8 + Math.random() * 18, v: .6 + Math.random() * .8, ph: Math.random() * 6 }); }
+  const rain = []; for (let i = 0; i < 28; i++) { const b = pizzaBox(0, 0, 0, i); b.visible = false; sc.add(b); rain.push({ m: b, x: (i % 2 ? 2.1 : -2.1) + Math.sin(i * 2.7) * 1.0, z: 13.4 + Math.cos(i * 1.9) * .8, land: .2 + Math.floor(i / 2) * .36, t0: 2.0 + i * .07 }); }
   shadowify(sc, dl, 30, 0, 0, 4);
-  return { sc, max, leo, dad, doorG, balloons, conf, bill, dl };
+  return { sc, max, leo, dad, doorG, balloons, conf, bill, dl, rain };
 })();
 
 // ---------- camera & shots ----------
@@ -289,28 +303,43 @@ SH[6] = { set: 'cyber', cam: [[4, 7, 14, 0, 4, -4], [3, 6.5, -28, 0, 4, -48]], t
   S.max.g.position.y = Math.abs(Math.sin(t * 6.5)) * .5; S.max.g.rotation.x = 0; pose(S.max, t, 'run', t < 1.8); S.max.emo = 'happy'; S.max.g.rotation.y = Math.PI; S.hk.g.visible = true; S.hk.g.position.set(Math.sin(t) * 6, 3 + Math.sin(t * 2) * .5, -68); pose(S.hk, t, 'idle'); S.hk.emo = 'neutral';
   const ph = lerp(Math.PI, .4, ease(clamp((t - 1.5) / 1.1))); const mx = S.max.g.position.x; cam.position.set(mx + Math.sin(ph) * 8, 5.2 + Math.cos(ph) * -0.0 + 1.2, z + Math.cos(ph) * 10); cam.lookAt(mx, 4.2, z - (ph > 1.5 ? 0 : 6)); S.gate_open = 0; S.gl.position.x = -5.8; S.gr.position.x = 5.8; S.banner.visible = false; S.cubes.forEach((c, i) => { c.rotation.x = t + i; c.rotation.y = t * .7 + i; }); } };
 SH[7] = { set: 'cyber', cam: [[7.5, 5.2, -35, -2, 4.8, -45], [5, 5.4, -37, -2, 5, -45]], talk: 'max', fn(S, t, u) {
-  S.max.g.position.set(-2.2, 0, -44); S.max.g.rotation.y = .75; pose(S.max, t, t < 1.7 ? 'idle' : 'typestand', t < 1.7); S.max.emo = t > 3.0 ? 'happy' : 'smug'; S.max.g.position.y = 0;
-  const k = clamp(Math.floor((t - 1.9) / .22), 0, 6); drawTerm(S, k, t > 3.0); S.banner.visible = t > 3.0; S.banner.scale.setScalar(.2 + .8 * ease(clamp((t - 3.0) / .3)));
-  const o = ease(clamp((t - 3.1) / 1.2)); S.gl.position.x = -5.8 - o * 9; S.gr.position.x = 5.8 + o * 9; S.hk.g.visible = true; S.hk.g.position.set(0, 2, -68); S.hk.emo = t > 3.2 ? 'surprised' : 'neutral'; pose(S.hk, t, 'idle'); S.cubes.forEach((c, i) => { c.rotation.x = t + i; c.rotation.y = t * .7 + i; }); } };
+  S.max.g.position.set(-2.2, 0, -44); S.max.g.rotation.y = .75; pose(S.max, t, t < 1.7 ? 'idle' : 'typestand', t < 1.7); S.max.emo = t > (LANG === 'ru' ? 3.9 : 3.0) ? 'happy' : 'smug'; S.max.g.position.y = 0;
+  const G = LANG === 'ru' ? 3.9 : 3.0, sp = LANG === 'ru' ? .17 : .22; const k = clamp(Math.floor((t - 1.9) / sp), 0, TR.pw.length); drawTerm(S, k, t > G); S.banner.visible = t > G; S.banner.scale.setScalar(.2 + .8 * ease(clamp((t - G) / .3)));
+  const o = ease(clamp((t - G - .1) / 1.2)); S.gl.position.x = -5.8 - o * 9; S.gr.position.x = 5.8 + o * 9; S.hk.g.visible = true; S.hk.g.position.set(0, 2, -68); S.hk.emo = t > (LANG === 'ru' ? 4.1 : 3.2) ? 'surprised' : 'neutral'; pose(S.hk, t, 'idle'); S.cubes.forEach((c, i) => { c.rotation.x = t + i; c.rotation.y = t * .7 + i; }); } };
 SH[8] = { set: 'room', cam: [[1.5, 7.0, 0, 15, 6.0, 0], [4.2, 6.8, 0, 15, 6.0, 0]], talk: null, fn(S, t, u) { S.max.g.visible = false; S.chairG.visible = false; drawMon(S, 1, 'trace', clamp(t / 2.0)); drawMon(S, 0, 'code', Math.floor(t * 3)); drawMon(S, 2, 'code', Math.floor(t * 3) + 9); } };
 SH[9] = { set: 'room', cam: [[12, 6.4, 8.4, 8.7, 5.6, 0], [10.6, 6.2, 6.4, 8.7, 5.6, 0]], talk: 'max', fn(S, t, u) { sit(S.max, 2.4); S.max.g.rotation.y = lerp(1.57, .5, ease(clamp((t - 1.1) / .35))); pose(S.max, t, 'sit', true); S.max.emo = t < 1.2 ? 'neutral' : 'surprised'; S.max.shades.visible = t < 1.2; if (t > 1.2) S.max.shades.visible = false; drawMon(S, 1, 'trace', 1); drawMon(S, 0, 'code', 3); drawMon(S, 2, 'code', 9); } };
 SH[10] = { set: 'party', cam: [[0, 6.6, 28, 0, 5.2, 12], [0, 6.2, 25, 0, 5.2, 8]], talk: 'max', fn(S, t, u) { S.max.g.position.set(0, 0, 18); S.max.g.rotation.y = Math.PI; pose(S.max, t, 'idle', true); S.max.emo = 'surprised'; const o = ease(clamp((t - 1.1) / .9)); S.doorG.rotation.y = o * 1.7; S.leo.g.visible = true; S.leo.g.position.set(-5, 0, -5.6); S.leo.g.rotation.y = Math.PI; sit(S.leo, 2.2); pose(S.leo, t, 'type'); S.leo.emo = 'smug'; S.dad.g.visible = false; S.conf.forEach(c => c.m.visible = false); S.bill.visible = false; S.balloons.forEach((b, i) => b.position.y += Math.sin(t * 1.4 + i) * .003); } };
 SH[11] = { set: 'party', cam: [[1, 5.8, 12, -1.5, 5.4, 0], [.2, 5.8, 9.5, -1, 5.4, 0]], talk: 'leo', fn(S, t, u) { S.doorG.rotation.y = 1.7; S.max.g.position.set(.5, 0, 14.5); S.max.g.rotation.y = Math.PI; pose(S.max, t, 'idle'); S.max.emo = 'surprised'; S.dad.g.visible = false; S.leo.g.visible = true; const k = ease(clamp(t / .35)); S.leo.g.position.set(lerp(-5, -1.5, k), Math.abs(Math.sin(t * 7)) * .3 * (t < .8 ? 0 : 1), lerp(-5.6, 1.5, k)); S.leo.g.rotation.y = 0; pose(S.leo, t, 'cheer', t > .4); S.leo.emo = 'happy'; S.conf.forEach(c => { c.m.visible = t > .2; const y = 16 - ((t * 6 * c.v + c.ph * 3) % 16); c.m.position.set(c.x * .6 - 1, y, c.z * .5); c.m.rotation.set(t * 4 + c.ph, t * 3, 0); }); S.bill.visible = false; } };
 SH[12] = { set: 'party', cam: [[-.5, 5.4, 6.5, -1.5, 5.3, 1.5], [-1.2, 5.3, 5.2, -1.8, 5.3, 1.5]], talk: 'leo', fn(S, t, u) { S.doorG.rotation.y = 1.7; S.max.g.position.set(.5, 0, 14.5); S.dad.g.visible = false; S.leo.g.visible = true; S.leo.g.position.set(-1.8, 0, 1.5); S.leo.g.rotation.y = 0; pose(S.leo, t, 'shy', true); S.leo.emo = 'sad'; S.conf.forEach(c => { c.m.visible = t < 3; const y = 16 - ((t * 5 * c.v + c.ph * 3 + 6) % 16); c.m.position.set(c.x * .6 - 1, y, c.z * .5); }); S.bill.visible = false; } };
 SH[13] = { set: 'party', cam: [[0, 6.6, 1.0, 0, 5.2, 15], [0, 6.3, 3.4, 0, 5.2, 15]], talk: 'dad', fn(S, t, u) { S.doorG.rotation.y = 1.7; S.max.g.visible = true; S.max.g.position.set(-2.1, 0, 13.4); S.max.g.rotation.y = Math.PI; pose(S.max, t, t > 2.4 ? 'point' : 'idle'); S.max.emo = 'surprised'; S.leo.g.visible = true; S.leo.g.position.set(2.1, 0, 13.4); S.leo.g.rotation.y = Math.PI; pose(S.leo, t, t > 2.4 ? 'point' : 'shy'); S.leo.emo = 'surprised'; if (t > 2.4) { S.max.armL.rotation.x = -1.5; S.max.armL.rotation.z = -.9; S.leo.armR.rotation.x = -1.5; S.leo.armR.rotation.z = .9; } S.dad.g.visible = true; const k = ease(clamp(t / .5)); S.dad.g.position.set(0, 0, lerp(22, 17.8, k)); S.dad.g.rotation.y = Math.PI; pose(S.dad, t, 'angry', true); S.dad.emo = 'angry'; S.dad.armR.rotation.x = -1.1; S.bill.visible = true; S.conf.forEach(c => c.m.visible = false); } };
+
+// ---------- EPISODE 2 ----------
+const SH2 = {};
+const party3 = (S, t, emoM, emoL, modeM, modeL) => { S.doorG.rotation.y = 1.7; S.max.g.visible = true; S.leo.g.visible = true; S.max.g.position.set(-2.1, 0, 13.4); S.max.g.rotation.y = Math.PI; S.leo.g.position.set(2.1, 0, 13.4); S.leo.g.rotation.y = Math.PI; S.max.emo = emoM; S.leo.emo = emoL; pose(S.max, t, modeM, false); pose(S.leo, t, modeL, false); S.conf.forEach(c => c.m.visible = false); };
+SH2[1] = { set: 'party', cam: [[0, 6.6, 1.0, 0, 5.2, 15], [0, 6.3, 3.4, 0, 5.2, 15]], talk: 'dad', fn(S, t, u) { party3(S, t, 'sad', 'sad', 'shy', 'shy'); S.dad.g.visible = true; const k = ease(clamp(t / .4)); S.dad.g.position.set(0, 0, lerp(22, 17.8, k)); S.dad.g.rotation.y = Math.PI; S.dad.emo = 'angry'; pose(S.dad, t, 'angry', true); S.dad.armR.rotation.x = -1.1; S.bill.visible = true; } };
+SH2[2] = { set: 'party', cam: [[2.1, 6.3, 8.4, 2.1, 5.5, 13.4], [2.1, 6.1, 9.4, 2.1, 5.5, 13.4]], talk: 'leo', fn(S, t, u) { party3(S, t, 'sad', t < 1.1 ? 'sad' : 'smug', 'shy', 'idle'); S.leo.emo = t < 1.1 ? 'sad' : 'smug'; pose(S.leo, t, t < 1.1 ? 'shy' : 'idle', true); S.dad.g.visible = true; S.dad.g.position.set(0, 0, 17.8); S.dad.g.rotation.y = Math.PI; S.dad.emo = 'angry'; pose(S.dad, t, 'angry'); S.bill.visible = true; } };
+SH2[3] = { set: 'party', cam: [[-2.1, 6.3, 8.4, -2.1, 5.5, 13.4], [-2.1, 6.1, 9.4, -2.1, 5.5, 13.4]], talk: 'max', fn(S, t, u) { party3(S, t, t < 1.8 ? 'surprised' : 'smug', 'smug', 'idle', 'idle'); S.max.emo = t < 1.8 ? 'surprised' : 'smug'; pose(S.max, t, 'idle', true); S.max.shades.visible = t > 2.2; S.dad.g.visible = true; S.dad.g.position.set(0, 0, 17.8); S.dad.g.rotation.y = Math.PI; S.dad.emo = 'angry'; pose(S.dad, t, 'angry'); S.bill.visible = true; } };
+SH2[4] = { set: 'room', cam: [[1.5, 7.0, 0, 15, 6.0, 0], [4.2, 6.8, 0, 15, 6.0, 0]], talk: null, fn(S, t, u) { S.max.g.visible = false; S.chairG.visible = false; const n = clamp(Math.floor((t - 1.2) / .3), 0, 4); drawMon(S, 1, 'dadpc', '1234'.slice(0, n) + '|' + (t > 2.9 ? 'bad' : '')); drawMon(S, 0, 'code', Math.floor(t * 3)); drawMon(S, 2, 'code', Math.floor(t * 3) + 9); } };
+SH2[5] = { set: 'room', cam: [[10.2, 6.6, 11.5, 8.0, 5.2, 1.2], [9.8, 6.3, 8.6, 8.0, 5.2, 1.2]], talk: 'leo', fn(S, t, u) { sit(S.max, 2.4); S.max.g.rotation.y = .85; S.max.emo = 'neutral'; pose(S.max, t, 'type', false); S.max.shades.visible = true; S.leo.g.visible = true; S.leo.g.position.set(6.0, 0, 3.6); S.leo.g.rotation.y = .75; S.leo.emo = 'smug'; pose(S.leo, t, 'idle', true); drawMon(S, 1, 'dadpc', '1234|bad'); drawMon(S, 0, 'code', Math.floor(t * 3)); drawMon(S, 2, 'code', Math.floor(t * 3) + 9); } };
+SH2[6] = { set: 'room', cam: [[1.5, 7.0, 0, 15, 6.0, 0], [4.0, 6.8, 0, 15, 6.0, 0]], talk: null, fn(S, t, u) { S.max.g.visible = false; S.chairG.visible = false; const w5 = TR.pz2; const n = clamp(Math.floor((t - .7) / .26), 0, w5.length); drawMon(S, 1, 'dadpc', w5.slice(0, n) + '|' + (t > .7 + .26 * w5.length + .4 ? 'ok' : '')); drawMon(S, 0, 'code', Math.floor(t * 3)); drawMon(S, 2, 'code', Math.floor(t * 3) + 9); } };
+SH2[7] = Object.assign({}, SH[6]);
+SH2[8] = { set: 'cyber', hideWalls: true, cam: [[3.0, 5.8, -35, -.3, 4.7, -47], [1.8, 5.5, -38, -.1, 4.8, -47]], talk: 'dadH', fn(S, t, u) { S.term.visible = false; S.banner.visible = false; S.gl.position.x = -5.8; S.gr.position.x = 5.8; S.max.g.position.set(-3.6, 0, -37.5); S.max.g.rotation.y = Math.PI; S.max.g.rotation.x = 0; S.max.emo = 'surprised'; pose(S.max, t, 'idle'); const rev = t > .45; S.hk.g.visible = !rev; S.hk.g.position.set(0, 0, -47); S.hk.emo = 'neutral'; pose(S.hk, t, 'idle'); S.dadH.g.visible = rev; S.dadH.g.position.set(0, 0, -47); S.dadH.g.rotation.y = 0; S.dadH.emo = 'smug'; pose(S.dadH, t, 'idle', true); S.cubes.forEach((c, i) => { c.rotation.x = t + i; c.rotation.y = t * .7 + i; }); } };
+SH2[9] = { set: 'cyber', hideWalls: true, cam: [[1.2, 5.4, -27, -1.4, 4.9, -37], [.8, 5.3, -29, -1.2, 4.9, -37]], talk: 'max', fn(S, t, u) { S.term.visible = false; S.banner.visible = false; S.hk.g.visible = false; S.max.g.position.set(-1.7, 0, -37); S.max.g.rotation.y = 0; S.max.g.rotation.x = 0; S.max.emo = 'surprised'; pose(S.max, t, 'head', true); S.dadH.g.visible = true; S.dadH.g.position.set(1.0, 0, -43.5); S.dadH.g.rotation.y = 0; S.dadH.emo = 'smug'; pose(S.dadH, t, 'idle'); S.cubes.forEach((c, i) => { c.rotation.x = t + i; c.rotation.y = t * .7 + i; }); } };
+SH2[10] = { set: 'cyber', hideWalls: true, cam: [[0, 5.6, -35, 0, 5.2, -44], [0, 5.5, -37.2, 0, 5.2, -44]], talk: 'dadH', fn(S, t, u) { S.term.visible = false; S.banner.visible = false; S.hk.g.visible = false; S.max.g.position.set(-3.6, 0, -40); S.max.g.rotation.y = .2; S.max.g.rotation.x = 0; S.max.emo = 'surprised'; pose(S.max, t, 'idle'); S.dadH.g.visible = true; S.dadH.g.position.set(0, 0, -44); S.dadH.g.rotation.y = 0; S.dadH.emo = 'smug'; pose(S.dadH, t, 'idle', true); S.dadH.armL.rotation.set(-.6, 0, -.5); S.cubes.forEach((c, i) => { c.rotation.x = t + i; c.rotation.y = t * .7 + i; }); } };
+SH2[11] = { set: 'party', cam: [[0, 7, 1.0, 0, 5, 15], [0, 6.6, 3.0, 0, 5, 15]], talk: 'dad', fn(S, t, u) { party3(S, t, 'surprised', 'surprised', 'idle', 'idle'); if (t > 2.4) { S.max.emo = 'sad'; S.leo.emo = 'sad'; pose(S.max, t, 'shy'); pose(S.leo, t, 'shy'); } S.dad.g.visible = true; S.dad.g.position.set(0, 0, 17.8); S.dad.g.rotation.y = Math.PI; S.dad.emo = 'angry'; pose(S.dad, t, 'point', true); S.dad.emo = 'angry'; S.bill.visible = false; S.rain.forEach(r => { const q = t - r.t0; r.m.visible = q > 0; const y = Math.max(r.land, 16 - 18 * q * q); r.m.position.set(r.x, y, r.z); r.m.rotation.y = r.x; }); } };
 // the max/leo facing the camera in shot 13: camera at z=4 looks +z, so they must face -z (rotation 0 faces +z). fix below
 // ---------- frame ----------
 let DATA = null;
 window.init = d => { DATA = d; window.ready = true; };
 window.draw = T => {
   const shots = DATA.shots; let sh = shots[shots.length - 1]; for (const s of shots) if (T < s.start + s.dur) { sh = s; break; }
-  const t = Math.max(0, T - sh.start), u = clamp(t / sh.dur), def = SH[sh.id], S = SETS[def.set];
+  const t = Math.max(0, T - sh.start), u = clamp(t / sh.dur), def = (EP === 2 ? SH2 : SH)[sh.id], S = SETS[def.set];
   if (!def.follow) { const cc = def.cam; setCam(cc[0], cc[1], u); }
   def.tk = !!def.talk && t > .3 && t < .3 + sh.vo;
   MOUTH = false; if (def.tk) MOUTH = ((sh.env || [])[Math.floor((t - .3) * 25)] || 0) > .3;
-  if (S.chairG) S.chairG.visible = true; if (S.max) S.max.g.visible = true; if (S.leo) S.leo.g.visible = true; def.fn(S, t, u, sh);
+  if (S.chairG) S.chairG.visible = true; if (S.max) S.max.g.visible = true; if (S.leo) S.leo.g.visible = def.set !== 'room'; if (S.rain) S.rain.forEach(r => r.m.visible = false); if (S.term) S.term.visible = true; if (S.wmesh) S.wmesh.forEach(w => w.visible = true); if (S.dadH) S.dadH.g.visible = false; if (S.hk) S.hk.g.visible = true; def.fn(S, t, u, sh); if (def.hideWalls) S.wmesh.forEach(w => w.visible = false);
   if (def.set === 'street') S.clouds.forEach((c, i) => c.position.x += .004);
   renderer.render(S.sc, cam);
-  const fin = clamp(1 - t / .12); fadeEl.style.opacity = Math.max(fin, sh.id === 13 ? clamp((t - (sh.dur - .5)) / .5) : 0);
+  const fin = clamp(1 - t / .12); fadeEl.style.opacity = Math.max(fin, sh.id === (EP === 2 ? 11 : 13) ? clamp((t - (sh.dur - .5)) / .5) : 0);
 };
 </script></body></html>
